@@ -14,15 +14,13 @@
       --line: rgba(20, 22, 26, 0.09);
       --accent: #1d6fe8;
       --accent-soft: rgba(29, 111, 232, 0.2);
-      --glass-bg: rgba(16, 20, 28, 0.84);
+      --glass-bg: rgba(14, 17, 23, 0.84);
       --glass-border: rgba(255, 255, 255, 0.14);
       --glass-text: #f5f7fa;
       --glass-muted: rgba(245, 247, 250, 0.65);
       --glass-row-line: rgba(255, 255, 255, 0.08);
       --icon-chip-bg: rgba(255, 255, 255, 0.11);
       --icon-chip-fg: #c8cfd9;
-      --glass-glow-a: rgba(29, 111, 232, 0.28);
-      --glass-glow-b: rgba(29, 111, 232, 0.14);
       --radius: 22px;
     }
 
@@ -62,10 +60,16 @@
       display: flex;
       flex-direction: column;
       overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
       touch-action: pan-y;
       padding: 18px 14px 0 16px;
+    }
+
+    .main-stage::-webkit-scrollbar {
+      display: none;
     }
 
     .side-rail {
@@ -151,13 +155,37 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Контейнер плавного свайпа двух монстров */
+    .swipe-stage {
+      position: relative;
+      width: 210px;
+      height: 156px;
+      margin: 2px auto 4px;
+      overflow: hidden;
+      flex-shrink: 0;
+      touch-action: pan-y;
+    }
+
+    .swipe-track {
+      display: flex;
+      width: 200%;
+      height: 100%;
+      will-change: transform;
+    }
+
+    .monster-slide {
+      width: 50%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
     .monster-wrap {
       display: flex;
       justify-content: center;
       align-items: center;
-      margin: 2px 0 4px;
-      flex-shrink: 0;
-      touch-action: pan-y;
       transition: transform 0.2s ease;
     }
 
@@ -175,8 +203,8 @@
     }
 
     .monster-svg {
-      width: 204px;
-      height: 156px;
+      width: 196px;
+      height: 150px;
       overflow: visible;
       filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.14));
     }
@@ -214,6 +242,17 @@
       transform: scale(0.92);
     }
 
+    .minimal-lock-btn.lock-pulse {
+      animation: lock-jiggle 0.36s ease;
+    }
+
+    @keyframes lock-jiggle {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.14) rotate(-8deg); }
+      55% { transform: scale(0.94) rotate(7deg); }
+      80% { transform: scale(1.06) rotate(-3deg); }
+    }
+
     .minimal-lock-stroke {
       stroke: var(--text);
       fill: none;
@@ -222,41 +261,19 @@
       stroke-linejoin: round;
     }
 
-    /* Жидкое стекло: сильное размытие + единый цветовой акцент */
+    /* Текстура жидкого стекла как в более удачной версии */
     .liquid-glass-panel {
-      position: relative;
-      overflow: hidden;
       background: var(--glass-bg);
-      backdrop-filter: blur(38px) saturate(145%);
-      -webkit-backdrop-filter: blur(38px) saturate(145%);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
       padding: 13px 15px;
       color: var(--glass-text);
-      box-shadow: 0 -6px 24px rgba(10, 13, 18, 0.12);
-      isolation: isolate;
+      box-shadow: 0 14px 26px rgba(10, 13, 18, 0.14);
       transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
     }
 
-    .liquid-glass-panel::before {
-      content: "";
-      position: absolute;
-      inset: -48px;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 90% 75% at 30% 20%, var(--glass-glow-a), transparent 74%),
-        radial-gradient(ellipse 85% 75% at 75% 82%, var(--glass-glow-b), transparent 76%);
-      filter: blur(36px);
-      animation: glass-drift 12s ease-in-out infinite alternate;
-    }
-
-    @keyframes glass-drift {
-      0% { transform: translate3d(-5px, -4px, 0) scale(1.04); }
-      100% { transform: translate3d(5px, 4px, 0) scale(1.07); }
-    }
-
-    /* Полуостров с аккуратным боковым отступом и уходом до самого дна */
     .glass-peninsula {
       flex: 1 0 auto;
       display: flex;
@@ -270,9 +287,15 @@
       flex: 1;
       max-height: 280px;
       overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
       touch-action: pan-y;
+    }
+
+    .scroll-app-list::-webkit-scrollbar {
+      display: none;
     }
 
     .glass-app-row {
@@ -368,6 +391,22 @@
       font-weight: 500;
     }
 
+    .icon-action-btn {
+      background: none;
+      border: none;
+      padding: 4px;
+      color: var(--accent);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .icon-action-btn:active {
+      transform: scale(0.9);
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -387,8 +426,8 @@
       width: 100%;
       max-width: 390px;
       background: var(--glass-bg);
-      backdrop-filter: blur(28px) saturate(140%);
-      -webkit-backdrop-filter: blur(28px) saturate(140%);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
       color: var(--glass-text);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
@@ -489,29 +528,29 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Минималистичные разрезанные круги без контура с эффектом жидкого стекла внутри */
     .split-palette-row {
       display: grid;
-      grid-template-columns: repeat(4, 52px);
-      gap: 14px;
+      grid-template-columns: repeat(4, 48px);
+      gap: 12px;
       align-items: center;
       justify-content: center;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     .split-circle-btn {
-      width: 52px;
-      height: 52px;
+      width: 48px;
+      height: 48px;
       border: none;
       padding: 0;
       background: transparent;
       cursor: pointer;
       overflow: visible;
-      transition: transform 0.2s ease, filter 0.2s ease;
+      transition: transform 0.2s ease;
     }
 
     .split-circle-btn.active {
       transform: scale(1.12);
-      filter: drop-shadow(0 0 8px var(--accent));
     }
 
     .inline-actions {
@@ -580,24 +619,34 @@
       } catch (e) {}
     }
 
-    const STORAGE_KEY = "nadziratel_mvp_state_v9";
+    const STORAGE_KEY = "nadziratel_mvp_state_v10";
 
-    /* 4 светлых и 4 тёмных пары: коричневый, чёрный, зелёный и синий акценты */
+    /* 8 ярких/выразительных пар + 8 более приглушённых и спокойных пар (поровну светлых и тёмных) */
     const COLOR_PAIRS = [
-      { id: "light-blue", label: "Светлый · Синий", text: "#14161a", bg: "#f6f7f9", rail: "#eef0f4", accent: "#1d6fe8", dark: false },
-      { id: "light-green", label: "Светлый · Зелёный", text: "#141c17", bg: "#f4f7f5", rail: "#e8efe9", accent: "#1f9d55", dark: false },
-      { id: "light-brown", label: "Светлый · Коричневый", text: "#1f1814", bg: "#faf6f2", rail: "#f1eae2", accent: "#8c5327", dark: false },
-      { id: "light-black", label: "Светлый · Чёрный", text: "#111214", bg: "#f5f5f6", rail: "#e9eaed", accent: "#22252a", dark: false },
-      { id: "dark-blue", label: "Тёмный · Синий", text: "#f3f6fb", bg: "#0d1117", rail: "#141b24", accent: "#3b82f6", dark: true },
-      { id: "dark-green", label: "Тёмный · Зелёный", text: "#f2f8f4", bg: "#0c130f", rail: "#131e18", accent: "#22c55e", dark: true },
-      { id: "dark-brown", label: "Тёмный · Коричневый", text: "#faf5f0", bg: "#140f0c", rail: "#1e1612", accent: "#b8733f", dark: true },
-      { id: "dark-black", label: "Тёмный · Чёрный", text: "#f5f5f7", bg: "#090a0c", rail: "#121417", accent: "#a1a8b3", dark: true }
+      { id: "light-blue", text: "#14161a", bg: "#f6f7f9", rail: "#eef0f4", accent: "#1d6fe8", dark: false },
+      { id: "light-green", text: "#141c17", bg: "#f4f7f5", rail: "#e8efe9", accent: "#1f9d55", dark: false },
+      { id: "light-brown", text: "#1f1814", bg: "#faf6f2", rail: "#f1eae2", accent: "#8c5327", dark: false },
+      { id: "light-black", text: "#111214", bg: "#f5f5f6", rail: "#e9eaed", accent: "#22252a", dark: false },
+      { id: "dark-blue", text: "#f3f6fb", bg: "#0d1117", rail: "#141b24", accent: "#3b82f6", dark: true },
+      { id: "dark-green", text: "#f2f8f4", bg: "#0c130f", rail: "#131e18", accent: "#22c55e", dark: true },
+      { id: "dark-brown", text: "#faf5f0", bg: "#140f0c", rail: "#1e1612", accent: "#b8733f", dark: true },
+      { id: "dark-black", text: "#f5f5f7", bg: "#090a0c", rail: "#121417", accent: "#a1a8b3", dark: true },
+
+      { id: "soft-light-blue", text: "#25303d", bg: "#f4f6f8", rail: "#eaedf2", accent: "#5a7ea6", dark: false },
+      { id: "soft-light-green", text: "#243029", bg: "#f3f6f4", rail: "#e8edea", accent: "#5d876f", dark: false },
+      { id: "soft-light-brown", text: "#332924", bg: "#f8f5f2", rail: "#eee9e4", accent: "#8f6d54", dark: false },
+      { id: "soft-light-slate", text: "#26282c", bg: "#f5f5f6", rail: "#e9eaec", accent: "#595e68", dark: false },
+      { id: "soft-dark-blue", text: "#dce3ec", bg: "#11151c", rail: "#181e27", accent: "#5d7fa8", dark: true },
+      { id: "soft-dark-green", text: "#dce5df", bg: "#101713", rail: "#17201b", accent: "#5f8770", dark: true },
+      { id: "soft-dark-brown", text: "#e8e1dc", bg: "#171311", rail: "#201b18", accent: "#8c6b52", dark: true },
+      { id: "soft-dark-slate", text: "#e2e4e8", bg: "#121316", rail: "#1a1c20", accent: "#6d737d", dark: true }
     ];
 
     const defaultState = {
       screen: "home",
       protocolSubtab: "customization",
-      isLocked: true,
+      isLocked: false,
+      lockAnim: false,
       enraged: false,
       streakDays: 3,
       breaches: 2,
@@ -616,7 +665,7 @@
       contactSent: false,
       contactCopied: false,
       apps: [
-        { id: "x", name: "X", icon: "x", minutes: 15, active: true },
+        { id: "x", name: "X", icon: "x", minutes: 15, active: false },
         { id: "ig", name: "Instagram", icon: "ig", minutes: 135, active: false },
         { id: "tt", name: "TikTok", icon: "tt", minutes: 25, active: true },
         { id: "tg", name: "Telegram", icon: "tg", minutes: 60, active: false },
@@ -662,7 +711,6 @@
       } catch (e) {}
     }
 
-    /* Привлекательный расчёт экономии: напрямую растёт при увеличении минут приложений и включении блокировок */
     function calculateSavedMinutes() {
       const activeMins = state.apps
         .filter(a => a && a.active)
@@ -699,30 +747,26 @@
       root.style.setProperty("--rail-bg", state.railColor || "#eef0f4");
       root.style.setProperty("--text", state.textColor || "#14161a");
       root.style.setProperty("--accent", accent);
-      root.style.setProperty("--accent-soft", `rgba(${r}, ${g}, ${b}, 0.24)`);
+      root.style.setProperty("--accent-soft", `rgba(${r}, ${g},${b}, 0.22)`);
       root.style.setProperty("--muted", isDark ? "#8f98ab" : "#676e7d");
       root.style.setProperty("--line", isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(20, 22, 26, 0.09)");
 
       if (isDark) {
-        root.style.setProperty("--glass-bg", "rgba(242, 245, 250, 0.2)");
-        root.style.setProperty("--glass-border", "rgba(255, 255, 255, 0.22)");
+        root.style.setProperty("--glass-bg", `rgba(28, 34, 46, 0.78)`);
+        root.style.setProperty("--glass-border", "rgba(255, 255, 255, 0.14)");
         root.style.setProperty("--glass-text", "#f5f7fb");
-        root.style.setProperty("--glass-muted", "rgba(245, 247, 251, 0.72)");
-        root.style.setProperty("--glass-row-line", "rgba(255, 255, 255, 0.12)");
-        root.style.setProperty("--icon-chip-bg", "rgba(255, 255, 255, 0.15)");
+        root.style.setProperty("--glass-muted", "rgba(245, 247, 251, 0.68)");
+        root.style.setProperty("--glass-row-line", "rgba(255, 255, 255, 0.09)");
+        root.style.setProperty("--icon-chip-bg", "rgba(255, 255, 255, 0.12)");
         root.style.setProperty("--icon-chip-fg", "#f5f7fb");
-        root.style.setProperty("--glass-glow-a", `rgba(${r}, ${g}, ${b}, 0.34)`);
-        root.style.setProperty("--glass-glow-b", `rgba(${r}, ${g}, ${b}, 0.18)`);
       } else {
-        root.style.setProperty("--glass-bg", "rgba(16, 20, 28, 0.85)");
+        root.style.setProperty("--glass-bg", "rgba(14, 17, 23, 0.84)");
         root.style.setProperty("--glass-border", "rgba(255, 255, 255, 0.14)");
         root.style.setProperty("--glass-text", "#f5f7fa");
         root.style.setProperty("--glass-muted", "rgba(245, 247, 250, 0.65)");
         root.style.setProperty("--glass-row-line", "rgba(255, 255, 255, 0.08)");
         root.style.setProperty("--icon-chip-bg", "rgba(255, 255, 255, 0.11)");
         root.style.setProperty("--icon-chip-fg", "#c8cfd9");
-        root.style.setProperty("--glass-glow-a", `rgba(${r}, ${g}, ${b}, 0.32)`);
-        root.style.setProperty("--glass-glow-b", `rgba(${r}, ${g}, ${b}, 0.16)`);
       }
     }
 
@@ -739,11 +783,13 @@
       render();
     }
 
-    function getNearestSeconds() {
+    /* Всегда берём самый короткий активный (ON) блок, даже если замок открыт */
+    function getShortestActiveApp() {
       const active = state.apps.filter(a => a && a.active && Number(a.minutes) > 0);
-      if (!active.length) return 0;
-      const minMins = Math.min(...active.map(a => Number(a.minutes)));
-      return Math.max(0, Math.round(minMins * 60));
+      if (!active.length) return null;
+      return active.reduce((shortest, item) =>
+        Number(item.minutes) < Number(shortest.minutes) ? item : shortest
+      );
     }
 
     function formatSeconds(totalSec) {
@@ -758,17 +804,34 @@
       return formatSeconds(totalSec);
     }
 
-    /* Живой тикающий таймер для активного ближайшего приложения */
+    /* Когда таймер доходит до 00:00: замок открывается, приложения уходят в OFF, заданные минуты остаются */
+    function finishTimerCycle() {
+      state.isLocked = false;
+      state.lockAnim = true;
+      state.apps.forEach(a => { a.active = false; });
+      saveState();
+      render();
+      setTimeout(() => {
+        state.lockAnim = false;
+        render();
+      }, 380);
+    }
+
+    /* Отсчёт идёт только при закрытом замке */
     setInterval(() => {
       if (!state.isLocked) return;
-      const activeApps = state.apps.filter(a => a && a.active && Number(a.minutes) > 0);
-      if (!activeApps.length) return;
-      let nearest = activeApps[0];
-      for (const item of activeApps) {
-        if (Number(item.minutes) < Number(nearest.minutes)) nearest = item;
+      const shortest = getShortestActiveApp();
+      if (!shortest) {
+        finishTimerCycle();
+        return;
       }
-      const nextMins = Math.max(0, Number((Number(nearest.minutes) - 1 / 60).toFixed(4)));
-      nearest.minutes = nextMins;
+      const nextMins = Math.max(0, Number((Number(shortest.minutes) - 1 / 60).toFixed(4)));
+      shortest.minutes = nextMins;
+      if (nextMins <= 0) {
+        shortest.minutes = 0;
+        finishTimerCycle();
+        return;
+      }
       const timerEl = document.getElementById("liveMainTimer");
       if (timerEl && state.screen === "home") {
         timerEl.textContent = formatSeconds(nextMins * 60);
@@ -788,12 +851,22 @@
     }
 
     function toggleLockOrBreach() {
+      state.lockAnim = true;
       if (!state.isLocked) {
+        const shortest = getShortestActiveApp();
+        if (!shortest || Number(shortest.minutes) <= 0) {
+          state.lockAnim = false;
+          render();
+          return;
+        }
         state.isLocked = true;
         saveState();
-        triggerAgitation();
+        render();
+        setTimeout(() => { state.lockAnim = false; render(); }, 380);
         return;
       }
+      render();
+      setTimeout(() => { state.lockAnim = false; }, 380);
       triggerAgitation();
       const modal = document.getElementById("breachModal");
       if (modal) modal.classList.add("open");
@@ -912,11 +985,11 @@
       const dx = clientX - cx;
       const dy = clientY - cy;
       const angle = Math.atan2(dy, dx);
-      const tx = Math.cos(angle) * Math.min(10, Math.abs(dx) * 0.1);
-      const ty = Math.sin(angle) * Math.min(20, Math.abs(dy) * 0.14);
+      const tx = Math.cos(angle) * Math.min(9, Math.abs(dx) * 0.09);
+      const ty = Math.sin(angle) * Math.min(18, Math.abs(dy) * 0.13);
       state.lookX = tx;
       state.lookY = ty;
-      pupil.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px)`;
+      pupil.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px)`;
     }
 
     document.addEventListener("pointermove", (e) => {
@@ -927,23 +1000,30 @@
       updateEyeGaze(e.clientX, e.clientY);
     }, { passive: true });
 
-    /* Свайп влево/вправо по монстру для переключения Демон / Глаз */
-    let swipeStartX = 0;
-    let swipeStartY = 0;
+    /* Плавное перетаскивание монстров с выезжающим вторым персонажем */
     function bindMonsterSwipe() {
       const box = document.getElementById("swipeMonsterBox");
-      if (!box) return;
-      box.addEventListener("touchstart", (e) => {
-        if (!e.touches || !e.touches.length) return;
-        swipeStartX = e.touches[0].clientX;
-        swipeStartY = e.touches[0].clientY;
+      const track = document.getElementById("swipeMonsterTrack");
+      if (!box || !track) return;
+
+      let startX = 0;
+      let currentDx = 0;
+      let dragging = false;
+      const width = box.clientWidth || 210;
+
+      const baseOffset = state.wardenType === "demon" ? 0 : -width;
+      track.style.transition = "none";
+      track.style.transform = `translate3d(${baseOffset}px, 0, 0)`;  box.addEventListener("touchstart", (e) => { if (!e.touches \vert{}\vert{} !e.touches.length) return; startX = e.touches[0].clientX; currentDx = 0; dragging = true; track.style.transition = "none"; }, { passive: true });  box.addEventListener("touchmove", (e) => { if (!dragging \vert{}\vert{} !e.touches \vert{}\vert{} !e.touches.length) return; const dx = e.touches[0].clientX - startX; if (state.wardenType === "demon") { currentDx = Math.max(-width, Math.min(0, dx)); } else { currentDx = Math.max(0, Math.min(width, dx)); } track.style.transform = `translate3d(${baseOffset + currentDx}px, 0, 0)`;
       }, { passive: true });
-      box.addEventListener("touchend", (e) => {
-        if (!e.changedTouches || !e.changedTouches.length) return;
-        const dx = e.changedTouches[0].clientX - swipeStartX;
-        const dy = e.changedTouches[0].clientY - swipeStartY;
-        if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy)) {
-          setWardenType(state.wardenType === "demon" ? "eye" : "demon");
+
+      box.addEventListener("touchend", () => {
+        if (!dragging) return;
+        dragging = false;
+        const threshold = width * 0.28;
+        track.style.transition = "transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)";
+
+        if (state.wardenType === "demon" && currentDx < -threshold) {
+          track.style.transform = `translate3d(${-width}px, 0, 0)`; setTimeout(() => setWardenType("eye"), 210); } else if (state.wardenType === "eye" && currentDx > threshold) { track.style.transform = `translate3d(0px, 0, 0)`; setTimeout(() => setWardenType("demon"), 210); } else { track.style.transform = `translate3d(${baseOffset}px, 0, 0)`;
         }
       }, { passive: true });
     }
@@ -961,53 +1041,51 @@
       return `<span class="mono-app-icon">${icons[type] || icons.tg}</span>`;
     }
 
-    function renderMonster(allowSwipe = false) {
+    function renderSingleMonster(type, attachGazeId = false) {
       const cls = state.enraged ? "monster-wrap enraged" : "monster-wrap";
       const isDark = Boolean(state.darkTheme);
-      const swipeAttr = allowSwipe ? `id="swipeMonsterBox"` : "";
 
-      if (state.wardenType === "eye") {
+      if (type === "eye") {
         const tx = Number(state.lookX || 0).toFixed(1);
         const ty = Number(state.lookY || 0).toFixed(1);
         const scleraFill = isDark ? "#f6f8fb" : "#151922";
-        const scleraStroke = isDark ? "#ffffff" : "#0b0d12";
-        const highlightFill = isDark ? "#ffffff" : "rgba(255,255,255,0.45)";
+        const svgId = attachGazeId ? `id="eyeMonsterSvg"` : "";
+        const pupilId = attachGazeId ? `id="eyePupilGroup"` : "";
 
         return `
-          <div ${swipeAttr} class="${cls}">
-            <svg id="eyeMonsterSvg" class="monster-svg" viewBox="0 0 180 180">
+          <div class="${cls}">
+            <svg ${svgId} class="monster-svg" viewBox="0 0 180 180">
               <defs>
-                <radialGradient id="alienIrisGrad" cx="40%" cy="35%" r="65%">
-                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
-                  <stop offset="55%" stop-color="var(--accent)" />
+                <radialGradient id="alienIris-${attachGazeId ? 'main' : 'alt'}" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3" />
+                  <stop offset="60%" stop-color="var(--accent)" />
                   <stop offset="100%" stop-color="var(--accent)" />
                 </radialGradient>
               </defs>
-              <!-- Вертикальный глаз «пришельца» -->
-              <path d="M90 12 C136 46, 146 134, 90 168 C34 134, 44 46, 90 12 Z" fill="${scleraFill}" stroke="${scleraStroke}" stroke-width="2.2"/>
-              <path d="M68 42 C82 28, 102 28, 114 42" fill="none" stroke="${highlightFill}" stroke-width="2" stroke-linecap="round"/>
-              <g id="eyePupilGroup" style="transform: translate(${tx}px, ${ty}px); transition: transform 0.14s ease-out;">
-                <ellipse cx="90" cy="90" rx="22" ry="34" fill="url(#alienIrisGrad)" stroke="${isDark ? '#ffffff' : 'rgba(0,0,0,0.2)'}" stroke-width="1.5"/>
-                ${isDark ? "" : `<ellipse cx="90" cy="90" rx="6" ry="15" fill="#090b0e"/>`}
-                <ellipse cx="83" cy="76" rx="4.2" ry="7" fill="#ffffff" opacity="0.88"/>
+              <path d="M90 12 C136 46, 146 134, 90 168 C34 134, 44 46, 90 12 Z" fill="${scleraFill}"/>
+              <g ${pupilId} style="transform: translate(${tx}px,${ty}px); transition: transform 0.14s ease-out;">
+                <ellipse cx="90" cy="90" rx="22" ry="34" fill="url(#alienIris-${attachGazeId ? 'main' : 'alt'})"/>
+                <!-- Вертикальный тонкий зрачок и на светлом, и на тёмном фоне -->
+                <ellipse cx="90" cy="90" rx="3.4" ry="16" fill="#090b0e"/>
+                <ellipse cx="83" cy="76" rx="3.8" ry="6.5" fill="#ffffff" opacity="0.85"/>
               </g>
             </svg>
           </div>
         `;
       }
 
-      const demonFill = isDark ? "#f7f8fa" : "url(#demonDarkGrad)";
-      const cutoutFill = isDark ? "var(--bg)" : "url(#toothLightGrad)";
+      const demonFill = isDark ? "#f7f8fa" : "url(#demonGrad)";
+      const cutoutFill = isDark ? "var(--bg)" : "url(#toothGrad)";
 
       return `
-        <div ${swipeAttr} class="${cls}">
+        <div class="${cls}">
           <svg class="monster-svg" viewBox="0 0 240 175">
             <defs>
-              <linearGradient id="demonDarkGrad" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id="demonGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#2c313c" />
                 <stop offset="100%" stop-color="#0b0d12" />
               </linearGradient>
-              <linearGradient id="toothLightGrad" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id="toothGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#ffffff" />
                 <stop offset="100%" stop-color="#dce2ea" />
               </linearGradient>
@@ -1026,11 +1104,27 @@
       `;
     }
 
-    function renderMinimalLock() {
+    function renderMonsterSlider() {
       return `
-        <button class="minimal-lock-btn" onclick="toggleLockOrBreach()" title="Замок / Срыв">
+        <div id="swipeMonsterBox" class="swipe-stage">
+          <div id="swipeMonsterTrack" class="swipe-track">
+            <div class="monster-slide">${renderSingleMonster("demon", false)}</div>
+            <div class="monster-slide">${renderSingleMonster("eye", true)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMinimalLock() {
+      const pulseClass = state.lockAnim ? "lock-pulse" : "";
+      const shacklePath = state.isLocked
+        ? `<path class="minimal-lock-stroke" d="M7 13 V8.5 A6 6 0 0 1 19 8.5 V13" />`
+        : `<path class="minimal-lock-stroke" d="M7 13 V8.5 A6 6 0 0 1 19 8.5 V10" />`;
+
+      return `
+        <button class="minimal-lock-btn ${pulseClass}" onclick="toggleLockOrBreach()" title="Замок">
           <svg width="26" height="30" viewBox="0 0 26 30">
-            <path class="minimal-lock-stroke" d="M7 13 V8.5 A6 6 0 0 1 19 8.5 V13" />
+            ${shacklePath}
             <rect class="minimal-lock-stroke" x="4.5" y="13" width="17" height="13.5" rx="3" />
           </svg>
         </button>
@@ -1074,7 +1168,9 @@
     }
 
     function renderHome() {
-      const nearestSec = getNearestSeconds();
+      const shortest = getShortestActiveApp();
+      const timerDisplay = shortest ? formatMinutesLabel(shortest.minutes) : "00:00";
+
       const appRows = state.apps.map(app => `
         <div class="glass-app-row">
           <div class="glass-app-left">
@@ -1097,226 +1193,5 @@
           <span class="trial-label">Free trial</span>
           <span class="quota-label">${state.hasPro ? "PRO" : state.freeLimitLabel}</span>
         </div>
-        ${renderMonster(false)}
-        <div class="center-lock-block">
-          <div id="liveMainTimer" class="main-timer">${state.isLocked ? formatSeconds(nearestSec) : "00:00"}</div>
-          ${renderMinimalLock()}
-        </div>
-        <div class="liquid-glass-panel glass-peninsula">
-          <div class="scroll-app-list">${appRows}</div>
-        </div>
-      `;
-    }
-
-    function renderStatistic() {
-      const saved = calculateSavedMinutes();
-      const axisMax = getBreachAxisMax();
-      const axisMid = Math.round(axisMax / 2);
-
-      const bars = state.tenDayBreaches.map(v => {
-        const val = Math.max(0, Number(v || 0));
-        const pct = Math.min(100, (val / axisMax) * 100);
-        const pxHeight = val === 0 ? 3 : Math.max(8, Math.round((pct / 100) * 116));
-        return `<div class="bar-10" style="height:${pxHeight}px"></div>`;
-      }).join("");
-
-      const dayLabels = Array.from({ length: 10 }, (_, i) => `Д${i + 1}`)
-        .map(d => `<span>${d}</span>`).join("");
-
-      return `
-        <div class="top-header">
-          <span class="section-title">Statistic</span>
-          <span class="quota-label">Серия ${state.streakDays}д</span>
-        </div>
-        <div class="liquid-glass-panel" style="margin-bottom: 14px;">
-          <div class="glass-row-item"><span>Сэкономлено времени</span><strong>${saved} мин</strong></div>
-          <div class="glass-row-item"><span>Активных блокировок</span><strong>${state.apps.filter(a => a.active).length}</strong></div>
-          <div class="glass-row-item"><span>Бесплатных срывов</span><strong>${state.breaches}</strong></div>
-          <div class="glass-row-item"><span>Платных выходов</span><strong>${state.paidExits}</strong></div>
-        </div>
-        <div class="liquid-glass-panel glass-peninsula">
-          <div class="glass-sub" style="font-weight:600;">Срывы за 10 дней · шкала до ${axisMax}</div>
-          <div class="chart-wrap">
-            <div class="y-axis">
-              <span>${axisMax}</span>
-              <span>${axisMid}</span>
-              <span>0</span>
-            </div>
-            <div class="chart-plot-col">
-              <div class="bars-10">${bars}</div>
-              <div class="days-10">${dayLabels}</div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderProfilesListInGlass() {
-      return `
-        <div class="top-header">
-          <span class="section-title">Protocols</span>
-          <span class="quota-label">Profiles</span>
-        </div>
-        <div class="liquid-glass-panel glass-peninsula">
-          ${state.profiles.map(p => `
-            <div class="glass-row-item">
-              <div>
-                <div style="font-weight:600; font-size:14px;">${p.name}</div>
-                <div class="glass-sub">${p.days}</div>
-              </div>
-              <button class="plain-btn ${p.enabled ? 'accent' : 'glass-muted'}" onclick="toggleProfile('${p.id}')">
-                ${p.enabled ? "ON" : "OFF"}
-              </button>
-            </div>
-          `).join("")}
-        </div>
-      `;
-    }
-
-    /* Двойные разрезанные круги: верхний срез съехал плотно без большого зазора */
-    function renderSplitCircles() {
-      return COLOR_PAIRS.map(pair => {
-        const isActive = state.bgColor === pair.bg && state.textColor === pair.text && state.accentColor === pair.accent;
-        return `
-          <button
-            class="split-circle-btn ${isActive ? 'active' : ''}"
-            title="${pair.label}"
-            onclick="applyColorPair('${pair.id}')"
-          >
-            <svg width="52" height="52" viewBox="0 0 52 52" overflow="visible">
-              <defs>
-                <clipPath id="topHalf-${pair.id}">
-                  <polygon points="-8,-8 60,-8 60,19 -8,33" />
-                </clipPath>
-                <clipPath id="botHalf-${pair.id}">
-                  <polygon points="-8,33 60,19 60,60 -8,60" />
-                </clipPath>
-              </defs>
-              <g clip-path="url(#botHalf-${pair.id})" transform="translate(1, 1)">
-                <circle cx="26" cy="26" r="21" fill="${pair.bg}" stroke="rgba(255,255,255,0.25)" stroke-width="1.2" />
-              </g>
-              <g clip-path="url(#topHalf-${pair.id})" transform="translate(-1, -1)">
-                <circle cx="26" cy="26" r="21" fill="${pair.text}" stroke="rgba(255,255,255,0.25)" stroke-width="1.2" />
-              </g>
-            </svg>
-          </button>
-        `;
-      }).join("");
-    }
-
-    function renderProtocols() {
-      if (state.protocolSubtab === "statistic") {
-        return renderStatistic();
-      }
-      if (state.protocolSubtab === "profiles") {
-        return renderProfilesListInGlass();
-      }
-
-      return `
-        <div class="top-header">
-          <span class="section-title">Protocols</span>
-          <span class="quota-label">Custom</span>
-        </div>
-        <div class="inline-actions" style="justify-content:center; gap:24px; margin-bottom:4px;">
-          <button class="plain-btn ${state.wardenType === 'demon' ? 'accent' : 'muted'}" onclick="setWardenType('demon')">Демон</button>
-          <button class="plain-btn ${state.wardenType === 'eye' ? 'accent' : 'muted'}" onclick="setWardenType('eye')">Глаз</button>
-        </div>
-        ${renderMonster(true)}
-        <div class="liquid-glass-panel glass-peninsula">
-          <div class="split-palette-row">${renderSplitCircles()}</div>
-        </div>
-      `;
-    }
-
-    function renderPlan() {
-      return `
-        <div class="top-header">
-          <span class="section-title">Plan</span>
-          <span class="quota-label">${state.hasPro ? "PRO" : state.freeLimitLabel}</span>
-        </div>
-        <div class="liquid-glass-panel glass-peninsula">
-          <div class="glass-row-item">
-            <div>
-              <div style="font-weight:600;">FREE старт</div>
-              <div class="glass-sub">Базовый лимит ${state.freeLimitLabel} и стандартные надзиратели</div>
-            </div>
-            <span class="glass-sub">${!state.hasPro ? "Активен" : "База"}</span>
-          </div>
-          <div class="glass-row-item">
-            <div>
-              <div style="font-weight:600;">Разовый выход</div>
-              <div class="glass-sub">Снятие блокировки в тарифе PRO</div>
-            </div>
-            <strong>50 Stars</strong>
-          </div>
-          <div class="glass-row-item">
-            <div>
-              <div style="font-weight:600;">PRO подписка</div>
-              <div class="glass-sub">3 дня триал · все палитры · профили и детализация</div>
-            </div>
-            <strong>250 Stars / мес</strong>
-          </div>
-          <div style="margin-top:16px;">
-            <button class="plain-btn accent" onclick="activateProDemo()">
-              ${state.hasPro ? "Отключить демо-PRO" : "Активировать демо-PRO"}
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderContacts() {
-      return `
-        <div class="top-header">
-          <span class="section-title">Contacts</span>
-          <span class="quota-label">Связь</span>
-        </div>
-        <div class="liquid-glass-panel glass-peninsula">
-          <div class="glass-row-item">
-            <div>
-              <div style="font-weight:600;">Поддержка</div>
-              <div class="glass-sub">support@nadziratel.app</div>
-            </div>
-            <button class="plain-btn accent" onclick="copySupportEmail()">
-              ${state.contactCopied ? "СКОПИРОВАНО" : "КОПИРОВАТЬ"}
-            </button>
-          </div>
-          <div class="glass-row-item">
-            <span>Канал / Mini App</span>
-            <span class="glass-sub">@nadziratel_app</span>
-          </div>
-          <div style="margin-top:12px;">
-            <div class="glass-sub" style="margin-bottom:6px;">Быстрая заметка / баг-репорт</div>
-            <textarea id="contactNoteField" class="glass-input" rows="2" placeholder="Напиши предложение или замеченный баг...">${state.contactNote || ""}</textarea>
-            <div class="inline-actions" style="margin-top:10px;">
-              <button class="plain-btn accent" onclick="sendContactMessage()">Сохранить обращение</button>
-              ${state.contactSent ? `<span id="savedToast" class="fade-toast">Сохранено локально</span>` : ""}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function render() {
-      const stage = document.getElementById("stage");
-      if (!stage) return;
-      try {
-        applyThemeVars();
-        renderRail();
-        if (state.screen === "home") stage.innerHTML = renderHome();
-        else if (state.screen === "protocols") stage.innerHTML = renderProtocols();
-        else if (state.screen === "profiles") stage.innerHTML = renderProfilesListInGlass();
-        else if (state.screen === "statistic") stage.innerHTML = renderStatistic();
-        else if (state.screen === "plan") stage.innerHTML = renderPlan();
-        else if (state.screen === "contacts") stage.innerHTML = renderContacts();
-        else stage.innerHTML = renderHome();
-        bindMonsterSwipe();
-      } catch (err) {
-        stage.innerHTML = `<div class="liquid-glass-panel"><div style="font-weight:700;">Ошибка отрисовки</div><button class="plain-btn accent" style="margin-top:10px;" onclick="localStorage.clear(); location.reload();">Сбросить</button></div>`;
-      }
-    }
-
-    render();
-  </script>
-</body>
-</html>
+        ${renderSingleMonster(state.wardenType, true)}
+        <div class="center
