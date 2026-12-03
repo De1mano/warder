@@ -14,10 +14,10 @@
       --line: rgba(20, 22, 26, 0.09);
       --accent: #ff5a2a;
       --accent-soft: rgba(255, 90, 42, 0.18);
-      --glass-bg: rgba(14, 17, 23, 0.84);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --glass-text: #f3f5f8;
-      --glass-muted: rgba(243, 245, 248, 0.64);
+      --glass-base: rgba(14, 17, 23, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-text: #f5f7fa;
+      --glass-muted: rgba(245, 247, 250, 0.66);
       --radius: 22px;
     }
 
@@ -136,31 +136,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .subtabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-      flex-shrink: 0;
-    }
-
-    .subtab-btn {
-      background: none;
-      border: none;
-      padding: 2px 0;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      transition: color 0.2s ease;
-    }
-
-    .subtab-btn.active {
-      color: var(--accent);
-    }
-
     .monster-wrap {
       display: flex;
       justify-content: center;
@@ -181,18 +156,10 @@
     }
 
     .monster-svg {
-      width: 196px;
-      height: 150px;
+      width: 204px;
+      height: 156px;
       overflow: visible;
-    }
-
-    .monster-part {
-      fill: var(--text);
-      transition: fill 0.22s ease;
-    }
-
-    .monster-wrap.enraged .monster-part {
-      fill: var(--accent);
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.14));
     }
 
     .center-lock-block {
@@ -236,19 +203,41 @@
       stroke-linejoin: round;
     }
 
+    /* Жидкое стекло с сильно размытым переливающимся фоном внутри */
     .liquid-glass-panel {
-      background: var(--glass-bg);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      position: relative;
+      overflow: hidden;
+      background: var(--glass-base);
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
       padding: 12px 14px;
       color: var(--glass-text);
-      box-shadow: 0 -6px 24px rgba(10, 13, 18, 0.14);
-      transition: background 0.25s ease;
+      box-shadow: 0 -6px 26px rgba(10, 13, 18, 0.16);
+      isolation: isolate;
     }
 
-    /* Полуостров до самого нижнего края экрана */
+    .liquid-glass-panel::before {
+      content: "";
+      position: absolute;
+      inset: -28px;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255, 90, 42, 0.34), transparent 48%),
+        radial-gradient(circle at 82% 28%, rgba(124, 92, 255, 0.28), transparent 52%),
+        radial-gradient(circle at 55% 82%, rgba(34, 197, 178, 0.22), transparent 55%),
+        linear-gradient(155deg, rgba(24, 28, 38, 0.88), rgba(11, 13, 19, 0.92));
+      filter: blur(22px);
+      animation: glass-shift 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes glass-shift {
+      0% { transform: translate3d(-4px, -3px, 0) scale(1.03); }
+      100% { transform: translate3d(5px, 4px, 0) scale(1.06); }
+    }
+
     .glass-peninsula {
       flex: 1 0 auto;
       display: flex;
@@ -294,8 +283,8 @@
       width: 26px;
       height: 26px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.1);
-      color: #b7becb;
+      background: rgba(255, 255, 255, 0.11);
+      color: #c3cad6;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -362,7 +351,6 @@
       font-weight: 500;
     }
 
-    /* Лёгкое затемнение при срыве, чтобы монстра было отлично видно */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -434,7 +422,7 @@
 
     .bar {
       flex: 1;
-      background: var(--accent);
+      background: linear-gradient(180deg, var(--accent), rgba(255, 90, 42, 0.55));
       border-radius: 6px 6px 0 0;
       min-height: 6px;
       transition: height 0.25s ease;
@@ -448,47 +436,29 @@
       margin-top: 6px;
     }
 
-    /* Разрезанные круги: верх = цвет текста, низ = цвет фона */
     .split-palette-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 16px;
       align-items: center;
       justify-content: center;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .split-circle-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.22);
+      width: 52px;
+      height: 52px;
+      border: none;
       padding: 0;
-      overflow: hidden;
-      cursor: pointer;
-      position: relative;
       background: transparent;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      overflow: visible;
+      transition: transform 0.2s ease, filter 0.2s ease;
     }
 
     .split-circle-btn.active {
       transform: scale(1.14);
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    .subtext-area {
-      width: 100%;
-      min-height: 92px;
-      border: none;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      background: transparent;
-      color: var(--glass-text);
-      font-family: inherit;
-      font-size: 14px;
-      padding: 6px 0;
-      resize: none;
-      outline: none;
+      filter: drop-shadow(0 0 10px var(--accent));
     }
 
     .inline-actions {
@@ -540,9 +510,8 @@
       } catch (e) {}
     }
 
-    const STORAGE_KEY = "nadziratel_mvp_state_v6";
+    const STORAGE_KEY = "nadziratel_mvp_state_v7";
 
-    /* Подобранные пары: top = цвет текста, bottom = цвет фона */
     const COLOR_PAIRS = [
       { id: "classic", label: "Классика", text: "#14161a", bg: "#f6f7f9", rail: "#eef0f4" },
       { id: "cream", label: "Тёплый лён", text: "#1c1917", bg: "#faf6f0", rail: "#f1ece3" },
@@ -567,7 +536,7 @@
       railColor: "#eef0f4",
       textColor: "#14161a",
       accentColor: "#ff5a2a",
-      glassBgColor: "rgba(14, 17, 23, 0.84)",
+      glassBaseColor: "rgba(14, 17, 23, 0.78)",
       lookX: 0,
       lookY: 0,
       apps: [
@@ -584,11 +553,7 @@
         { id: "evening", name: "Вечер без лент", days: "Ежедневно · 21:00–23:30", enabled: false },
         { id: "weekend", name: "Выходной режим", days: "Сб–Вс · 10:00–16:00", enabled: false }
       ],
-      weeklyMinutes: [25, 40, 15, 35, 30, 12, 0],
-      subtextContext: "Флирт",
-      subtextInput: "",
-      subtextResult: null,
-      copiedIdx: null
+      weeklyMinutes: [25, 40, 15, 35, 30, 12, 0]
     };
 
     function loadState() {
@@ -623,12 +588,11 @@
       root.style.setProperty("--rail-bg", state.railColor || "#eef0f4");
       root.style.setProperty("--text", state.textColor || "#14161a");
       root.style.setProperty("--accent", state.accentColor || "#ff5a2a");
-      root.style.setProperty("--glass-bg", state.glassBgColor || "rgba(14, 17, 23, 0.84)");
+      root.style.setProperty("--glass-base", state.glassBaseColor || "rgba(14, 17, 23, 0.78)");
     }
 
     function setScreen(name) {
       state.screen = name;
-      state.copiedIdx = null;
       saveState();
       render();
     }
@@ -738,71 +702,6 @@
       render();
     }
 
-    function setSubtextContext(ctx) {
-      state.subtextContext = ctx;
-      saveState();
-      render();
-    }
-
-    function analyzeSubtext() {
-      const field = document.getElementById("subtextField");
-      const text = (field ? field.value : state.subtextInput || "").trim();
-      state.subtextInput = text;
-      const ctx = state.subtextContext || "Флирт";
-
-      const presets = {
-        "Флирт": {
-          score: "Интерес 72% · Напряжение 25%",
-          meaning: "Собеседник оставляет крючок для продолжения диалога и проверяет твою вовлечённость.",
-          replies: [
-            "Зависит от того, насколько честный ответ тебе нужен сейчас.",
-            "Звучит как провокация — давай посмотрим, куда это ведёт.",
-            "Прямо и спокойно: скажи как есть, без намёков."
-          ]
-        },
-        "Холод": {
-          score: "Интерес 28% · Напряжение 64%",
-          meaning: "Короткие или отстранённые формулировки показывают нехватку ресурса либо уход от сближения.",
-          replies: [
-            "Понял, не дёргаю — напиши, когда будет удобно.",
-            "Без лишней драмы: если сейчас не до этого, так и скажи.",
-            "Вижу, что темп сбавился — давай паузу."
-          ]
-        },
-        "Ссора": {
-          score: "Интерес 45% · Напряжение 82%",
-          meaning: "В фразе зашита обида или защита — спор легко раскрутить, если отвечать в том же тоне.",
-          replies: [
-            "Давай без взаимных уколов: что именно тебя задело?",
-            "Слышу, что сейчас накал — выдохнем и обсудим позже.",
-            "Жёстко и по делу: я не готов общаться в таком тоне."
-          ]
-        },
-        "Границы": {
-          score: "Интерес 50% · Напряжение 58%",
-          meaning: "Идёт проверка, насколько легко ты уступаешь своё время или правила.",
-          replies: [
-            "Сейчас не смогу, но могу вернуться к этому завтра.",
-            "У меня жёсткий слот до вечера, давай позже.",
-            "Нет, этот вариант мне не подходит."
-          ]
-        }
-      };
-
-      state.subtextResult = { context: ctx, ...(presets[ctx] || presets["Флирт"]) };
-      saveState();
-      render();
-    }
-
-    function copyReply(idx, text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      }
-      state.copiedIdx = idx;
-      render();
-    }
-
-    /* Слежение большого Глаза за пальцем/курсором/нажатиями */
     function updateEyeGaze(clientX, clientY) {
       const pupil = document.getElementById("eyePupilGroup");
       const eyeSvg = document.getElementById("eyeMonsterSvg");
@@ -813,10 +712,8 @@
       const dx = clientX - cx;
       const dy = clientY - cy;
       const angle = Math.atan2(dy, dx);
-      const maxX = 24;
-      const maxY = 12;
-      const tx = Math.cos(angle) * Math.min(maxX, Math.abs(dx) * 0.14);
-      const ty = Math.sin(angle) * Math.min(maxY, Math.abs(dy) * 0.14);
+      const tx = Math.cos(angle) * Math.min(24, Math.abs(dx) * 0.14);
+      const ty = Math.sin(angle) * Math.min(12, Math.abs(dy) * 0.14);
       state.lookX = tx;
       state.lookY = ty;
       pupil.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px)`;
@@ -845,18 +742,38 @@
 
     function renderMonster() {
       const cls = state.enraged ? "monster-wrap enraged" : "monster-wrap";
+      const mainFill = state.enraged ? "url(#monsterEnragedGrad)" : "url(#monsterBodyGrad)";
+
       if (state.wardenType === "eye") {
         const tx = Number(state.lookX || 0).toFixed(1);
         const ty = Number(state.lookY || 0).toFixed(1);
         return `
           <div class="${cls}">
             <svg id="eyeMonsterSvg" class="monster-svg" viewBox="0 0 240 160">
-              <path class="monster-part" d="M16 80 Q120 8 224 80 Q120 152 16 80 Z"/>
-              <circle cx="120" cy="80" r="38" fill="var(--bg)"/>
+              <defs>
+                <linearGradient id="monsterBodyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2c313c" />
+                  <stop offset="100%" stop-color="#0d0f14" />
+                </linearGradient>
+                <linearGradient id="monsterEnragedGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ff7b47" />
+                  <stop offset="100%" stop-color="#c92a00" />
+                </linearGradient>
+                <radialGradient id="irisGrad" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#ff9366" />
+                  <stop offset="65%" stop-color="var(--accent)" />
+                  <stop offset="100%" stop-color="#7c1d00" />
+                </radialGradient>
+              </defs>
+              <path d="M16 80 Q120 8 224 80 Q120 152 16 80 Z" fill="${mainFill}"/>
+              <path d="M36 74 Q120 22 204 74" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="120" cy="80" rx="40" ry="36" fill="#eef1f6"/>
+              <ellipse cx="120" cy="74" rx="34" ry="18" fill="rgba(0,0,0,0.08)"/>
               <g id="eyePupilGroup" style="transform: translate(${tx}px, ${ty}px); transition: transform 0.14s ease-out;">
-                <circle cx="120" cy="80" r="20" fill="var(--accent)"/>
-                <circle cx="120" cy="80" r="10" fill="var(--text)"/>
-                <circle cx="114" cy="74" r="4" fill="#ffffff"/>
+                <circle cx="120" cy="80" r="20" fill="url(#irisGrad)"/>
+                <circle cx="120" cy="80" r="9.5" fill="#090b0e"/>
+                <circle cx="113" cy="73" r="4.5" fill="#ffffff" opacity="0.9"/>
+                <circle cx="126" cy="86" r="2" fill="#ffffff" opacity="0.55"/>
               </g>
             </svg>
           </div>
@@ -866,15 +783,32 @@
       return `
         <div class="${cls}">
           <svg class="monster-svg" viewBox="0 0 240 175">
-            <path class="monster-part" d="M24 58 C46 38, 76 42, 102 64 C82 68, 52 68, 24 58 Z"/>
-            <path class="monster-part" d="M216 58 C194 38, 164 42, 138 64 C158 68, 188 68, 216 58 Z"/>
-            <path class="monster-part" d="M46 92 C86 112, 154 112, 194 92 C188 134, 158 158, 120 158 C82 158, 52 134, 46 92 Z"/>
-            <polygon points="74,104 82,122 90,106" fill="var(--bg)"/>
-            <polygon points="104,108 112,128 120,109" fill="var(--bg)"/>
-            <polygon points="132,109 140,128 148,108" fill="var(--bg)"/>
-            <polygon points="154,106 162,122 170,104" fill="var(--bg)"/>
-            <polygon points="90,148 97,131 104,149" fill="var(--bg)"/>
-            <polygon points="136,149 143,131 150,148" fill="var(--bg)"/>
+            <defs>
+              <linearGradient id="monsterBodyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2c313c" />
+                <stop offset="100%" stop-color="#0b0d12" />
+              </linearGradient>
+              <linearGradient id="monsterEnragedGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ff7b47" />
+                <stop offset="100%" stop-color="#c92a00" />
+              </linearGradient>
+              <linearGradient id="toothGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#d7dde6" />
+              </linearGradient>
+            </defs>
+            <path d="M24 58 C46 38, 76 42, 102 64 C82 68, 52 68, 24 58 Z" fill="${mainFill}"/>
+            <path d="M216 58 C194 38, 164 42, 138 64 C158 68, 188 68, 216 58 Z" fill="${mainFill}"/>
+            <path d="M34 52 C52 39, 76 43, 96 58" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M206 52 C188 39, 164 43, 144 58" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M46 92 C86 112, 154 112, 194 92 C188 134, 158 158, 120 158 C82 158, 52 134, 46 92 Z" fill="${mainFill}"/>
+            <path d="M56 98 C92 115, 148 115, 184 98" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round"/>
+            <polygon points="74,104 82,122 90,106" fill="url(#toothGrad)"/>
+            <polygon points="104,108 112,128 120,109" fill="url(#toothGrad)"/>
+            <polygon points="132,109 140,128 148,108" fill="url(#toothGrad)"/>
+            <polygon points="154,106 162,122 170,104" fill="url(#toothGrad)"/>
+            <polygon points="90,148 97,131 104,149" fill="url(#toothGrad)"/>
+            <polygon points="136,149 143,131 150,148" fill="url(#toothGrad)"/>
           </svg>
         </div>
       `;
@@ -891,7 +825,6 @@
       `;
     }
 
-    /* 4 шарика соответствуют 4 основным вкладкам: Home, Protocols (включая подвкладки), Plan, Contacts */
     function getActiveDotIndex() {
       if (state.screen === "home") return 0;
       if (state.screen === "protocols" || state.screen === "profiles" || state.screen === "statistic") return 1;
@@ -963,7 +896,6 @@
       `;
     }
 
-    /* Статистика: верхние показатели отдельно, гистограмма — отдельное жидкое стекло до низа экрана */
     function renderStatistic() {
       const maxVal = Math.max(10, ...state.weeklyMinutes);
       const bars = state.weeklyMinutes.map(v => {
@@ -1010,19 +942,31 @@
       `;
     }
 
+    /* Двойные разрезанные круги со сдвигом по диагонали как на последнем скетче */
     function renderSplitCircles() {
       return COLOR_PAIRS.map(pair => {
         const isActive = state.bgColor === pair.bg && state.textColor === pair.text;
         return `
           <button
             class="split-circle-btn ${isActive ? 'active' : ''}"
-            title="${pair.label} (верх: текст, низ: фон)"
+            title="${pair.label}: верх — текст, низ — фон"
             onclick="applyColorPair('${pair.id}')"
           >
-            <svg width="44" height="44" viewBox="0 0 44 44">
-              <circle cx="22" cy="22" r="22" fill="${pair.bg}" />
-              <path d="M0 0 H44 V22 Q22 14 0 22 Z" fill="${pair.text}" />
-              <line x1="0" y1="22" x2="44" y2="22" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+            <svg width="52" height="52" viewBox="-4 -4 60 60" overflow="visible">
+              <defs>
+                <clipPath id="topSlice-${pair.id}">
+                  <polygon points="-10,-10 56,-10 56,10 -4,44 -10,44" />
+                </clipPath>
+                <clipPath id="botSlice-${pair.id}">
+                  <polygon points="-10,58 56,14 56,58 -10,58" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#botSlice-${pair.id})" transform="translate(2.5, 2.5)">
+                <circle cx="26" cy="26" r="21" fill="${pair.bg}" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+              </g>
+              <g clip-path="url(#topSlice-${pair.id})" transform="translate(-2.5, -2.5)">
+                <circle cx="26" cy="26" r="21" fill="${pair.text}" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+              </g>
             </svg>
           </button>
         `;
@@ -1030,14 +974,6 @@
     }
 
     function renderProtocols() {
-      const subbar = `
-        <div class="subtabs">
-          <button class="subtab-btn ${state.protocolSubtab === 'customization' ? 'active' : ''}" onclick="setSubtab('customization')">Customization</button>
-          <button class="subtab-btn ${state.protocolSubtab === 'profiles' ? 'active' : ''}" onclick="setSubtab('profiles')">Profiles</button>
-          <button class="subtab-btn ${state.protocolSubtab === 'statistic' ? 'active' : ''}" onclick="setSubtab('statistic')">Statistic</button>
-        </div>
-      `;
-
       let content = "";
       if (state.protocolSubtab === "customization") {
         content = `
@@ -1058,22 +994,14 @@
       }
 
       if (state.protocolSubtab === "statistic") {
-        return `
-          <div class="top-header">
-            <span class="section-title">Protocols</span>
-            <button class="plain-btn muted" onclick="setScreen('home')">← Home</button>
-          </div>
-          ${subbar}
-          ${content}
-        `;
+        return content;
       }
 
       return `
         <div class="top-header">
           <span class="section-title">Protocols</span>
-          <button class="plain-btn muted" onclick="setScreen('home')">← Home</button>
+          <span class="quota-label">${state.protocolSubtab === "customization" ? "Custom" : "Profiles"}</span>
         </div>
-        ${subbar}
         ${content}
       `;
     }
