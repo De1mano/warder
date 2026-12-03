@@ -242,3 +242,921 @@
       stroke-width: 2.2;
       stroke-linecap: round;
       stroke-linejoin: round;
+      transition: stroke var(--anim-speed) var(--anim-curve);
+    }
+
+    /* Жидкое стекло в тон тёмного фона монстра из 3-й генерации */
+    .liquid-glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      color: var(--glass-text);
+      box-shadow: 0 14px var(--shadow-blur) rgba(10, 13, 18, calc(var(--shadow-strength) * 1.6));
+      transition: background var(--anim-speed) var(--anim-curve), border-radius var(--anim-speed) var(--anim-curve), box-shadow var(--anim-speed) var(--anim-curve);
+    }
+
+    .scroll-app-list {
+      max-height: 236px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      touch-action: pan-y;
+      padding-right: 2px;
+    }
+
+    .glass-app-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 10px;
+    }
+
+    .glass-app-row:last-child {
+      border-bottom: none;
+    }
+
+    .glass-app-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    /* Единый цвет иконок внутри списка */
+    .mono-app-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #b7becb;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mono-app-icon svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    .glass-app-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--glass-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .glass-app-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .glass-timer-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--glass-muted);
+      min-width: 44px;
+      text-align: right;
+    }
+
+    .glass-timer-val.active-app {
+      color: var(--glass-text);
+    }
+
+    .plain-btn {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: inherit;
+      cursor: pointer;
+      transition: color var(--anim-speed) var(--anim-curve), opacity var(--anim-speed) var(--anim-curve);
+    }
+
+    .plain-btn.accent {
+      color: var(--accent);
+    }
+
+    .plain-btn.muted {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .plain-btn.glass-muted {
+      color: var(--glass-muted);
+      font-weight: 500;
+    }
+
+    /* Модалка срыва */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 17, 23, 0.52);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 30;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-glass {
+      width: 100%;
+      max-width: 360px;
+      background: var(--glass-bg);
+      color: var(--glass-text);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      box-shadow: 0 20px calc(var(--shadow-blur) * 1.8) rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 18px;
+      align-items: flex-start;
+    }
+
+    /* Единые элементы для остальных экранов в том же стиле */
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--text);
+    }
+
+    .glass-row-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 14px;
+      gap: 10px;
+    }
+
+    .glass-row-item:last-child {
+      border-bottom: none;
+    }
+
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 86px;
+      margin-top: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .bar {
+      flex: 1;
+      background: var(--accent);
+      border-radius: 6px 6px 0 0;
+      min-height: 6px;
+      transition: height var(--anim-speed) var(--anim-curve);
+    }
+
+    .day-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--glass-muted);
+      margin-top: 6px;
+    }
+
+    .palette-row {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .color-orb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      transition: transform var(--anim-speed) var(--anim-curve), box-shadow var(--anim-speed) var(--anim-curve);
+    }
+
+    .color-orb.active {
+      transform: scale(1.2);
+      box-shadow: 0 0 0 2px var(--glass-bg), 0 0 0 4px var(--accent);
+    }
+
+    .subtext-area {
+      width: 100%;
+      min-height: 92px;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      background: transparent;
+      color: var(--glass-text);
+      font-family: inherit;
+      font-size: 14px;
+      padding: 6px 0;
+      resize: none;
+      outline: none;
+    }
+
+    .studio-control {
+      padding: 11px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .studio-control:last-child {
+      border-bottom: none;
+    }
+
+    .studio-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--glass-text);
+    }
+
+    .studio-slider {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .inline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="main-stage" id="stage"></main>
+
+    <aside class="side-rail" aria-label="Навигация">
+      <div class="rail-dots" id="railDots">
+        <span class="rail-dot active"></span>
+        <span class="rail-dot"></span>
+        <span class="rail-dot"></span>
+        <span class="rail-dot"></span>
+      </div>
+
+      <nav class="rail-nav" id="railNav"></nav>
+
+      <div style="font-size: 10px; color: var(--muted); font-weight: 700; writing-mode: vertical-rl;" id="planTag">FREE</div>
+    </aside>
+  </div>
+
+  <!-- Модалка срыва: платный выход или бесплатный срыв -->
+  <div class="modal-backdrop" id="breachModal">
+    <div class="modal-glass">
+      <div style="font-size: 17px; font-weight: 700;">Попытка снятия блокировки</div>
+      <div style="font-size: 13px; color: var(--glass-muted); margin-top: 6px; line-height: 1.4;">
+        Надзиратель фиксирует выход. Выбери действие без ожидания:
+      </div>
+      <div class="modal-actions">
+        <button class="plain-btn accent" onclick="paidBreach()">Оплатить выход (50 Stars / демо)</button>
+        <button class="plain-btn" onclick="freeBreach()">Сорвать бесплатно (сброс серии и +1 срыв)</button>
+        <button class="plain-btn glass-muted" onclick="closeModal()">Остаться на посту</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const STORAGE_KEY = "nadziratel_mvp_state_v4";
+
+    const defaultState = {
+      screen: "home",
+      protocolSubtab: "customization",
+      isLocked: true,
+      enraged: false,
+      streakDays: 3,
+      savedMinutes: 145,
+      breaches: 1,
+      paidExits: 0,
+      freeLimitLabel: "60/3",
+      hasPro: false,
+      wardenType: "demon",
+      bgColor: "#f6f7f9",
+      railColor: "#eef0f4",
+      textColor: "#14161a",
+      accentColor: "#ff5a2a",
+      glassBgColor: "rgba(14, 17, 23, 0.84)",
+      radiusPx: 22,
+      shadowStrength: 0.12,
+      shadowBlurPx: 24,
+      animSpeedSec: 0.25,
+      animCurve: "cubic-bezier(0.22, 1, 0.36, 1)",
+      apps: [
+        { id: "x", name: "X", icon: "x", minutes: 15, active: true },
+        { id: "ig", name: "Instagram", icon: "ig", minutes: 135, active: true },
+        { id: "tt", name: "TikTok", icon: "tt", minutes: 25, active: true },
+        { id: "tg", name: "Telegram", icon: "tg", minutes: 60, active: true },
+        { id: "yt", name: "YouTube", icon: "yt", minutes: 15, active: true },
+        { id: "sc", name: "Snapchat", icon: "sc", minutes: 20, active: true },
+        { id: "vk", name: "Вконтакте", icon: "vk", minutes: 60, active: false }
+      ],
+      profiles: [
+        { id: "work", name: "Фокус день", days: "Пн–Пт · 09:00–18:00", enabled: true },
+        { id: "evening", name: "Вечер без лент", days: "Ежедневно · 21:00–23:30", enabled: false },
+        { id: "weekend", name: "Выходной режим", days: "Сб–Вс · 10:00–16:00", enabled: false }
+      ],
+      weeklyMinutes: [25, 40, 15, 35, 30, 12, 0],
+      subtextContext: "Флирт",
+      subtextInput: "",
+      subtextResult: null,
+      copiedIdx: null
+    };
+
+    let state = loadState();
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace("#", "");
+      if (clean.length !== 6) return `rgba(255, 90, 42, ${alpha})`;
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function applyThemeVars() {
+      const root = document.documentElement;
+      root.style.setProperty("--bg", state.bgColor);
+      root.style.setProperty("--rail-bg", state.railColor);
+      root.style.setProperty("--text", state.textColor);
+      root.style.setProperty("--accent", state.accentColor);
+      root.style.setProperty("--accent-soft", hexToRgba(state.accentColor, 0.18));
+      root.style.setProperty("--glass-bg", state.glassBgColor);
+      root.style.setProperty("--radius", `${state.radiusPx}px`);
+      root.style.setProperty("--shadow-strength", String(state.shadowStrength));
+      root.style.setProperty("--shadow-blur", `${state.shadowBlurPx}px`);
+      root.style.setProperty("--anim-speed", `${state.animSpeedSec}s`);
+      root.style.setProperty("--anim-curve", state.animCurve);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function setScreen(name) {
+      state.screen = name;
+      state.copiedIdx = null;
+      saveState();
+      render();
+    }
+
+    function setSubtab(sub) {
+      state.protocolSubtab = sub;
+      saveState();
+      render();
+    }
+
+    function getNearestMinutes() {
+      const active = state.apps.filter(a => a.active && a.minutes > 0);
+      if (!active.length) return 0;
+      return Math.min(...active.map(a => a.minutes));
+    }
+
+    function formatTimer(mins) {
+      const totalSec = Math.max(0, Math.round(mins * 60));
+      const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function toggleLockOrBreach() {
+      if (!state.isLocked) {
+        state.isLocked = true;
+        state.enraged = true;
+        saveState();
+        render();
+        setTimeout(() => {
+          state.enraged = false;
+          render();
+        }, Math.max(380, state.animSpeedSec * 1400));
+        return;
+      }
+      state.enraged = true;
+      render();
+      document.getElementById("breachModal").classList.add("open");
+    }
+
+    function closeModal() {
+      state.enraged = false;
+      document.getElementById("breachModal").classList.remove("open");
+      render();
+    }
+
+    function freeBreach() {
+      state.isLocked = false;
+      state.breaches += 1;
+      state.streakDays = 0;
+      closeModal();
+    }
+
+    function paidBreach() {
+      state.isLocked = false;
+      state.paidExits += 1;
+      closeModal();
+    }
+
+    function adjustAppMinutes(id, delta) {
+      const item = state.apps.find(a => a.id === id);
+      if (!item) return;
+      item.minutes = Math.max(5, Math.min(240, item.minutes + delta));
+      saveState();
+      render();
+    }
+
+    function toggleAppActive(id) {
+      const item = state.apps.find(a => a.id === id);
+      if (!item) return;
+      item.active = !item.active;
+      saveState();
+      render();
+    }
+
+    function toggleProfile(id) {
+      const p = state.profiles.find(pr => pr.id === id);
+      if (!p) return;
+      p.enabled = !p.enabled;
+      saveState();
+      render();
+    }
+
+    function setWardenType(type) {
+      state.wardenType = type;
+      saveState();
+      render();
+    }
+
+    function updateStyleField(field, value) {
+      state[field] = value;
+      applyThemeVars();
+      saveState();
+    }
+
+    function updateStyleAndRender(field, value) {
+      state[field] = value;
+      applyThemeVars();
+      saveState();
+      render();
+    }
+
+    function activateProDemo() {
+      state.hasPro = !state.hasPro;
+      saveState();
+      render();
+    }
+
+    function setSubtextContext(ctx) {
+      state.subtextContext = ctx;
+      saveState();
+      render();
+    }
+
+    function analyzeSubtext() {
+      const text = (document.getElementById("subtextField")?.value || state.subtextInput || "").trim();
+      state.subtextInput = text;
+      const ctx = state.subtextContext;
+
+      const presets = {
+        "Флирт": {
+          score: "Интерес 72% · Напряжение 25%",
+          meaning: "Собеседник оставляет крючок для продолжения диалога и проверяет твою вовлечённость.",
+          replies: [
+            "Зависит от того, насколько честный ответ тебе нужен сейчас.",
+            "Звучит как провокация — давай посмотрим, куда это ведёт.",
+            "Прямо и спокойно: скажи как есть, без намёков."
+          ]
+        },
+        "Холод": {
+          score: "Интерес 28% · Напряжение 64%",
+          meaning: "Короткие или отстранённые формулировки показывают нехватку ресурса либо уход от сближения.",
+          replies: [
+            "Понял, не дёргаю — напиши, когда будет удобно.",
+            "Без лишней драмы: если сейчас не до этого, так и скажи.",
+            "Вижу, что темп сбавился — давай паузу."
+          ]
+        },
+        "Ссора": {
+          score: "Интерес 45% · Напряжение 82%",
+          meaning: "В фразе зашита обида или защита — спор легко раскрутить, если отвечать в том же тоне.",
+          replies: [
+            "Давай без взаимных уколов: что именно тебя задело?",
+            "Слышу, что сейчас накал — выдохнем и обсудим позже.",
+            "Жёстко и по делу: я не готов общаться в таком тоне."
+          ]
+        },
+        "Границы": {
+          score: "Интерес 50% · Напряжение 58%",
+          meaning: "Идёт проверка, насколько легко ты уступаешь своё время или правила.",
+          replies: [
+            "Сейчас не смогу, но могу вернуться к этому завтра.",
+            "У меня жёсткий слот до вечера, давай позже.",
+            "Нет, этот вариант мне не подходит."
+          ]
+        }
+      };
+
+      const base = presets[ctx] || presets["Флирт"];
+      state.subtextResult = {
+        context: ctx,
+        ...base
+      };
+      saveState();
+      render();
+    }
+
+    function copyReply(idx, text) {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      state.copiedIdx = idx;
+      render();
+    }
+
+    /* Единоцветные иконки приложений */
+    function renderMonoIcon(type) {
+      const icons = {
+        x: `<svg viewBox="0 0 24 24"><path d="M18.2 2h3.1l-6.8 7.8L22.5 22h-6.3l-4.9-6.4L5.7 22H2.6l7.3-8.4L2 2h6.4l4.4 5.8L18.2 2zm-1.1 18.1h1.7L7.5 3.8H5.7l11.4 16.3z"/></svg>`,
+        ig: `<svg viewBox="0 0 24 24"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm4.2 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.2-2.6a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>`,
+        tt: `<svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.2 4.2 0 0 1 15 2.5V2h-3.1v13.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .8.1V9.7a5.8 5.8 0 0 0-.8-.1A5.7 5.7 0 1 0 15 15.3V8.4a7.3 7.3 0 0 0 4.3 1.4V6.7a4.2 4.2 0 0 1-2.7-.9z"/></svg>`,
+        tg: `<svg viewBox="0 0 24 24"><path d="M21.2 4.3 2.8 11.4c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 10.9-6.9c.5-.3 1-.1.6.2l-8.8 8-.3 4.8c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.4-1.2z"/></svg>`,
+        yt: `<svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9A28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28.4 28.4 0 0 0 22 12a28.4 28.4 0 0 0-.4-4.8zM10 15.1V8.9l5.4 3.1-5.4 3.1z"/></svg>`,
+        sc: `<svg viewBox="0 0 24 24"><path d="M12 3c2.8 0 4.6 1.8 4.6 4.5 0 .8-.2 1.7-.4 2.4.4.2.9.2 1.4.1.5-.1.9.2.9.7 0 .5-.4.9-1 1.1-.6.2-1.2.5-1.3 1-.2.7.5 1.8 2.1 2.5.4.2.5.6.3 1-.3.5-1.1.7-2.2.8-.3.5-.7 1.2-1.3 1.4-.6.2-1.3-.1-2-.2-.7-.1-1.3-.1-2 0-.7.1-1.4.4-2 .2-.6-.2-1-.9-1.3-1.4-1.1-.1-1.9-.3-2.2-.8-.2-.4-.1-.8.3-1 1.6-.7 2.3-1.8 2.1-2.5-.1-.5-.7-.8-1.3-1-.6-.2-1-.6-1-1.1 0-.5.4-.8.9-.7.5.1 1 .1 1.4-.1-.2-.7-.4-1.6-.4-2.4C7.4 4.8 9.2 3 12 3z"/></svg>`,
+        vk: `<svg viewBox="0 0 24 24"><path d="M12.7 17.5h1.5s.5 0 .7-.2c.2-.2.2-.6.2-.6s0-1.9.8-2.2c.8-.3 1.9 1.8 3 2.6.9.6 1.5.5 1.5.5h3s1.6-.1.8-1.4c-.1-.2-.5-1.1-2.5-3-2.1-2-1.8-1.7.7-5 1.5-2 2.1-3.2 1.9-3.7-.2-.5-1.3-.4-1.3-.4h-3.4s-.3 0-.5.1c-.2.1-.3.4-.3.4s-.5 1.4-1.2 2.6c-1.4 2.4-2 2.5-2.2 2.4-.5-.3-.4-1.3-.4-2 0-2.2.3-3.1-.7-3.3-.3-.1-.5-.1-1.3-.1-1 0-1.9 0-2.4.3-.3.1-.5.5-.4.5.1 0 .5.1.7.4.2.3.2 1 .2 1s.1 2.2-.3 2.5c-.3.2-.7-.2-1.6-1.8-.6-1.1-1.1-2.3-1.1-2.3s-.1-.2-.3-.3c-.2-.1-.5-.2-.5-.2H3.5s-.5 0-.7.2c-.2.2 0 .6 0 .6s2.5 5.9 5.4 8.9c2.6 2.7 5.5 2.5 5.5 2.5z"/></svg>`
+      };
+      return `<span class="mono-app-icon">${icons[type] || icons.tg}</span>`;
+    }
+
+    function renderMonster() {
+      const cls = state.enraged ? "monster-wrap enraged" : "monster-wrap";
+      if (state.wardenType === "eye") {
+        return `
+          <div class="${cls}">
+            <svg class="monster-svg" viewBox="0 0 220 150">
+              <path class="monster-part" d="M18 75 Q110 10 202 75 Q110 140 18 75 Z M110 42 A33 33 0 1 0 109.9 42 Z"/>
+              <circle cx="110" cy="75" r="13" fill="var(--bg)"/>
+            </svg>
+          </div>
+        `;
+      }
+      /* Демон по мотивам твоего скетча: выразительные глаза + оскал */
+      return `
+        <div class="${cls}">
+          <svg class="monster-svg" viewBox="0 0 240 175">
+            <path class="monster-part" d="M24 58 C46 38, 76 42, 102 64 C82 68, 52 68, 24 58 Z"/>
+            <path class="monster-part" d="M216 58 C194 38, 164 42, 138 64 C158 68, 188 68, 216 58 Z"/>
+            <path class="monster-part" d="M46 92 C86 112, 154 112, 194 92 C188 134, 158 158, 120 158 C82 158, 52 134, 46 92 Z"/>
+            <polygon points="74,104 82,122 90,106" fill="var(--bg)"/>
+            <polygon points="104,108 112,128 120,109" fill="var(--bg)"/>
+            <polygon points="132,109 140,128 148,108" fill="var(--bg)"/>
+            <polygon points="154,106 162,122 170,104" fill="var(--bg)"/>
+            <polygon points="90,148 97,131 104,149" fill="var(--bg)"/>
+            <polygon points="136,149 143,131 150,148" fill="var(--bg)"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    /* Минималистичный замок как в 1-й генерации */
+    function renderMinimalLock() {
+      return `
+        <button class="minimal-lock-btn" onclick="toggleLockOrBreach()" title="Замок / Срыв">
+          <svg width="26" height="30" viewBox="0 0 26 30">
+            <path class="minimal-lock-stroke" d="M7 13 V8.5 A6 6 0 0 1 19 8.5 V13" />
+            <rect class="minimal-lock-stroke" x="4.5" y="13" width="17" height="13.5" rx="3" />
+          </svg>
+        </button>
+      `;
+    }
+
+    function renderRail() {
+      const dots = document.querySelectorAll("#railDots .rail-dot");
+      const dotOrder = ["home", "statistic", "protocols", "profiles"];
+      const activeDotIdx = Math.max(0, dotOrder.indexOf(state.screen));
+      dots.forEach((d, i) => d.classList.toggle("active", i === activeDotIdx));
+
+      document.getElementById("planTag").textContent = state.hasPro ? "PRO" : "FREE";
+
+      const nav = document.getElementById("railNav");
+      if (state.screen === "protocols") {
+        nav.innerHTML = `
+          <button class="rail-btn" onclick="setScreen('home')">HOME</button>
+          <button class="rail-btn ${state.protocolSubtab === 'customization' ? 'active' : ''}" onclick="setSubtab('customization')">CUSTOM</button>
+          <button class="rail-btn ${state.protocolSubtab === 'profiles' ? 'active' : ''}" onclick="setSubtab('profiles')">PROFILES</button>
+          <button class="rail-btn ${state.protocolSubtab === 'statistic' ? 'active' : ''}" onclick="setSubtab('statistic')">STAT</button>
+        `;
+      } else {
+        nav.innerHTML = `
+          <button class="rail-btn ${state.screen === 'home' ? 'active' : ''}" onclick="setScreen('home')">HOME</button>
+          <button class="rail-btn ${state.screen === 'statistic' ? 'active' : ''}" onclick="setScreen('statistic')">STAT</button>
+          <button class="rail-btn ${state.screen === 'protocols' ? 'active' : ''}" onclick="setScreen('protocols')">PROTOCOLS</button>
+          <button class="rail-btn ${state.screen === 'profiles' ? 'active' : ''}" onclick="setScreen('profiles')">PROFILES</button>
+          <button class="rail-btn ${state.screen === 'subtext' ? 'active' : ''}" onclick="setScreen('subtext')">SUBTEXT</button>
+          <button class="rail-btn ${state.screen === 'style' ? 'active' : ''}" onclick="setScreen('style')">STYLE</button>
+          <button class="rail-btn ${state.screen === 'contacts' ? 'active' : ''}" onclick="setScreen('contacts')">CONTACTS</button>
+          <button class="rail-btn ${state.screen === 'plan' ? 'active' : ''}" onclick="setScreen('plan')">PLAN</button>
+        `;
+      }
+    }
+
+    function renderHome() {
+      const nearest = getNearestMinutes();
+      const appRows = state.apps.map(app => `
+        <div class="glass-app-row">
+          <div class="glass-app-left">
+            ${renderMonoIcon(app.icon)}
+            <span class="glass-app-name">${app.name}</span>
+          </div>
+          <div class="glass-app-right">
+            <button class="plain-btn glass-muted" onclick="adjustAppMinutes('${app.id}', -5)">-</button>
+            <span class="glass-timer-val ${app.active ? 'active-app' : ''}">${formatTimer(app.minutes)}</span>
+            <button class="plain-btn glass-muted" onclick="adjustAppMinutes('${app.id}', 5)">+</button>
+            <button class="plain-btn ${app.active ? 'accent' : 'glass-muted'}" onclick="toggleAppActive('${app.id}')">
+              ${app.active ? 'ON' : 'OFF'}
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      return `
+        <div class="top-header">
+          <span class="trial-label">Free trial</span>
+          <span class="quota-label">${state.hasPro ? "PRO" : state.freeLimitLabel}</span>
+        </div>
+
+        ${renderMonster()}
+
+        <div class="center-lock-block">
+          <div class="main-timer">${state.isLocked ? formatTimer(nearest) : "00:00"}</div>
+          ${renderMinimalLock()}
+        </div>
+
+        <div class="liquid-glass-panel">
+          <div class="scroll-app-list">${appRows}</div>
+        </div>
+      `;
+    }
+
+    function renderStatistic() {
+      const maxVal = Math.max(10, ...state.weeklyMinutes);
+      const bars = state.weeklyMinutes.map(v => {
+        const h = Math.max(8, Math.round((v / maxVal) * 76));
+        return `<div class="bar" style="height:${h}px"></div>`;
+      }).join("");
+
+      return `
+        <div class="top-header">
+          <span class="section-title">Statistic</span>
+          <span class="quota-label">Серия ${state.streakDays}д</span>
+        </div>
+        <div class="liquid-glass-panel">
+          <div class="glass-row-item"><span>Сэкономлено времени</span><strong>${state.savedMinutes} мин</strong></div>
+          <div class="glass-row-item"><span>Активных блокировок</span><strong>${state.apps.filter(a => a.active).length}</strong></div>
+          <div class="glass-row-item"><span>Бесплатных срывов</span><strong>${state.breaches}</strong></div>
+          <div class="glass-row-item"><span>Платных выходов</span><strong>${state.paidExits}</strong></div>
+          <div class="bars">${bars}</div>
+          <div class="day-labels">
+            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProfilesListInGlass() {
+      return `
+        <div class="liquid-glass-panel">
+          ${state.profiles.map(p => `
+            <div class="glass-row-item">
+              <div>
+                <div style="font-weight:600; font-size:14px;">${p.name}</div>
+                <div style="font-size:12px; color:var(--glass-muted);">${p.days}</div>
+              </div>
+              <button class="plain-btn ${p.enabled ? 'accent' : 'glass-muted'}" onclick="toggleProfile('${p.id}')">
+                ${p.enabled ? "ON" : "OFF"}
+              </button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderProtocols() {
+      const subbar = `
+        <div class="subtabs">
+          <button class="subtab-btn ${state.protocolSubtab === 'customization' ? 'active' : ''}" onclick="setSubtab('customization')">Customization</button>
+          <button class="subtab-btn ${state.protocolSubtab === 'profiles' ? 'active' : ''}" onclick="setSubtab('profiles')">Profiles</button>
+          <button class="subtab-btn ${state.protocolSubtab === 'statistic' ? 'active' : ''}" onclick="setSubtab('statistic')">Statistic</button>
+        </div>
+      `;
+
+      let content = "";
+      if (state.protocolSubtab === "customization") {
+        const orbs = ["#ff5a2a", "#e03e3e", "#8b5cf6", "#0ea5e9", "#22c55e"];
+        const orbButtons = orbs.map(c => `
+          <button class="color-orb ${state.accentColor === c ? 'active' : ''}" style="background:${c}" onclick="updateStyleAndRender('accentColor', '${c}')"></button>
+        `).join("");
+
+        content = `
+          <div class="inline-actions" style="justify-content:center; gap:24px; margin-bottom:6px;">
+            <button class="plain-btn ${state.wardenType === 'demon' ? 'accent' : 'muted'}" onclick="setWardenType('demon')">Демон</button>
+            <button class="plain-btn ${state.wardenType === 'eye' ? 'accent' : 'muted'}" onclick="setWardenType('eye')">Глаз</button>
+          </div>
+          ${renderMonster()}
+          <div class="liquid-glass-panel">
+            <div style="text-align:center; font-size:12px; color:var(--glass-muted);">Акцентный цвет свечения и реакции</div>
+            <div class="palette-row">${orbButtons}</div>
+          </div>
+        `;
+      } else if (state.protocolSubtab === "profiles") {
+        content = renderProfilesListInGlass();
+      } else {
+        content = renderStatistic();
+      }
+
+      return `
+        <div class="top-header">
+          <span class="section-title">Protocols</span>
+          <button class="plain-btn muted" onclick="setScreen('home')">← Home</button>
+        </div>
+        ${subbar}
+        ${content}
+      `;
+    }
+
+    function renderProfiles() {
+      return `
+        <div class="top-header">
+          <span class="section-title">Profiles</span>
+          <span class="quota-label">Расписание</span>
+        </div>
+        ${renderProfilesListInGlass()}
+      `;
+    }
+
+    function renderSubtext() {
+      const contexts = ["Флирт", "Холод", "Ссора", "Границы"];
+      const ctxButtons = contexts.map(c => `
+        <button class="plain-btn ${state.subtextContext === c ? 'accent' : 'glass-muted'}" onclick="setSubtextContext('${c}')">${c}</button>
+      `).join("");
+
+      const res = state.subtextResult;
+      const verdictHtml = res ? `
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.1);">
+          <div style="font-size:12px; color:var(--glass-muted);">${res.context} · ${res.score}</div>
+          <div style="font-size:13px; font-weight:600; margin:8px 0 10px; line-height:1.45;">${res.meaning}</div>
+          ${res.replies.map((r, i) => `
+            <div class="glass-row-item">
+              <span style="font-size:13px; line-height:1.4;">${r}</span>
+              <button class="plain-btn accent" style="flex-shrink:0;" onclick="copyReply(${i}, '${r.replace(/'/g, "\\'")}')">
+                ${state.copiedIdx === i ? "OK" : "КОПИРОВАТЬ"}
+              </button>
+            </div>
+          `).join("")}
+        </div>
+      ` : "";
+
+      return `
+        <div class="top-header">
+          <span class="section-title">Subtext</span>
+          <span class="quota-label">Сканер</span>
+        </div>
+        <div class="liquid-glass-panel">
+          <textarea id="subtextField" class="subtext-area" placeholder="Вставь сообщение или фрагмент диалога...">${state.subtextInput}</textarea>
+          <div class="inline-actions" style="margin:12px 0 14px;">${ctxButtons}</div>
+          <button class="plain-btn accent" onclick="analyzeSubtext()">Просканировать подтекст</button>
+          ${verdictHtml}
+        </div>
+      `;
+    }
+
+    function renderStyle() {
+      return `
+        <div class="top-header">
+          <span class="section-title">Style</span>
+          <button class="plain-btn muted" onclick="setScreen('home')">← Home</button>
+        </div>
+        <div class="liquid-glass-panel">
+          <div class="studio-control">
+            <div class="studio-top"><span>Фон экрана</span><span>${state.bgColor}</span></div>
+            <input type="color" value="${state.bgColor}" oninput="updateStyleField('bgColor', this.value)" onchange="updateStyleAndRender('bgColor', this.value)" />
+          </div>
+          <div class="studio-control">
+            <div class="studio-top"><span>Акцентный цвет</span><span>${state.accentColor}</span></div>
+            <input type="color" value="${state.accentColor}" oninput="updateStyleField('accentColor', this.value)" onchange="updateStyleAndRender('accentColor', this.value)" />
+          </div>
+          <div class="studio-control">
+            <div class="studio-top"><span>Скругление жидкого стекла</span><span>${state.radiusPx}px</span></div>
+            <input class="studio-slider" type="range" min="8" max="32" step="2" value="${state.radiusPx}" oninput="updateStyleField('radiusPx', Number(this.value)); this.previousElementSibling.lastElementChild.textContent = this.value + 'px'" onchange="updateStyleAndRender('radiusPx', Number(this.value))" />
+          </div>
+          <div class="studio-control">
+            <div class="studio-top"><span>Размытие теней</span><span>${state.shadowBlurPx}px</span></div>
+            <input class="studio-slider" type="range" min="4" max="44" step="2" value="${state.shadowBlurPx}" oninput="updateStyleField('shadowBlurPx', Number(this.value)); this.previousElementSibling.lastElementChild.textContent = this.value + 'px'" onchange="updateStyleAndRender('shadowBlurPx', Number(this.value))" />
+          </div>
+          <div class="studio-control">
+            <div class="studio-top"><span>Скорость анимации</span><span>${state.animSpeedSec}s</span></div>
+            <input class="studio-slider" type="range" min="0.1" max="0.8" step="0.05" value="${state.animSpeedSec}" oninput="updateStyleField('animSpeedSec', Number(this.value)); this.previousElementSibling.lastElementChild.textContent = this.value + 's'" onchange="updateStyleAndRender('animSpeedSec', Number(this.value))" />
+          </div>
+        </div>
+      `;
+    }
+
+    function renderContacts() {
+      return `
+        <div class="top-header">
+          <span class="section-title">Contacts</span>
+          <span class="quota-label">Связь</span>
+        </div>
+        <div class="liquid-glass-panel">
+          <div class="glass-row-item">
+            <span>Почта</span>
+            <a href="mailto:support@example.com" style="color:var(--accent); text-decoration:none; font-weight:600;">support@example.com</a>
+          </div>
+          <div class="glass-row-item">
+            <span>Формат</span>
+            <span>Telegram Mini App</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPlan() {
+      return `
+        <div class="top-header">
+          <span class="section-title">Plan</span>
+          <span class="quota-label">${state.hasPro ? "PRO" : state.freeLimitLabel}</span>
+        </div>
+        <div class="liquid-glass-panel">
+          <div class="glass-row-item"><span>Бесплатный старт</span><strong>${state.freeLimitLabel}</strong></div>
+          <div class="glass-row-item"><span>Разовый выход</span><strong>50 Stars</strong></div>
+          <div class="glass-row-item"><span>Подписка (3 дня триал)</span><strong>250 Stars / мес</strong></div>
+          <div style="margin-top:14px;">
+            <button class="plain-btn accent" onclick="activateProDemo()">
+              ${state.hasPro ? "Отключить демо-PRO" : "Активировать демо-PRO"}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      applyThemeVars();
+      renderRail();
+      const stage = document.getElementById("stage");
+      if (state.screen === "home") stage.innerHTML = renderHome();
+      else if (state.screen === "statistic") stage.innerHTML = renderStatistic();
+      else if (state.screen === "protocols") stage.innerHTML = renderProtocols();
+      else if (state.screen === "profiles") stage.innerHTML = renderProfiles();
+      else if (state.screen === "subtext") stage.innerHTML = renderSubtext();
+      else if (state.screen === "style") stage.innerHTML = renderStyle();
+      else if (state.screen === "contacts") stage.innerHTML = renderContacts();
+      else if (state.screen === "plan") stage.innerHTML = renderPlan();
+    }
+
+    render();
+  </script>
+</body>
+  </html>
