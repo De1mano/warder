@@ -8,13 +8,13 @@
   <style>
     :root {
       --bg: #f6f7f9;
-      --rail-bg: #eef0f4;
+      --rail-bg: rgba(238, 240, 244, 0.58);
       --text: #14161a;
       --muted: #676e7d;
-      --line: rgba(20, 22, 26, 0.09);
+      --line: rgba(20, 22, 26, 0.08);
       --accent: #1d6fe8;
       --accent-soft: rgba(29, 111, 232, 0.22);
-      --rail-glow: rgba(29, 111, 232, 0.09);
+      --rail-glow: rgba(29, 111, 232, 0.08);
       --glass-bg: rgba(16, 20, 28, 0.85);
       --glass-border: rgba(255, 255, 255, 0.14);
       --glass-text: #f5f7fa;
@@ -50,7 +50,7 @@
       display: flex;
       height: 100dvh;
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       margin: 0 auto;
       background: var(--bg);
       position: relative;
@@ -59,26 +59,25 @@
 
     .main-stage {
       flex: 1;
+      min-width: 0;
       height: 100%;
       display: flex;
       flex-direction: column;
-      overflow-y: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
-      touch-action: pan-y;
+      overflow: hidden;
       padding: 16px 14px 0 16px;
+      transition: padding 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .main-stage::-webkit-scrollbar {
-      display: none;
+    .app-shell.rail-hidden .main-stage {
+      padding: 16px 22px 0 22px;
     }
 
     .side-rail {
       width: 56px;
       flex-shrink: 0;
       background: linear-gradient(180deg, var(--rail-glow), transparent 45%), var(--rail-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-left: 1px solid var(--line);
       box-shadow: inset 6px 0 18px -10px var(--accent-soft);
       display: flex;
@@ -86,14 +85,42 @@
       align-items: center;
       justify-content: space-between;
       padding: 18px 0;
-      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      z-index: 5;
+      overflow: hidden;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.22s ease,
+                  background 0.25s ease,
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease;
+      z-index: 6;
+    }
+
+    .app-shell.rail-hidden .side-rail {
+      width: 0;
+      opacity: 0;
+      border-left-width: 0;
+      pointer-events: none;
+    }
+
+    .rail-toggle-btn {
+      background: none;
+      border: none;
+      padding: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .rail-dots {
       display: grid;
       grid-template-columns: repeat(2, 6px);
       gap: 5px;
+      transition: gap 0.24s ease;
+    }
+
+    .rail-dots.morph-circle {
+      gap: 2px;
+      transform: rotate(45deg) scale(0.92);
     }
 
     .rail-dot {
@@ -107,24 +134,47 @@
     .rail-dot.active {
       background: var(--accent);
       box-shadow: 0 0 8px var(--accent-soft);
-      transform: scale(1.25);
+      transform: scale(1.22);
+    }
+
+    .floating-restore-btn {
+      position: fixed;
+      top: 16px;
+      right: 12px;
+      z-index: 15;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--rail-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .app-shell.rail-hidden .floating-restore-btn {
+      display: inline-flex;
     }
 
     .rail-nav {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
 
     .rail-btn {
       background: none;
       border: none;
-      padding: 4px 2px;
+      padding: 3px 2px;
       color: var(--muted);
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       writing-mode: vertical-rl;
       cursor: pointer;
       white-space: nowrap;
@@ -140,18 +190,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-size: 13px;
       font-weight: 600;
       flex-shrink: 0;
-    }
-
-    .section-title {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      line-height: 1.25;
-      color: var(--text);
     }
 
     .trial-label, .quota-label {
@@ -205,17 +247,17 @@
       align-items: center;
       justify-content: space-between;
       border-radius: 16px;
-      padding: 9px 14px;
-      margin-bottom: 10px;
+      padding: 8px 14px;
+      margin-bottom: 6px;
       font-size: 13px;
       font-weight: 600;
       flex-shrink: 0;
     }
 
-    .glass-lang-island {
+    .glass-island {
       border-radius: 18px;
-      padding: 9px 12px;
-      margin-bottom: 12px;
+      padding: 10px 13px;
+      margin-bottom: 10px;
       flex-shrink: 0;
     }
 
@@ -246,9 +288,9 @@
 
     .swipe-stage {
       position: relative;
-      width: 210px;
-      height: 152px;
-      margin: 2px auto 4px;
+      width: 230px;
+      height: 168px;
+      margin: 2px auto 2px;
       overflow: hidden;
       flex-shrink: 0;
       touch-action: pan-y;
@@ -290,9 +332,16 @@
       100% { transform: scale(1) translateX(0) rotate(0deg); }
     }
 
+    .home-monster-svg {
+      width: 224px;
+      height: 170px;
+      overflow: visible;
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.16));
+    }
+
     .monster-svg {
       width: 196px;
-      height: 148px;
+      height: 146px;
       overflow: visible;
       filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.14));
     }
@@ -301,12 +350,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 2px 0 12px;
+      margin: 10px 0 12px;
       flex-shrink: 0;
     }
 
     .main-timer {
-      font-size: 44px;
+      font-size: 42px;
       font-weight: 800;
       letter-spacing: 1px;
       line-height: 1.05;
@@ -315,7 +364,7 @@
     }
 
     .minimal-lock-btn {
-      margin-top: 8px;
+      margin-top: 6px;
       background: none;
       border: none;
       padding: 6px;
@@ -350,18 +399,20 @@
     }
 
     .glass-peninsula {
-      flex: 1 0 auto;
+      flex: 1 1 auto;
+      min-height: 0;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
       border-radius: var(--radius) var(--radius) 0 0;
       border-bottom: none;
-      padding: 14px 15px 24px 15px;
+      padding: 12px 15px 18px 15px;
     }
 
     .scroll-app-list {
       flex: 1;
-      max-height: 280px;
+      min-height: 132px;
+      max-height: 176px;
       overflow-y: auto;
       scrollbar-width: none;
       -ms-overflow-style: none;
@@ -374,11 +425,39 @@
       display: none;
     }
 
+    .add-app-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--glass-row-line);
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .plus-circle-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .plus-circle-btn:active {
+      transform: scale(0.92);
+    }
+
     .glass-app-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 2px;
+      padding: 9px 2px;
       border-bottom: 1px solid var(--glass-row-line);
       gap: 8px;
     }
@@ -396,8 +475,8 @@
     }
 
     .mono-app-icon {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 8px;
       background: var(--icon-chip-bg);
       color: var(--icon-chip-fg);
@@ -408,8 +487,8 @@
     }
 
     .mono-app-icon svg {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       fill: currentColor;
     }
 
@@ -488,6 +567,27 @@
       background: rgba(255, 255, 255, 0.1);
     }
 
+    .plan-divider {
+      height: 1px;
+      background: var(--glass-row-line);
+      margin: 4px 0;
+    }
+
+    .pay-cta-card {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 11px 14px;
+      color: var(--glass-text);
+      cursor: pointer;
+      text-align: left;
+    }
+
     .icon-action-btn {
       background: none;
       border: none;
@@ -507,7 +607,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(14, 17, 23, 0.16);
+      background: rgba(14, 17, 23, 0.18);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -544,7 +644,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 2px;
+      padding: 9px 2px;
       border-bottom: 1px solid var(--glass-row-line);
       font-size: 14px;
       gap: 10px;
@@ -577,7 +677,7 @@
       align-items: stretch;
       margin-top: 10px;
       flex: 1;
-      min-height: 145px;
+      min-height: 140px;
     }
 
     .y-axis {
@@ -603,7 +703,7 @@
       display: flex;
       align-items: flex-end;
       gap: 5px;
-      height: 120px;
+      height: 116px;
       padding-bottom: 6px;
       border-bottom: 1px solid var(--glass-row-line);
     }
@@ -613,6 +713,14 @@
       background: linear-gradient(180deg, var(--accent), var(--accent-soft));
       border-radius: 5px 5px 0 0;
       min-height: 4px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 3px;
+      font-size: 9px;
+      font-weight: 700;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
       transition: height 0.25s ease;
     }
 
@@ -649,6 +757,29 @@
       transform: scale(1.12);
     }
 
+    .day-pills-row {
+      display: flex;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .day-pill-btn {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.06);
+      border: none;
+      border-radius: 9px;
+      padding: 5px 0;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--glass-muted);
+      cursor: pointer;
+    }
+
+    .day-pill-btn.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--accent);
+    }
+
     .inline-actions {
       display: flex;
       flex-wrap: wrap;
@@ -664,7 +795,7 @@
       color: var(--glass-text);
       font-family: inherit;
       font-size: 13px;
-      padding: 8px 2px;
+      padding: 7px 2px;
       outline: none;
       resize: none;
     }
@@ -672,25 +803,70 @@
     .glass-input::placeholder {
       color: var(--glass-muted);
     }
+
+    /* 5-шаговый онбординг над целевыми кнопками */
+    .tour-callout {
+      position: fixed;
+      left: 16px;
+      right: 72px;
+      bottom: 22px;
+      z-index: 25;
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(150%);
+      -webkit-backdrop-filter: blur(28px) saturate(150%);
+      color: var(--glass-text);
+      border: 1px solid var(--accent);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.26);
+    }
+
+    .app-shell.rail-hidden .tour-callout {
+      right: 16px;
+    }
+
+    .tour-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--glass-muted);
+      margin-bottom: 4px;
+    }
+
+    .tour-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
   </style>
 </head>
 <body>
-  <div class="app-shell">
+  <div class="app-shell" id="appShell">
     <main class="main-stage" id="stage"></main>
 
-    <aside class="side-rail" aria-label="Навигация">
-      <div class="rail-dots" id="railDots">
-        <span class="rail-dot"></span>
-        <span class="rail-dot"></span>
-        <span class="rail-dot"></span>
-        <span class="rail-dot"></span>
-      </div>
+    <button class="floating-restore-btn" id="floatingRestoreBtn" onclick="toggleSideRail()" title="Panel">
+      <span class="rail-dot active"></span>
+    </button>
+
+    <aside class="side-rail" id="sideRail" aria-label="Navigation">
+      <button class="rail-toggle-btn" id="railToggleBtn" onclick="toggleSideRail()" title="Toggle panel">
+        <div class="rail-dots" id="railDots">
+          <span class="rail-dot"></span>
+          <span class="rail-dot"></span>
+          <span class="rail-dot"></span>
+          <span class="rail-dot"></span>
+        </div>
+      </button>
 
       <nav class="rail-nav" id="railNav"></nav>
 
       <div style="font-size: 10px; color: var(--muted); font-weight: 700; writing-mode: vertical-rl;" id="planTag">TRIAL</div>
     </aside>
   </div>
+
+  <div class="tour-callout" id="tourCallout" style="display:none;"></div>
 
   <div class="modal-backdrop" id="breachModal">
     <div class="modal-glass" id="breachModalCard"></div>
@@ -705,7 +881,7 @@
       } catch (e) {}
     }
 
-    const STORAGE_KEY = "nadziratel_mvp_state_v12";
+    const STORAGE_KEY = "nadziratel_mvp_state_v13";
 
     const I18N = {
       ru: {
@@ -715,16 +891,13 @@
         navContacts: "КОНТАКТЫ",
         navCustom: "ВИД",
         navProfiles: "ПРОФИЛИ",
-        navStat: "СТАТ",
+        navStat: "СТАТИСТИКА",
         freeTrial: "Free trial",
         on: "ON",
         off: "OFF",
         demon: "Демон",
         eye: "Глаз",
-        protocolsTitle: "Протоколы",
-        customSub: "Вид",
         profilesSub: "Профили",
-        statTitle: "Статистика",
         streakPrefix: "Серия",
         dayShort: "д",
         savedTime: "Сэкономлено времени",
@@ -735,7 +908,6 @@
         chartSub: "Срывы за 10 дней · шкала до",
         dayCol: "Д",
         planTitle: "Тарифы",
-        trialBadge: "ТРИАЛ",
         planWeek: "Недельный",
         planWeekDesc: "Короткий спринт дисциплины",
         planWeekPrice: "90 Stars",
@@ -748,8 +920,7 @@
         singleExit: "Разовый выход",
         singleExitDesc: "Снять активный таймер досрочно",
         singleExitPrice: "50 Stars",
-        selectPlanCta: "Выбрать план (макет)",
-        selectedPlanLabel: "Выбран",
+        payCtaLabel: "Оплатить тариф",
         contactsTitle: "Контакты",
         contactsSub: "Связь",
         supportLabel: "Поддержка",
@@ -759,14 +930,29 @@
         sendBtn: "Отправить",
         savedLocal: "Сохранено локально",
         modalTitle: "Попытка снять таймер",
-        modalDesc: "Досрочный выход доступен только за Stars.",
+        modalDesc: "Досрочный выход фиксирует срыв и стоит Stars.",
         modalPaid: "Снять за 50 Stars (макет)",
         modalStay: "Остаться в таймере",
+        customProfileTitle: "Свой профиль",
+        customProfileMinutes: "Лимит минут",
+        customProfileStrict: "Автозапуск при закрытии замка",
+        customProfileSaved: "Профиль обновлён",
+        newAppPlaceholder: "Название приложения",
+        addAppBtn: "Добавить",
+        skipTour: "Пропустить",
+        tourSteps: [
+          { target: "app-toggle", screen: "home", text: "Включи приложение кнопкой ON, чтобы выбрать его лимит в таймере." },
+          { target: "lock-btn", screen: "home", text: "Нажми на замок, чтобы запустить обратный отсчёт выбранного времени." },
+          { target: "nav-protocols", screen: "home", text: "Открой ПРОТОКОЛЫ, чтобы настроить вид, профили и статистику." },
+          { target: "nav-plan", screen: "protocols", text: "Перейди в ТАРИФЫ, чтобы посмотреть недельный, месячный и годовой планы." },
+          { target: "nav-contacts", screen: "plan", text: "В КОНТАКТАХ можно скопировать почту и отправить баг-репорт." }
+        ],
         profilesData: [
-          { id: "work", name: "Фокус день", days: "Пн–Пт · 09:00–18:00" },
-          { id: "evening", name: "Вечер без лент", days: "Ежедневно · 21:00–23:30" },
-          { id: "weekend", name: "Выходной режим", days: "Сб–Вс · 10:00–16:00" }
-        ]
+          { id: "work", name: "Фокус день", days: "Пн–Пт · 30 мин" },
+          { id: "evening", name: "Вечер без лент", days: "Ежедневно · 20 мин" },
+          { id: "weekend", name: "Выходной режим", days: "Сб–Вс · 45 мин" }
+        ],
+        weekDays: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
       },
       en: {
         navHome: "HOME",
@@ -775,16 +961,13 @@
         navContacts: "CONTACTS",
         navCustom: "CUSTOM",
         navProfiles: "PROFILES",
-        navStat: "STAT",
+        navStat: "STATISTICS",
         freeTrial: "Free trial",
         on: "ON",
         off: "OFF",
         demon: "Demon",
         eye: "Eye",
-        protocolsTitle: "Protocols",
-        customSub: "Custom",
         profilesSub: "Profiles",
-        statTitle: "Statistic",
         streakPrefix: "Streak",
         dayShort: "d",
         savedTime: "Time saved",
@@ -795,7 +978,6 @@
         chartSub: "10-day breaches · scale up to",
         dayCol: "D",
         planTitle: "Plan",
-        trialBadge: "TRIAL",
         planWeek: "Weekly",
         planWeekDesc: "Short discipline sprint",
         planWeekPrice: "90 Stars",
@@ -808,8 +990,7 @@
         singleExit: "Single unlock",
         singleExitDesc: "End current timer early",
         singleExitPrice: "50 Stars",
-        selectPlanCta: "Select plan (preview)",
-        selectedPlanLabel: "Selected",
+        payCtaLabel: "Pay plan",
         contactsTitle: "Contacts",
         contactsSub: "Contact",
         supportLabel: "Support",
@@ -819,14 +1000,29 @@
         sendBtn: "Send",
         savedLocal: "Saved locally",
         modalTitle: "Early unlock attempt",
-        modalDesc: "Early exit is paid-only with Stars.",
+        modalDesc: "Early exit logs a breach and costs Stars.",
         modalPaid: "Unlock for 50 Stars (preview)",
         modalStay: "Stay locked in",
+        customProfileTitle: "Custom profile",
+        customProfileMinutes: "Minute limit",
+        customProfileStrict: "Auto-start when lock closes",
+        customProfileSaved: "Profile updated",
+        newAppPlaceholder: "App name",
+        addAppBtn: "Add",
+        skipTour: "Skip",
+        tourSteps: [
+          { target: "app-toggle", screen: "home", text: "Toggle ON on an app so its limit feeds into the main timer." },
+          { target: "lock-btn", screen: "home", text: "Tap the lock icon to start counting down the shortest active limit." },
+          { target: "nav-protocols", screen: "home", text: "Open PROTOCOLS for custom look, profiles, and statistics." },
+          { target: "nav-plan", screen: "protocols", text: "Open PLAN to compare weekly, monthly, and yearly options." },
+          { target: "nav-contacts", screen: "plan", text: "Use CONTACTS to copy support email or send a bug report." }
+        ],
         profilesData: [
-          { id: "work", name: "Focus day", days: "Mon–Fri · 09:00–18:00" },
-          { id: "evening", name: "No-feed evening", days: "Daily · 21:00–23:30" },
-          { id: "weekend", name: "Weekend mode", days: "Sat–Sun · 10:00–16:00" }
-        ]
+          { id: "work", name: "Focus day", days: "Mon–Fri · 30 min" },
+          { id: "evening", name: "No-feed evening", days: "Daily · 20 min" },
+          { id: "weekend", name: "Weekend mode", days: "Sat–Sun · 45 min" }
+        ],
+        weekDays: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
       },
       fr: {
         navHome: "ACCUEIL",
@@ -835,16 +1031,13 @@
         navContacts: "CONTACTS",
         navCustom: "STYLE",
         navProfiles: "PROFILS",
-        navStat: "STATS",
+        navStat: "STATISTIQUES",
         freeTrial: "Free trial",
         on: "ON",
         off: "OFF",
         demon: "Démon",
         eye: "Œil",
-        protocolsTitle: "Protocoles",
-        customSub: "Style",
         profilesSub: "Profils",
-        statTitle: "Statistiques",
         streakPrefix: "Série",
         dayShort: "j",
         savedTime: "Temps économisé",
@@ -855,7 +1048,6 @@
         chartSub: "Écarts sur 10 jours · échelle jusqu'à",
         dayCol: "J",
         planTitle: "Offres",
-        trialBadge: "ESSAI",
         planWeek: "Hebdomadaire",
         planWeekDesc: "Sprint court de discipline",
         planWeekPrice: "90 Stars",
@@ -868,8 +1060,7 @@
         singleExit: "Sortie unique",
         singleExitDesc: "Arrêter le minuteur avant la fin",
         singleExitPrice: "50 Stars",
-        selectPlanCta: "Choisir l'offre (aperçu)",
-        selectedPlanLabel: "Choisie",
+        payCtaLabel: "Payer l'offre",
         contactsTitle: "Contacts",
         contactsSub: "Contact",
         supportLabel: "Assistance",
@@ -879,14 +1070,29 @@
         sendBtn: "Envoyer",
         savedLocal: "Enregistré localement",
         modalTitle: "Sortie anticipée",
-        modalDesc: "La sortie anticipée se fait uniquement en Stars.",
+        modalDesc: "La sortie anticipée enregistre un écart en Stars.",
         modalPaid: "Débloquer pour 50 Stars (aperçu)",
         modalStay: "Rester concentré",
+        customProfileTitle: "Profil personnalisé",
+        customProfileMinutes: "Limite en minutes",
+        customProfileStrict: "Lancer auto à la fermeture du verrou",
+        customProfileSaved: "Profil mis à jour",
+        newAppPlaceholder: "Nom de l'app",
+        addAppBtn: "Ajouter",
+        skipTour: "Passer",
+        tourSteps: [
+          { target: "app-toggle", screen: "home", text: "Active ON sur une app pour prendre sa limite dans le minuteur." },
+          { target: "lock-btn", screen: "home", text: "Appuie sur le cadenas pour lancer le décompte le plus court." },
+          { target: "nav-protocols", screen: "home", text: "Ouvre PROTOCOLES pour le style, les profils et les statistiques." },
+          { target: "nav-plan", screen: "protocols", text: "Va sur OFFRES pour comparer semaine, mois et année." },
+          { target: "nav-contacts", screen: "plan", text: "Dans CONTACTS, copie l'adresse ou signale un bug." }
+        ],
         profilesData: [
-          { id: "work", name: "Jour focus", days: "Lun–Ven · 09:00–18:00" },
-          { id: "evening", name: "Soir sans flux", days: "Tous les jours · 21:00–23:30" },
-          { id: "weekend", name: "Mode week-end", days: "Sam–Dim · 10:00–16:00" }
-        ]
+          { id: "work", name: "Jour focus", days: "Lun–Ven · 30 min" },
+          { id: "evening", name: "Soir sans flux", days: "Tous les jours · 20 min" },
+          { id: "weekend", name: "Mode week-end", days: "Sam–Dim · 45 min" }
+        ],
+        weekDays: ["Lu", "Ma", "Me", "Je", "Ve", "Sa", "Di"]
       },
       es: {
         navHome: "INICIO",
@@ -895,16 +1101,13 @@
         navContacts: "CONTACTOS",
         navCustom: "ESTILO",
         navProfiles: "PERFILES",
-        navStat: "ESTAD",
+        navStat: "ESTADÍSTICAS",
         freeTrial: "Free trial",
         on: "ON",
         off: "OFF",
         demon: "Demonio",
         eye: "Ojo",
-        protocolsTitle: "Protocolos",
-        customSub: "Estilo",
         profilesSub: "Perfiles",
-        statTitle: "Estadísticas",
         streakPrefix: "Racha",
         dayShort: "d",
         savedTime: "Tiempo ahorrado",
@@ -915,7 +1118,6 @@
         chartSub: "Fugas en 10 días · escala hasta",
         dayCol: "D",
         planTitle: "Planes",
-        trialBadge: "PRUEBA",
         planWeek: "Semanal",
         planWeekDesc: "Impulso corto de enfoque",
         planWeekPrice: "90 Stars",
@@ -928,8 +1130,7 @@
         singleExit: "Salida única",
         singleExitDesc: "Detener el timer antes de tiempo",
         singleExitPrice: "50 Stars",
-        selectPlanCta: "Elegir plan (vista previa)",
-        selectedPlanLabel: "Elegido",
+        payCtaLabel: "Pagar plan",
         contactsTitle: "Contactos",
         contactsSub: "Contacto",
         supportLabel: "Soporte",
@@ -939,35 +1140,50 @@
         sendBtn: "Enviar",
         savedLocal: "Guardado localmente",
         modalTitle: "Salida anticipada",
-        modalDesc: "Salir antes de tiempo solo es posible con Stars.",
+        modalDesc: "Salir antes registra una fuga y cuesta Stars.",
         modalPaid: "Desbloquear por 50 Stars (vista previa)",
         modalStay: "Seguir enfocado",
+        customProfileTitle: "Perfil propio",
+        customProfileMinutes: "Límite en minutos",
+        customProfileStrict: "Iniciar auto al cerrar candado",
+        customProfileSaved: "Perfil actualizado",
+        newAppPlaceholder: "Nombre de app",
+        addAppBtn: "Añadir",
+        skipTour: "Saltar",
+        tourSteps: [
+          { target: "app-toggle", screen: "home", text: "Activa ON en una app para usar su límite en el timer." },
+          { target: "lock-btn", screen: "home", text: "Toca el candado para iniciar la cuenta atrás más corta." },
+          { target: "nav-protocols", screen: "home", text: "Abre PROTOCOLOS para estilo, perfiles y estadísticas." },
+          { target: "nav-plan", screen: "protocols", text: "Ve a PLANES para comparar semanal, mensual y anual." },
+          { target: "nav-contacts", screen: "plan", text: "En CONTACTOS puedes copiar el correo o enviar un error." }
+        ],
         profilesData: [
-          { id: "work", name: "Día de enfoque", days: "Lun–Vie · 09:00–18:00" },
-          { id: "evening", name: "Noche sin feeds", days: "A diario · 21:00–23:30" },
-          { id: "weekend", name: "Modo fin de semana", days: "Sáb–Dom · 10:00–16:00" }
-        ]
+          { id: "work", name: "Día de enfoque", days: "Lun–Vie · 30 min" },
+          { id: "evening", name: "Noche sin feeds", days: "A diario · 20 min" },
+          { id: "weekend", name: "Modo fin de semana", days: "Sáb–Dom · 45 min" }
+        ],
+        weekDays: ["L", "M", "X", "J", "V", "S", "D"]
       }
     };
 
     const COLOR_PAIRS = [
-      { id: "light-blue", text: "#14161a", bg: "#f6f7f9", rail: "#eef0f4", accent: "#1d6fe8", dark: false },
-      { id: "light-green", text: "#141c17", bg: "#f4f7f5", rail: "#e8efe9", accent: "#1f9d55", dark: false },
-      { id: "light-brown", text: "#1f1814", bg: "#faf6f2", rail: "#f1eae2", accent: "#8c5327", dark: false },
-      { id: "light-black", text: "#111214", bg: "#f5f5f6", rail: "#e9eaed", accent: "#22252a", dark: false },
-      { id: "dark-blue", text: "#f3f6fb", bg: "#0d1117", rail: "#141b24", accent: "#3b82f6", dark: true },
-      { id: "dark-green", text: "#f2f8f4", bg: "#0c130f", rail: "#131e18", accent: "#22c55e", dark: true },
-      { id: "dark-brown", text: "#faf5f0", bg: "#140f0c", rail: "#1e1612", accent: "#b8733f", dark: true },
-      { id: "dark-black", text: "#f5f5f7", bg: "#090a0c", rail: "#121417", accent: "#a1a8b3", dark: true },
+      { id: "light-blue", text: "#14161a", bg: "#f6f7f9", rail: "rgba(238, 240, 244, 0.58)", accent: "#1d6fe8", dark: false },
+      { id: "light-green", text: "#141c17", bg: "#f4f7f5", rail: "rgba(232, 239, 233, 0.58)", accent: "#1f9d55", dark: false },
+      { id: "light-brown", text: "#1f1814", bg: "#faf6f2", rail: "rgba(241, 234, 226, 0.58)", accent: "#8c5327", dark: false },
+      { id: "light-black", text: "#111214", bg: "#f5f5f6", rail: "rgba(233, 234, 237, 0.58)", accent: "#22252a", dark: false },
+      { id: "dark-blue", text: "#f3f6fb", bg: "#0d1117", rail: "rgba(20, 27, 36, 0.52)", accent: "#3b82f6", dark: true },
+      { id: "dark-green", text: "#f2f8f4", bg: "#0c130f", rail: "rgba(19, 30, 24, 0.52)", accent: "#22c55e", dark: true },
+      { id: "dark-brown", text: "#faf5f0", bg: "#140f0c", rail: "rgba(30, 22, 18, 0.52)", accent: "#b8733f", dark: true },
+      { id: "dark-black", text: "#f5f5f7", bg: "#090a0c", rail: "rgba(18, 20, 23, 0.52)", accent: "#a1a8b3", dark: true },
 
-      { id: "soft-light-blue", text: "#25303d", bg: "#f4f6f8", rail: "#eaedf2", accent: "#5a7ea6", dark: false },
-      { id: "soft-light-green", text: "#243029", bg: "#f3f6f4", rail: "#e8edea", accent: "#5d876f", dark: false },
-      { id: "soft-light-brown", text: "#332924", bg: "#f8f5f2", rail: "#eee9e4", accent: "#8f6d54", dark: false },
-      { id: "soft-light-slate", text: "#26282c", bg: "#f5f5f6", rail: "#e9eaec", accent: "#595e68", dark: false },
-      { id: "soft-dark-blue", text: "#dce3ec", bg: "#11151c", rail: "#181e27", accent: "#5d7fa8", dark: true },
-      { id: "soft-dark-green", text: "#dce5df", bg: "#101713", rail: "#17201b", accent: "#5f8770", dark: true },
-      { id: "soft-dark-brown", text: "#e8e1dc", bg: "#171311", rail: "#201b18", accent: "#8c6b52", dark: true },
-      { id: "soft-dark-slate", text: "#e2e4e8", bg: "#121316", rail: "#1a1c20", accent: "#6d737d", dark: true }
+      { id: "soft-light-blue", text: "#25303d", bg: "#f4f6f8", rail: "rgba(234, 237, 242, 0.58)", accent: "#5a7ea6", dark: false },
+      { id: "soft-light-green", text: "#243029", bg: "#f3f6f4", rail: "rgba(232, 237, 234, 0.58)", accent: "#5d876f", dark: false },
+      { id: "soft-light-brown", text: "#332924", bg: "#f8f5f2", rail: "rgba(238, 233, 228, 0.58)", accent: "#8f6d54", dark: false },
+      { id: "soft-light-slate", text: "#26282c", bg: "#f5f5f6", rail: "rgba(233, 234, 236, 0.58)", accent: "#595e68", dark: false },
+      { id: "soft-dark-blue", text: "#dce3ec", bg: "#11151c", rail: "rgba(24, 30, 39, 0.52)", accent: "#5d7fa8", dark: true },
+      { id: "soft-dark-green", text: "#dce5df", bg: "#101713", rail: "rgba(23, 32, 27, 0.52)", accent: "#5f8770", dark: true },
+      { id: "soft-dark-brown", text: "#e8e1dc", bg: "#171311", rail: "rgba(32, 27, 24, 0.52)", accent: "#8c6b52", dark: true },
+      { id: "soft-dark-slate", text: "#e2e4e8", bg: "#121316", rail: "rgba(26, 28, 32, 0.52)", accent: "#6d737d", dark: true }
     ];
 
     const defaultState = {
@@ -975,24 +1191,33 @@
       screen: "home",
       protocolSubtab: "customization",
       selectedPlan: "month",
+      railHidden: false,
+      tourStep: 0,
+      tourSkipped: false,
       isLocked: false,
       lockAnim: false,
       enraged: false,
       streakDays: 3,
-      breaches: 2,
+      breaches: 3,
       paidExits: 1,
       freeLimitLabel: "60/3",
       wardenType: "eye",
       bgColor: "#f6f7f9",
-      railColor: "#eef0f4",
+      railColor: "rgba(238, 240, 244, 0.58)",
       textColor: "#14161a",
       accentColor: "#1d6fe8",
       darkTheme: false,
       lookX: 0,
       lookY: 0,
+      addingApp: false,
+      newAppName: "",
       contactNote: "",
       contactSent: false,
       contactCopied: false,
+      customProfileDays: [true, true, true, true, true, false, false],
+      customProfileMinutes: 25,
+      customProfileAutoStart: true,
+      customProfileSaved: false,
       apps: [
         { id: "x", name: "X", icon: "x", minutes: 15, active: false },
         { id: "ig", name: "Instagram", icon: "ig", minutes: 135, active: false },
@@ -1007,7 +1232,7 @@
         evening: false,
         weekend: false
       },
-      tenDayBreaches: [1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+      tenDayBreaches: [1, 3, 0, 0, 0, 0, 0, 0, 0, 0]
     };
 
     function loadState() {
@@ -1021,6 +1246,9 @@
           ...parsed,
           lang: I18N[parsed.lang] ? parsed.lang : defaultState.lang,
           apps: Array.isArray(parsed.apps) && parsed.apps.length ? parsed.apps : defaultState.apps,
+          customProfileDays: Array.isArray(parsed.customProfileDays) && parsed.customProfileDays.length === 7
+            ? parsed.customProfileDays
+            : defaultState.customProfileDays,
           profileStates: parsed.profileStates && typeof parsed.profileStates === "object"
             ? { ...defaultState.profileStates, ...parsed.profileStates }
             : defaultState.profileStates,
@@ -1080,13 +1308,13 @@
       }
 
       root.style.setProperty("--bg", state.bgColor || "#f6f7f9");
-      root.style.setProperty("--rail-bg", state.railColor || "#eef0f4");
+      root.style.setProperty("--rail-bg", state.railColor || "rgba(238, 240, 244, 0.58)");
       root.style.setProperty("--text", state.textColor || "#14161a");
       root.style.setProperty("--accent", accent);
       root.style.setProperty("--accent-soft", `rgba(${r}, ${g}, ${b}, 0.24)`);
-      root.style.setProperty("--rail-glow", `rgba(${r}, ${g}, ${b}, ${isDark ? "0.14" : "0.09"})`);
+      root.style.setProperty("--rail-glow", `rgba(${r}, ${g}, ${b}, ${isDark ? "0.12" : "0.07"})`);
       root.style.setProperty("--muted", isDark ? "#8f98ab" : "#676e7d");
-      root.style.setProperty("--line", isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(20, 22, 26, 0.09)");
+      root.style.setProperty("--line", isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(20, 22, 26, 0.08)");
 
       if (isDark) {
         root.style.setProperty("--glass-bg", "rgba(26, 32, 44, 0.72)");
@@ -1110,6 +1338,32 @@
       root.style.setProperty("--glass-glow-b", `rgba(${r}, ${g}, ${b}, 0.16)`);
     }
 
+    function advanceTourIfTarget(targetKey) {
+      if (state.tourSkipped) return;
+      const steps = t().tourSteps || [];
+      const current = steps[state.tourStep];
+      if (!current) return;
+      if (current.target === targetKey) {
+        state.tourStep += 1;
+        if (current.screen && state.screen !== current.screen && targetKey.startsWith("nav-")) {
+          // Навигация сама откроет целевой экран
+        }
+        saveState();
+      }
+    }
+
+    function skipTour() {
+      state.tourSkipped = true;
+      saveState();
+      render();
+    }
+
+    function toggleSideRail() {
+      state.railHidden = !state.railHidden;
+      saveState();
+      render();
+    }
+
     function setLanguage(langCode) {
       if (!I18N[langCode]) return;
       state.lang = langCode;
@@ -1118,6 +1372,9 @@
     }
 
     function setScreen(name) {
+      if (name === "protocols") advanceTourIfTarget("nav-protocols");
+      if (name === "plan") advanceTourIfTarget("nav-plan");
+      if (name === "contacts") advanceTourIfTarget("nav-contacts");
       state.screen = name;
       state.contactCopied = false;
       saveState();
@@ -1215,6 +1472,7 @@
     }
 
     function toggleLockOrBreach() {
+      advanceTourIfTarget("lock-btn");
       state.lockAnim = true;
       if (!state.isLocked) {
         const shortest = getShortestActiveApp();
@@ -1244,10 +1502,12 @@
       render();
     }
 
-    /* Досрочное снятие теперь только платное */
+    /* Досрочное снятие фиксирует срыв и отражается в статистике и графике */
     function paidBreach() {
       state.isLocked = false;
       state.paidExits += 1;
+      state.breaches += 1;
+      state.tenDayBreaches[9] = Number(state.tenDayBreaches[9] || 0) + 1;
       saveState();
       closeModal();
     }
@@ -1262,6 +1522,7 @@
     }
 
     function toggleAppActive(id) {
+      advanceTourIfTarget("app-toggle");
       const item = state.apps.find(a => a.id === id);
       if (!item) return;
       item.active = !item.active;
@@ -1269,8 +1530,73 @@
       render();
     }
 
+    function openAddAppInput() {
+      state.addingApp = true;
+      state.newAppName = "";
+      render();
+      setTimeout(() => {
+        const inp = document.getElementById("newAppInput");
+        if (inp) inp.focus();
+      }, 20);
+    }
+
+    function confirmAddApp() {
+      const inp = document.getElementById("newAppInput");
+      const rawName = (inp ? inp.value : state.newAppName || "").trim();
+      if (!rawName) {
+        state.addingApp = false;
+        render();
+        return;
+      }
+      const newId = "app_" + Date.now();
+      state.apps.push({
+        id: newId,
+        name: rawName,
+        icon: "tg",
+        minutes: 20,
+        active: false
+      });
+      state.addingApp = false;
+      state.newAppName = "";
+      saveState();
+      render();
+    }
+
     function toggleProfile(id) {
       state.profileStates[id] = !state.profileStates[id];
+      saveState();
+      render();
+    }
+
+    function toggleCustomDay(idx) {
+      state.customProfileDays[idx] = !state.customProfileDays[idx];
+      state.customProfileSaved = false;
+      saveState();
+      render();
+    }
+
+    function adjustCustomMinutes(delta) {
+      state.customProfileMinutes = Math.max(5, Math.min(180, Number(state.customProfileMinutes || 25) + delta));
+      state.customProfileSaved = false;
+      saveState();
+      render();
+    }
+
+    function toggleCustomAutoStart() {
+      state.customProfileAutoStart = !state.customProfileAutoStart;
+      state.customProfileSaved = false;
+      saveState();
+      render();
+    }
+
+    function applyCustomProfileToApps() {
+      state.apps.forEach(a => {
+        a.minutes = Number(state.customProfileMinutes || 25);
+      });
+      if (state.customProfileAutoStart) {
+        state.isLocked = true;
+      }
+      state.customProfileSaved = true;
       saveState();
       render();
     }
@@ -1351,7 +1677,7 @@
       let startX = 0;
       let currentDx = 0;
       let dragging = false;
-      const width = box.clientWidth || 210;
+      const width = box.clientWidth || 230;
 
       const baseOffset = state.wardenType === "demon" ? 0 : -width;
       track.style.transition = "none";
@@ -1407,8 +1733,9 @@
       return `<span class="mono-app-icon">${icons[type] || icons.tg}</span>`;
     }
 
-    function renderSingleMonster(type, uid = "a") {
+    function renderSingleMonster(type, uid = "a", isHomeLarge = false) {
       const cls = state.enraged ? "monster-wrap enraged" : "monster-wrap";
+      const svgClass = isHomeLarge ? "home-monster-svg" : "monster-svg";
       const isDark = Boolean(state.darkTheme);
       const tx = Number(state.lookX || 0).toFixed(1);
       const ty = Number(state.lookY || 0).toFixed(1);
@@ -1417,7 +1744,7 @@
         const scleraFill = isDark ? "#f6f8fb" : "#151922";
         return `
           <div class="${cls}">
-            <svg class="monster-svg" viewBox="0 0 180 180">
+            <svg class="${svgClass}" viewBox="0 0 180 180">
               <defs>
                 <radialGradient id="alienIris-${uid}" cx="40%" cy="35%" r="65%">
                   <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3" />
@@ -1443,7 +1770,7 @@
 
       return `
         <div class="${cls}">
-          <svg class="monster-svg" viewBox="0 0 240 175">
+          <svg class="${svgClass}" viewBox="0 0 240 175">
             <defs>
               <linearGradient id="demonGrad-${uid}" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#2c313c" />
@@ -1456,7 +1783,6 @@
             </defs>
             <path d="M24 58 C46 38, 76 42, 102 64 C82 68, 52 68, 24 58 Z" fill="${demonFill}"/>
             <path d="M216 58 C194 38, 164 42, 138 64 C158 68, 188 68, 216 58 Z" fill="${demonFill}"/>
-            <!-- Наблюдающие глаза демона -->
             <ellipse cx="90" cy="72" rx="9.5" ry="6.5" fill="${eyeSocketFill}"/>
             <ellipse cx="150" cy="72" rx="9.5" ry="6.5" fill="${eyeSocketFill}"/>
             <g class="gaze-track-target" style="transform: translate(${(Number(tx) * 0.45).toFixed(1)}px, ${(Number(ty) * 0.35).toFixed(1)}px); transition: transform 0.14s ease-out;">
@@ -1479,8 +1805,8 @@
       return `
         <div id="swipeMonsterBox" class="swipe-stage">
           <div id="swipeMonsterTrack" class="swipe-track">
-            <div class="monster-slide">${renderSingleMonster("demon", "slideD")}</div>
-            <div class="monster-slide">${renderSingleMonster("eye", "slideE")}</div>
+            <div class="monster-slide">${renderSingleMonster("demon", "slideD", false)}</div>
+            <div class="monster-slide">${renderSingleMonster("eye", "slideE", false)}</div>
           </div>
         </div>
       `;
@@ -1512,12 +1838,18 @@
 
     function renderRail() {
       const tr = t();
+      const shell = document.getElementById("appShell");
+      if (shell) shell.classList.toggle("rail-hidden", Boolean(state.railHidden));
+
+      const dotsWrap = document.getElementById("railDots");
+      if (dotsWrap) dotsWrap.classList.toggle("morph-circle", Boolean(state.railHidden));
+
       const dots = document.querySelectorAll("#railDots .rail-dot");
       const activeIdx = getActiveDotIndex();
       dots.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
 
       const planTag = document.getElementById("planTag");
-      if (planTag) planTag.textContent = tr.trialBadge;
+      if (planTag) planTag.textContent = "TRIAL";
 
       const nav = document.getElementById("railNav");
       if (!nav) return;
@@ -1561,18 +1893,34 @@
         </div>
       `).join("");
 
+      const addAppBar = state.addingApp
+        ? `
+          <div class="add-app-footer" style="gap:8px;">
+            <input id="newAppInput" class="glass-input" style="padding:4px 2px;" placeholder="${tr.newAppPlaceholder}" value="${state.newAppName || ""}" />
+            <button class="plain-btn accent" onclick="confirmAddApp()">${tr.addAppBtn}</button>
+          </div>
+        `
+        : `
+          <div class="add-app-footer">
+            <button class="plus-circle-btn" onclick="openAddAppInput()" title="${tr.addAppBtn}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        `;
+
       return `
         <div class="liquid-glass-panel glass-top-pill">
           <span class="trial-label">${tr.freeTrial}</span>
           <span class="quota-label">${state.freeLimitLabel}</span>
         </div>
-        ${renderSingleMonster(state.wardenType, "home")}
+        ${renderSingleMonster(state.wardenType, "home", true)}
         <div class="center-lock-block">
           <div id="liveMainTimer" class="main-timer">${timerDisplay}</div>
           ${renderMinimalLock()}
         </div>
         <div class="liquid-glass-panel glass-peninsula">
           <div class="scroll-app-list">${appRows}</div>
+          ${addAppBar}
         </div>
       `;
     }
@@ -1586,18 +1934,15 @@
       const bars = state.tenDayBreaches.map(v => {
         const val = Math.max(0, Number(v || 0));
         const pct = Math.min(100, (val / axisMax) * 100);
-        const pxHeight = val === 0 ? 3 : Math.max(8, Math.round((pct / 100) * 116));
-        return `<div class="bar-10" style="height:${pxHeight}px"></div>`;
+        const pxHeight = val === 0 ? 3 : Math.max(10, Math.round((pct / 100) * 112));
+        const label = val >= 3 ? String(val) : "";
+        return `<div class="bar-10" style="height:${pxHeight}px">${label}</div>`;
       }).join("");
 
       const dayLabels = Array.from({ length: 10 }, (_, i) => `${tr.dayCol}${i + 1}`)
         .map(d => `<span>${d}</span>`).join("");
 
       return `
-        <div class="top-header">
-          <span class="section-title">${tr.statTitle}</span>
-          <span class="quota-label">${tr.streakPrefix} ${state.streakDays}${tr.dayShort}</span>
-        </div>
         <div class="liquid-glass-panel" style="margin-bottom: 12px;">
           <div class="glass-row-item"><span>${tr.savedTime}</span><strong class="nowrap-price">${saved} ${tr.minShort}</strong></div>
           <div class="glass-row-item"><span>${tr.activeLocks}</span><strong class="nowrap-price">${state.apps.filter(a => a.active).length}</strong></div>
@@ -1623,12 +1968,13 @@
 
     function renderProfilesListInGlass() {
       const tr = t();
+      const dayButtons = tr.weekDays.map((dLabel, idx) => {
+        const active = Boolean(state.customProfileDays[idx]);
+        return `<button class="day-pill-btn ${active ? 'active' : ''}" onclick="toggleCustomDay(${idx})">${dLabel}</button>`;
+      }).join("");
+
       return `
-        <div class="top-header">
-          <span class="section-title">${tr.protocolsTitle}</span>
-          <span class="quota-label">${tr.profilesSub}</span>
-        </div>
-        <div class="liquid-glass-panel glass-peninsula" style="justify-content:flex-start; gap:4px;">
+        <div class="liquid-glass-panel glass-island">
           ${tr.profilesData.map(p => {
             const enabled = Boolean(state.profileStates[p.id]);
             return `
@@ -1644,6 +1990,29 @@
             `;
           }).join("")}
         </div>
+
+        <div class="liquid-glass-panel glass-peninsula" style="gap:10px;">
+          <div style="font-weight:700; font-size:14px;">${tr.customProfileTitle}</div>
+          <div class="day-pills-row">${dayButtons}</div>
+          <div class="glass-row-item">
+            <span>${tr.customProfileMinutes}</span>
+            <div class="glass-app-right">
+              <button class="plain-btn glass-muted" onclick="adjustCustomMinutes(-5)">-</button>
+              <strong class="nowrap-price">${state.customProfileMinutes} ${tr.minShort}</strong>
+              <button class="plain-btn glass-muted" onclick="adjustCustomMinutes(5)">+</button>
+            </div>
+          </div>
+          <div class="glass-row-item">
+            <span>${tr.customProfileStrict}</span>
+            <button class="plain-btn ${state.customProfileAutoStart ? 'accent' : 'glass-muted'}" onclick="toggleCustomAutoStart()">
+              ${state.customProfileAutoStart ? tr.on : tr.off}
+            </button>
+          </div>
+          <div class="inline-actions" style="margin-top:4px;">
+            <button class="plain-btn accent" onclick="applyCustomProfileToApps()">${tr.sendBtn}</button>
+            ${state.customProfileSaved ? `<span class="glass-sub">${tr.customProfileSaved}</span>` : ""}
+          </div>
+        </div>
       `;
     }
 
@@ -1655,7 +2024,7 @@
         { code: "es", label: "ES" }
       ];
       return `
-        <div class="liquid-glass-panel glass-lang-island">
+        <div class="liquid-glass-panel glass-island">
           <div class="lang-buttons-row">
             ${langs.map(item => `
               <button
@@ -1668,7 +2037,6 @@
       `;
     }
 
-    /* Верхняя половина круга сдвинута сильнее вверх-влево */
     function renderSplitCircles() {
       return COLOR_PAIRS.map(pair => {
         const isActive = state.bgColor === pair.bg && state.textColor === pair.text && state.accentColor === pair.accent;
@@ -1714,11 +2082,7 @@
       }
 
       return `
-        <div class="top-header">
-          <span class="section-title">${tr.protocolsTitle}</span>
-          <span class="quota-label">${tr.customSub}</span>
-        </div>
-        <div class="inline-actions" style="justify-content:center; gap:24px; margin-bottom:2px;">
+        <div class="inline-actions" style="justify-content:center; gap:24px; margin-bottom:4px;">
           <button class="plain-btn ${state.wardenType === 'demon' ? 'accent' : 'muted'}" onclick="setWardenType('demon')">${tr.demon}</button>
           <button class="plain-btn ${state.wardenType === 'eye' ? 'accent' : 'muted'}" onclick="setWardenType('eye')">${tr.eye}</button>
         </div>
@@ -1737,13 +2101,14 @@
         { id: "month", title: tr.planMonth, desc: tr.planMonthDesc, price: tr.planMonthPrice },
         { id: "year", title: tr.planYear, desc: tr.planYearDesc, price: tr.planYearPrice }
       ];
+      const currentPlan = plans.find(p => p.id === state.selectedPlan) || plans[1];
 
       return `
         <div class="top-header">
           <span class="section-title">${tr.planTitle}</span>
           <span class="quota-label">${state.freeLimitLabel}</span>
         </div>
-        <div class="liquid-glass-panel glass-peninsula" style="justify-content:flex-start; gap:10px;">
+        <div class="liquid-glass-panel glass-peninsula" style="justify-content:flex-start; gap:8px;">
           ${plans.map(item => {
             const isSel = state.selectedPlan === item.id;
             return `
@@ -1757,7 +2122,7 @@
             `;
           }).join("")}
 
-          <div class="glass-row-item" style="margin-top:2px;">
+          <div class="glass-row-item">
             <div>
               <div style="font-weight:600;">${tr.singleExit}</div>
               <div class="glass-sub">${tr.singleExitDesc}</div>
@@ -1765,10 +2130,15 @@
             <strong class="nowrap-price">${tr.singleExitPrice}</strong>
           </div>
 
-          <div class="inline-actions" style="margin-top:6px;">
-            <button class="plain-btn accent" onclick="selectPlanOption(state.selectedPlan)">${tr.selectPlanCta}</button>
-            <span class="glass-sub">${tr.selectedPlanLabel}: ${plans.find(p => p.id === state.selectedPlan)?.title || tr.planMonth}</span>
-          </div>
+          <div class="plan-divider"></div>
+
+          <button class="pay-cta-card" onclick="selectPlanOption(state.selectedPlan)">
+            <div>
+              <div style="font-weight:700; font-size:14px; color:var(--accent);">${tr.payCtaLabel}</div>
+              <div class="glass-sub">${currentPlan.title}</div>
+            </div>
+            <strong class="nowrap-price plain-btn accent">${currentPlan.price}</strong>
+          </button>
         </div>
       `;
     }
@@ -1813,6 +2183,26 @@
       `;
     }
 
+    function renderTour() {
+      const box = document.getElementById("tourCallout");
+      if (!box) return;
+      const tr = t();
+      const steps = tr.tourSteps || [];
+      if (state.tourSkipped || state.tourStep >= steps.length) {
+        box.style.display = "none";
+        return;
+      }
+      const step = steps[state.tourStep];
+      box.style.display = "block";
+      box.innerHTML = `
+        <div class="tour-top-meta">
+          <span>${state.tourStep + 1} / ${steps.length}</span>
+          <button class="plain-btn glass-muted" onclick="skipTour()">${tr.skipTour}</button>
+        </div>
+        <div style="font-size:13px; font-weight:500;">${step.text}</div>
+      `;
+    }
+
     function render() {
       const stage = document.getElementById("stage");
       if (!stage) return;
@@ -1827,6 +2217,7 @@
         else if (state.screen === "contacts") stage.innerHTML = renderContacts();
         else stage.innerHTML = renderHome();
         bindMonsterSwipe();
+        renderTour();
       } catch (err) {
         stage.innerHTML = `<div class="liquid-glass-panel"><div style="font-weight:700;">Ошибка отрисовки</div><button class="plain-btn accent" style="margin-top:10px;" onclick="localStorage.clear(); location.reload();">Сбросить</button></div>`;
       }
