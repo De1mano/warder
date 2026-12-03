@@ -747,7 +747,7 @@
       root.style.setProperty("--rail-bg", state.railColor || "#eef0f4");
       root.style.setProperty("--text", state.textColor || "#14161a");
       root.style.setProperty("--accent", accent);
-      root.style.setProperty("--accent-soft", `rgba(${r}, ${g},${b}, 0.22)`);
+      root.style.setProperty("--accent-soft", `rgba(${r}, ${g}, ${b}, 0.22)`);
       root.style.setProperty("--muted", isDark ? "#8f98ab" : "#676e7d");
       root.style.setProperty("--line", isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(20, 22, 26, 0.09)");
 
@@ -989,7 +989,7 @@
       const ty = Math.sin(angle) * Math.min(18, Math.abs(dy) * 0.13);
       state.lookX = tx;
       state.lookY = ty;
-      pupil.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px)`;
+      pupil.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px)`;
     }
 
     document.addEventListener("pointermove", (e) => {
@@ -1013,7 +1013,25 @@
 
       const baseOffset = state.wardenType === "demon" ? 0 : -width;
       track.style.transition = "none";
-      track.style.transform = `translate3d(${baseOffset}px, 0, 0)`;  box.addEventListener("touchstart", (e) => { if (!e.touches \vert{}\vert{} !e.touches.length) return; startX = e.touches[0].clientX; currentDx = 0; dragging = true; track.style.transition = "none"; }, { passive: true });  box.addEventListener("touchmove", (e) => { if (!dragging \vert{}\vert{} !e.touches \vert{}\vert{} !e.touches.length) return; const dx = e.touches[0].clientX - startX; if (state.wardenType === "demon") { currentDx = Math.max(-width, Math.min(0, dx)); } else { currentDx = Math.max(0, Math.min(width, dx)); } track.style.transform = `translate3d(${baseOffset + currentDx}px, 0, 0)`;
+      track.style.transform = `translate3d(${baseOffset}px, 0, 0)`;
+
+      box.addEventListener("touchstart", (e) => {
+        if (!e.touches || !e.touches.length) return;
+        startX = e.touches[0].clientX;
+        currentDx = 0;
+        dragging = true;
+        track.style.transition = "none";
+      }, { passive: true });
+
+      box.addEventListener("touchmove", (e) => {
+        if (!dragging || !e.touches || !e.touches.length) return;
+        const dx = e.touches[0].clientX - startX;
+        if (state.wardenType === "demon") {
+          currentDx = Math.max(-width, Math.min(0, dx));
+        } else {
+          currentDx = Math.max(0, Math.min(width, dx));
+        }
+        track.style.transform = `translate3d(${baseOffset + currentDx}px, 0, 0)`;
       }, { passive: true });
 
       box.addEventListener("touchend", () => {
@@ -1023,7 +1041,13 @@
         track.style.transition = "transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)";
 
         if (state.wardenType === "demon" && currentDx < -threshold) {
-          track.style.transform = `translate3d(${-width}px, 0, 0)`; setTimeout(() => setWardenType("eye"), 210); } else if (state.wardenType === "eye" && currentDx > threshold) { track.style.transform = `translate3d(0px, 0, 0)`; setTimeout(() => setWardenType("demon"), 210); } else { track.style.transform = `translate3d(${baseOffset}px, 0, 0)`;
+          track.style.transform = `translate3d(${-width}px, 0, 0)`;
+          setTimeout(() => setWardenType("eye"), 210);
+        } else if (state.wardenType === "eye" && currentDx > threshold) {
+          track.style.transform = `translate3d(0px, 0, 0)`;
+          setTimeout(() => setWardenType("demon"), 210);
+        } else {
+          track.style.transform = `translate3d(${baseOffset}px, 0, 0)`;
         }
       }, { passive: true });
     }
@@ -1063,7 +1087,7 @@
                 </radialGradient>
               </defs>
               <path d="M90 12 C136 46, 146 134, 90 168 C34 134, 44 46, 90 12 Z" fill="${scleraFill}"/>
-              <g ${pupilId} style="transform: translate(${tx}px,${ty}px); transition: transform 0.14s ease-out;">
+              <g ${pupilId} style="transform: translate(${tx}px, ${ty}px); transition: transform 0.14s ease-out;">
                 <ellipse cx="90" cy="90" rx="22" ry="34" fill="url(#alienIris-${attachGazeId ? 'main' : 'alt'})"/>
                 <!-- Вертикальный тонкий зрачок и на светлом, и на тёмном фоне -->
                 <ellipse cx="90" cy="90" rx="3.4" ry="16" fill="#090b0e"/>
@@ -1194,4 +1218,238 @@
           <span class="quota-label">${state.hasPro ? "PRO" : state.freeLimitLabel}</span>
         </div>
         ${renderSingleMonster(state.wardenType, true)}
-        <div class="center
+        <div class="center-lock-block">
+          <div id="liveMainTimer" class="main-timer">${timerDisplay}</div>
+          ${renderMinimalLock()}
+        </div>
+        <div class="liquid-glass-panel glass-peninsula">
+          <div class="scroll-app-list">${appRows}</div>
+        </div>
+      `;
+    }
+
+    function renderStatistic() {
+      const saved = calculateSavedMinutes();
+      const axisMax = getBreachAxisMax();
+      const axisMid = Math.round(axisMax / 2);
+
+      const bars = state.tenDayBreaches.map(v => {
+        const val = Math.max(0, Number(v || 0));
+        const pct = Math.min(100, (val / axisMax) * 100);
+        const pxHeight = val === 0 ? 3 : Math.max(8, Math.round((pct / 100) * 116));
+        return `<div class="bar-10" style="height:${pxHeight}px"></div>`;
+      }).join("");
+
+      const dayLabels = Array.from({ length: 10 }, (_, i) => `Д${i + 1}`)
+        .map(d => `<span>${d}</span>`).join("");
+
+      return `
+        <div class="top-header">
+          <span class="section-title">Statistic</span>
+          <span class="quota-label">Серия ${state.streakDays}д</span>
+        </div>
+        <div class="liquid-glass-panel" style="margin-bottom: 14px;">
+          <div class="glass-row-item"><span>Сэкономлено времени</span><strong>${saved} мин</strong></div>
+          <div class="glass-row-item"><span>Активных блокировок</span><strong>${state.apps.filter(a => a.active).length}</strong></div>
+          <div class="glass-row-item"><span>Бесплатных срывов</span><strong>${state.breaches}</strong></div>
+          <div class="glass-row-item"><span>Платных выходов</span><strong>${state.paidExits}</strong></div>
+        </div>
+        <div class="liquid-glass-panel glass-peninsula">
+          <div class="glass-sub" style="font-weight:600;">Срывы за 10 дней · шкала до ${axisMax}</div>
+          <div class="chart-wrap">
+            <div class="y-axis">
+              <span>${axisMax}</span>
+              <span>${axisMid}</span>
+              <span>0</span>
+            </div>
+            <div class="chart-plot-col">
+              <div class="bars-10">${bars}</div>
+              <div class="days-10">${dayLabels}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProfilesListInGlass() {
+      return `
+        <div class="top-header">
+          <span class="section-title">Protocols</span>
+          <span class="quota-label">Profiles</span>
+        </div>
+        <div class="liquid-glass-panel glass-peninsula">
+          ${state.profiles.map(p => `
+            <div class="glass-row-item">
+              <div>
+                <div style="font-weight:600; font-size:14px;">${p.name}</div>
+                <div class="glass-sub">${p.days}</div>
+              </div>
+              <button class="plain-btn ${p.enabled ? 'accent' : 'glass-muted'}" onclick="toggleProfile('${p.id}')">
+                ${p.enabled ? "ON" : "OFF"}
+              </button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    /* Без контура, со стеклянным бликом внутри самого круга */
+    function renderSplitCircles() {
+      return COLOR_PAIRS.map(pair => {
+        const isActive = state.bgColor === pair.bg && state.textColor === pair.text && state.accentColor === pair.accent;
+        return `
+          <button
+            class="split-circle-btn ${isActive ? 'active' : ''}"
+            onclick="applyColorPair('${pair.id}')"
+          >
+            <svg width="48" height="48" viewBox="0 0 48 48" overflow="visible">
+              <defs>
+                <clipPath id="topCut-${pair.id}">
+                  <polygon points="-8,-8 56,-8 56,18 -8,31" />
+                </clipPath>
+                <clipPath id="botCut-${pair.id}">
+                  <polygon points="-8,31 56,18 56,56 -8,56" />
+                </clipPath>
+                <radialGradient id="glassShine-${pair.id}" cx="32%" cy="24%" r="72%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
+                  <stop offset="55%" stop-color="#ffffff" stop-opacity="0.06" />
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0.16" />
+                </radialGradient>
+              </defs>
+              <g clip-path="url(#botCut-${pair.id})" transform="translate(1, 1)">
+                <circle cx="24" cy="24" r="20" fill="${pair.bg}" />
+                <circle cx="24" cy="24" r="20" fill="url(#glassShine-${pair.id})" />
+              </g>
+              <g clip-path="url(#topCut-${pair.id})" transform="translate(-1, -1)">
+                <circle cx="24" cy="24" r="20" fill="${pair.text}" />
+                <circle cx="24" cy="24" r="20" fill="url(#glassShine-${pair.id})" />
+              </g>
+            </svg>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderProtocols() {
+      if (state.protocolSubtab === "statistic") {
+        return renderStatistic();
+      }
+      if (state.protocolSubtab === "profiles") {
+        return renderProfilesListInGlass();
+      }
+
+      return `
+        <div class="top-header">
+          <span class="section-title">Protocols</span>
+          <span class="quota-label">Custom</span>
+        </div>
+        <div class="inline-actions" style="justify-content:center; gap:24px; margin-bottom:2px;">
+          <button class="plain-btn ${state.wardenType === 'demon' ? 'accent' : 'muted'}" onclick="setWardenType('demon')">Демон</button>
+          <button class="plain-btn ${state.wardenType === 'eye' ? 'accent' : 'muted'}" onclick="setWardenType('eye')">Глаз</button>
+        </div>
+        ${renderMonsterSlider()}
+        <div class="liquid-glass-panel glass-peninsula">
+          <div class="split-palette-row">${renderSplitCircles()}</div>
+        </div>
+      `;
+    }
+
+    function renderPlan() {
+      return `
+        <div class="top-header">
+          <span class="section-title">Plan</span>
+          <span class="quota-label">${state.hasPro ? "PRO" : state.freeLimitLabel}</span>
+        </div>
+        <div class="liquid-glass-panel glass-peninsula">
+          <div class="glass-row-item">
+            <div>
+              <div style="font-weight:600;">FREE старт</div>
+              <div class="glass-sub">Базовый лимит ${state.freeLimitLabel} и стандартные надзиратели</div>
+            </div>
+            <span class="glass-sub">${!state.hasPro ? "Активен" : "База"}</span>
+          </div>
+          <div class="glass-row-item">
+            <div>
+              <div style="font-weight:600;">Разовый выход</div>
+              <div class="glass-sub">Снятие блокировки в тарифе PRO</div>
+            </div>
+            <strong>50 Stars</strong>
+          </div>
+          <div class="glass-row-item">
+            <div>
+              <div style="font-weight:600;">PRO подписка</div>
+              <div class="glass-sub">3 дня триал · все палитры · профили и детализация</div>
+            </div>
+            <strong>250 Stars / мес</strong>
+          </div>
+          <div style="margin-top:16px;">
+            <button class="plain-btn accent" onclick="activateProDemo()">
+              ${state.hasPro ? "Отключить демо-PRO" : "Активировать демо-PRO"}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCopyIcon(copied) {
+      if (copied) {
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+      }
+      return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+    }
+
+    function renderContacts() {
+      return `
+        <div class="top-header">
+          <span class="section-title">Contacts</span>
+          <span class="quota-label">Связь</span>
+        </div>
+        <div class="liquid-glass-panel glass-peninsula">
+          <div class="glass-row-item">
+            <div>
+              <div style="font-weight:600;">Поддержка</div>
+              <div class="glass-sub">support@nadziratel.app</div>
+            </div>
+            <button class="icon-action-btn" onclick="copySupportEmail()" title="Копировать">
+              ${renderCopyIcon(state.contactCopied)}
+            </button>
+          </div>
+          <div class="glass-row-item">
+            <span>Канал / Mini App</span>
+            <span class="glass-sub">@nadziratel_app</span>
+          </div>
+          <div style="margin-top:12px;">
+            <div class="glass-sub" style="margin-bottom:6px;">Баг-репорт</div>
+            <textarea id="contactNoteField" class="glass-input" rows="2" placeholder="Опиши найденный баг...">${state.contactNote || ""}</textarea>
+            <div class="inline-actions" style="margin-top:10px;">
+              <button class="plain-btn accent" onclick="sendContactMessage()">Отправить</button>
+              ${state.contactSent ? `<span id="savedToast" class="fade-toast">Сохранено локально</span>` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const stage = document.getElementById("stage");
+      if (!stage) return;
+      try {
+        applyThemeVars();
+        renderRail();
+        if (state.screen === "home") stage.innerHTML = renderHome();
+        else if (state.screen === "protocols") stage.innerHTML = renderProtocols();
+        else if (state.screen === "profiles") stage.innerHTML = renderProfilesListInGlass();
+        else if (state.screen === "statistic") stage.innerHTML = renderStatistic();
+        else if (state.screen === "plan") stage.innerHTML = renderPlan();
+        else if (state.screen === "contacts") stage.innerHTML = renderContacts();
+        else stage.innerHTML = renderHome();
+        bindMonsterSwipe();
+      } catch (err) {
+        stage.innerHTML = `<div class="liquid-glass-panel"><div style="font-weight:700;">Ошибка отрисовки</div><button class="plain-btn accent" style="margin-top:10px;" onclick="localStorage.clear(); location.reload();">Сбросить</button></div>`;
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
