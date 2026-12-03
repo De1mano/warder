@@ -13,14 +13,16 @@
       --muted: #676e7d;
       --line: rgba(20, 22, 26, 0.09);
       --accent: #1d6fe8;
-      --accent-soft: rgba(29, 111, 232, 0.2);
-      --glass-bg: rgba(14, 17, 23, 0.84);
+      --accent-soft: rgba(29, 111, 232, 0.24);
+      --glass-bg: rgba(16, 20, 28, 0.85);
       --glass-border: rgba(255, 255, 255, 0.14);
       --glass-text: #f5f7fa;
       --glass-muted: rgba(245, 247, 250, 0.65);
       --glass-row-line: rgba(255, 255, 255, 0.08);
       --icon-chip-bg: rgba(255, 255, 255, 0.11);
       --icon-chip-fg: #c8cfd9;
+      --glass-glow-a: rgba(29, 111, 232, 0.32);
+      --glass-glow-b: rgba(29, 111, 232, 0.16);
       --radius: 22px;
     }
 
@@ -65,7 +67,7 @@
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
       touch-action: pan-y;
-      padding: 18px 14px 0 16px;
+      padding: 16px 14px 0 16px;
     }
 
     .main-stage::-webkit-scrollbar {
@@ -150,16 +152,93 @@
     }
 
     .trial-label, .quota-label {
-      color: var(--text);
+      color: var(--glass-text);
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
-    /* Контейнер плавного свайпа двух монстров */
+    /* Стекло с мягким размытым цветовым слоем внутри (без пластика) */
+    .liquid-glass-panel {
+      position: relative;
+      overflow: hidden;
+      background: var(--glass-bg);
+      backdrop-filter: blur(36px) saturate(145%);
+      -webkit-backdrop-filter: blur(36px) saturate(145%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      color: var(--glass-text);
+      box-shadow: 0 -6px 24px rgba(10, 13, 18, 0.12);
+      isolation: isolate;
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .liquid-glass-panel::before {
+      content: "";
+      position: absolute;
+      inset: -44px;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 85% 65% at 25% 15%, var(--glass-glow-a), transparent 72%),
+        radial-gradient(ellipse 90% 70% at 78% 85%, var(--glass-glow-b), transparent 75%);
+      filter: blur(34px);
+      animation: glass-drift 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes glass-drift {
+      0% { transform: translate3d(-5px, -4px, 0) scale(1.04); }
+      100% { transform: translate3d(5px, 4px, 0) scale(1.07); }
+    }
+
+    .glass-top-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 16px;
+      padding: 9px 14px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .glass-lang-island {
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .lang-buttons-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-choice-btn {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.06);
+      border: none;
+      border-radius: 12px;
+      padding: 7px 6px;
+      color: var(--glass-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-choice-btn.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--accent);
+    }
+
     .swipe-stage {
       position: relative;
       width: 210px;
-      height: 156px;
+      height: 152px;
       margin: 2px auto 4px;
       overflow: hidden;
       flex-shrink: 0;
@@ -204,7 +283,7 @@
 
     .monster-svg {
       width: 196px;
-      height: 150px;
+      height: 148px;
       overflow: visible;
       filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.14));
     }
@@ -213,7 +292,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 2px 0 14px;
+      margin: 2px 0 12px;
       flex-shrink: 0;
     }
 
@@ -259,19 +338,6 @@
       stroke-width: 2.2;
       stroke-linecap: round;
       stroke-linejoin: round;
-    }
-
-    /* Текстура жидкого стекла как в более удачной версии */
-    .liquid-glass-panel {
-      background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(150%);
-      -webkit-backdrop-filter: blur(24px) saturate(150%);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius);
-      padding: 13px 15px;
-      color: var(--glass-text);
-      box-shadow: 0 14px 26px rgba(10, 13, 18, 0.14);
-      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
     }
 
     .glass-peninsula {
@@ -426,8 +492,8 @@
       width: 100%;
       max-width: 390px;
       background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(150%);
-      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      backdrop-filter: blur(34px) saturate(145%);
+      -webkit-backdrop-filter: blur(34px) saturate(145%);
       color: var(--glass-text);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
@@ -528,7 +594,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Минималистичные разрезанные круги без контура с эффектом жидкого стекла внутри */
+    /* Без контура и без «пластикового» объёма: плоская стеклянная глубина */
     .split-palette-row {
       display: grid;
       grid-template-columns: repeat(4, 48px);
@@ -597,17 +663,7 @@
   </div>
 
   <div class="modal-backdrop" id="breachModal">
-    <div class="modal-glass">
-      <div style="font-size: 16px; font-weight: 700;">Попытка снятия блокировки</div>
-      <div class="glass-sub" style="margin-top: 4px;">
-        Надзиратель фиксирует выход.
-      </div>
-      <div class="modal-actions">
-        <button class="plain-btn accent" onclick="paidBreach()">Оплатить выход (50 Stars / демо)</button>
-        <button class="plain-btn" onclick="freeBreach()">Сорвать бесплатно (сброс серии и +1 срыв)</button>
-        <button class="plain-btn glass-muted" onclick="closeModal()">Остаться на посту</button>
-      </div>
-    </div>
+    <div class="modal-glass" id="breachModalCard"></div>
   </div>
 
   <script>
@@ -619,9 +675,239 @@
       } catch (e) {}
     }
 
-    const STORAGE_KEY = "nadziratel_mvp_state_v10";
+    const STORAGE_KEY = "nadziratel_mvp_state_v11";
 
-    /* 8 ярких/выразительных пар + 8 более приглушённых и спокойных пар (поровну светлых и тёмных) */
+    const I18N = {
+      ru: {
+        navHome: "HOME",
+        navProtocols: "PROTOCOLS",
+        navPlan: "PLAN",
+        navContacts: "CONTACTS",
+        navCustom: "CUSTOM",
+        navProfiles: "PROFILES",
+        navStat: "STAT",
+        freeTrial: "Free trial",
+        on: "ON",
+        off: "OFF",
+        demon: "Демон",
+        eye: "Глаз",
+        protocolsTitle: "Protocols",
+        customSub: "Custom",
+        profilesSub: "Profiles",
+        statTitle: "Statistic",
+        streakPrefix: "Серия",
+        dayShort: "д",
+        savedTime: "Сэкономлено времени",
+        minShort: "мин",
+        activeLocks: "Активных блокировок",
+        freeBreaches: "Бесплатных срывов",
+        paidExits: "Платных выходов",
+        chartSub: "Срывы за 10 дней · шкала до",
+        dayCol: "Д",
+        planTitle: "Plan",
+        freeStart: "FREE старт",
+        freeDesc: "Базовый лимит и стандартные надзиратели",
+        activePlan: "Активен",
+        basePlan: "База",
+        singleExit: "Разовый выход",
+        singleExitDesc: "Снятие блокировки в тарифе PRO",
+        proSub: "PRO подписка",
+        proDesc: "3 дня триал · все палитры · профили",
+        proPerMonth: "250 Stars / мес",
+        enablePro: "Активировать демо-PRO",
+        disablePro: "Отключить демо-PRO",
+        contactsTitle: "Contacts",
+        contactsSub: "Связь",
+        supportLabel: "Поддержка",
+        channelLabel: "Канал / Mini App",
+        bugReport: "Баг-репорт",
+        bugPlaceholder: "Опиши найденный баг...",
+        sendBtn: "Отправить",
+        savedLocal: "Сохранено локально",
+        modalTitle: "Попытка снятия блокировки",
+        modalDesc: "Надзиратель фиксирует выход.",
+        modalPaid: "Оплатить выход (50 Stars / демо)",
+        modalFree: "Сорвать бесплатно (сброс серии и +1 срыв)",
+        modalStay: "Остаться на посту",
+        profilesData: [
+          { id: "work", name: "Фокус день", days: "Пн–Пт · 09:00–18:00" },
+          { id: "evening", name: "Вечер без лент", days: "Ежедневно · 21:00–23:30" },
+          { id: "weekend", name: "Выходной режим", days: "Сб–Вс · 10:00–16:00" }
+        ]
+      },
+      en: {
+        navHome: "HOME",
+        navProtocols: "PROTOCOLS",
+        navPlan: "PLAN",
+        navContacts: "CONTACTS",
+        navCustom: "CUSTOM",
+        navProfiles: "PROFILES",
+        navStat: "STAT",
+        freeTrial: "Free trial",
+        on: "ON",
+        off: "OFF",
+        demon: "Demon",
+        eye: "Eye",
+        protocolsTitle: "Protocols",
+        customSub: "Custom",
+        profilesSub: "Profiles",
+        statTitle: "Statistic",
+        streakPrefix: "Streak",
+        dayShort: "d",
+        savedTime: "Time saved",
+        minShort: "min",
+        activeLocks: "Active locks",
+        freeBreaches: "Free breaches",
+        paidExits: "Paid exits",
+        chartSub: "10-day breaches · scale up to",
+        dayCol: "D",
+        planTitle: "Plan",
+        freeStart: "FREE start",
+        freeDesc: "Base quota and standard wardens",
+        activePlan: "Active",
+        basePlan: "Base",
+        singleExit: "Single exit",
+        singleExitDesc: "Unlock access on PRO plan",
+        proSub: "PRO plan",
+        proDesc: "3-day trial · all palettes · profiles",
+        proPerMonth: "250 Stars / mo",
+        enablePro: "Activate demo PRO",
+        disablePro: "Disable demo PRO",
+        contactsTitle: "Contacts",
+        contactsSub: "Contact",
+        supportLabel: "Support",
+        channelLabel: "Channel / Mini App",
+        bugReport: "Bug report",
+        bugPlaceholder: "Describe the bug you found...",
+        sendBtn: "Send",
+        savedLocal: "Saved locally",
+        modalTitle: "Unlock attempt detected",
+        modalDesc: "Warden logs your exit attempt.",
+        modalPaid: "Pay to exit (50 Stars / demo)",
+        modalFree: "Break free (reset streak & +1 breach)",
+        modalStay: "Stay on watch",
+        profilesData: [
+          { id: "work", name: "Focus day", days: "Mon–Fri · 09:00–18:00" },
+          { id: "evening", name: "No-feed evening", days: "Daily · 21:00–23:30" },
+          { id: "weekend", name: "Weekend mode", days: "Sat–Sun · 10:00–16:00" }
+        ]
+      },
+      fr: {
+        navHome: "HOME",
+        navProtocols: "PROTOCOLS",
+        navPlan: "PLAN",
+        navContacts: "CONTACTS",
+        navCustom: "CUSTOM",
+        navProfiles: "PROFILES",
+        navStat: "STAT",
+        freeTrial: "Free trial",
+        on: "ON",
+        off: "OFF",
+        demon: "Démon",
+        eye: "Œil",
+        protocolsTitle: "Protocols",
+        customSub: "Custom",
+        profilesSub: "Profiles",
+        statTitle: "Statistic",
+        streakPrefix: "Série",
+        dayShort: "j",
+        savedTime: "Temps économisé",
+        minShort: "min",
+        activeLocks: "Blocages actifs",
+        freeBreaches: "Écarts gratuits",
+        paidExits: "Sorties payantes",
+        chartSub: "Écarts sur 10 jours · échelle jusqu'à",
+        dayCol: "J",
+        planTitle: "Plan",
+        freeStart: "Offre FREE",
+        freeDesc: "Quota de base et gardiens standards",
+        activePlan: "Actif",
+        basePlan: "Base",
+        singleExit: "Sortie unique",
+        singleExitDesc: "Déverrouillage avec l'offre PRO",
+        proSub: "Abonnement PRO",
+        proDesc: "Essai 3 jours · palettes · profils",
+        proPerMonth: "250 Stars / mois",
+        enablePro: "Activer démo PRO",
+        disablePro: "Désactiver démo PRO",
+        contactsTitle: "Contacts",
+        contactsSub: "Contact",
+        supportLabel: "Assistance",
+        channelLabel: "Chaîne / Mini App",
+        bugReport: "Signalement de bug",
+        bugPlaceholder: "Décris le bug rencontré...",
+        sendBtn: "Envoyer",
+        savedLocal: "Enregistré localement",
+        modalTitle: "Tentative de déverrouillage",
+        modalDesc: "Le gardien enregistre la sortie.",
+        modalPaid: "Payer la sortie (50 Stars / démo)",
+        modalFree: "Forcer sans payer (série à 0 et +1 écart)",
+        modalStay: "Rester concentré",
+        profilesData: [
+          { id: "work", name: "Jour focus", days: "Lun–Ven · 09:00–18:00" },
+          { id: "evening", name: "Soir sans flux", days: "Tous les jours · 21:00–23:30" },
+          { id: "weekend", name: "Mode week-end", days: "Sam–Dim · 10:00–16:00" }
+        ]
+      },
+      es: {
+        navHome: "HOME",
+        navProtocols: "PROTOCOLS",
+        navPlan: "PLAN",
+        navContacts: "CONTACTS",
+        navCustom: "CUSTOM",
+        navProfiles: "PROFILES",
+        navStat: "STAT",
+        freeTrial: "Free trial",
+        on: "ON",
+        off: "OFF",
+        demon: "Demonio",
+        eye: "Ojo",
+        protocolsTitle: "Protocols",
+        customSub: "Custom",
+        profilesSub: "Profiles",
+        statTitle: "Statistic",
+        streakPrefix: "Racha",
+        dayShort: "d",
+        savedTime: "Tiempo ahorrado",
+        minShort: "min",
+        activeLocks: "Bloqueos activos",
+        freeBreaches: "Fugas gratis",
+        paidExits: "Salidas pagas",
+        chartSub: "Fugas en 10 días · escala hasta",
+        dayCol: "D",
+        planTitle: "Plan",
+        freeStart: "Inicio FREE",
+        freeDesc: "Límite base y guardianes estándar",
+        activePlan: "Activo",
+        basePlan: "Base",
+        singleExit: "Salida única",
+        singleExitDesc: "Desbloqueo en el plan PRO",
+        proSub: "Suscripción PRO",
+        proDesc: "3 días de prueba · paletas · perfiles",
+        proPerMonth: "250 Stars / mes",
+        enablePro: "Activar demo PRO",
+        disablePro: "Desactivar demo PRO",
+        contactsTitle: "Contacts",
+        contactsSub: "Contacto",
+        supportLabel: "Soporte",
+        channelLabel: "Canal / Mini App",
+        bugReport: "Reporte de error",
+        bugPlaceholder: "Describe el error encontrado...",
+        sendBtn: "Enviar",
+        savedLocal: "Guardado localmente",
+        modalTitle: "Intento de desbloqueo",
+        modalDesc: "El guardián registra la salida.",
+        modalPaid: "Pagar salida (50 Stars / demo)",
+        modalFree: "Salir gratis (reinicia racha y +1 fuga)",
+        modalStay: "Seguir en guardia",
+        profilesData: [
+          { id: "work", name: "Día de enfoque", days: "Lun–Vie · 09:00–18:00" },
+          { id: "evening", name: "Noche sin feeds", days: "A diario · 21:00–23:30" },
+          { id: "weekend", name: "Modo fin de semana", days: "Sáb–Dom · 10:00–16:00" }
+        ]
+      }
+    };
+
     const COLOR_PAIRS = [
       { id: "light-blue", text: "#14161a", bg: "#f6f7f9", rail: "#eef0f4", accent: "#1d6fe8", dark: false },
       { id: "light-green", text: "#141c17", bg: "#f4f7f5", rail: "#e8efe9", accent: "#1f9d55", dark: false },
@@ -643,6 +929,7 @@
     ];
 
     const defaultState = {
+      lang: "ru",
       screen: "home",
       protocolSubtab: "customization",
       isLocked: false,
@@ -673,11 +960,11 @@
         { id: "sc", name: "Snapchat", icon: "sc", minutes: 20, active: true },
         { id: "vk", name: "Вконтакте", icon: "vk", minutes: 60, active: false }
       ],
-      profiles: [
-        { id: "work", name: "Фокус день", days: "Пн–Пт · 09:00–18:00", enabled: true },
-        { id: "evening", name: "Вечер без лент", days: "Ежедневно · 21:00–23:30", enabled: false },
-        { id: "weekend", name: "Выходной режим", days: "Сб–Вс · 10:00–16:00", enabled: false }
-      ],
+      profileStates: {
+        work: true,
+        evening: false,
+        weekend: false
+      },
       tenDayBreaches: [1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
     };
 
@@ -690,8 +977,11 @@
         return {
           ...defaultState,
           ...parsed,
+          lang: I18N[parsed.lang] ? parsed.lang : defaultState.lang,
           apps: Array.isArray(parsed.apps) && parsed.apps.length ? parsed.apps : defaultState.apps,
-          profiles: Array.isArray(parsed.profiles) && parsed.profiles.length ? parsed.profiles : defaultState.profiles,
+          profileStates: parsed.profileStates && typeof parsed.profileStates === "object"
+            ? { ...defaultState.profileStates, ...parsed.profileStates }
+            : defaultState.profileStates,
           tenDayBreaches: Array.isArray(parsed.tenDayBreaches) && parsed.tenDayBreaches.length === 10
             ? parsed.tenDayBreaches
             : defaultState.tenDayBreaches
@@ -705,6 +995,10 @@
     let toastFadeTimer = null;
     let toastClearTimer = null;
 
+    function t() {
+      return I18N[state.lang] || I18N.ru;
+    }
+
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -716,7 +1010,7 @@
         .filter(a => a && a.active)
         .reduce((acc, a) => acc + Math.max(0, Number(a.minutes || 0)), 0);
       const activeCount = state.apps.filter(a => a && a.active).length;
-      const activeProfiles = state.profiles.filter(p => p && p.enabled).length;
+      const activeProfiles = Object.values(state.profileStates || {}).filter(Boolean).length;
       const total = activeMins * 2 + activeCount * 15 + activeProfiles * 20 + Number(state.streakDays || 0) * 10;
       return Math.max(0, Math.round(total));
     }
@@ -747,20 +1041,20 @@
       root.style.setProperty("--rail-bg", state.railColor || "#eef0f4");
       root.style.setProperty("--text", state.textColor || "#14161a");
       root.style.setProperty("--accent", accent);
-      root.style.setProperty("--accent-soft", `rgba(${r}, ${g}, ${b}, 0.22)`);
+      root.style.setProperty("--accent-soft", `rgba(${r}, ${g}, ${b}, 0.24)`);
       root.style.setProperty("--muted", isDark ? "#8f98ab" : "#676e7d");
       root.style.setProperty("--line", isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(20, 22, 26, 0.09)");
 
       if (isDark) {
-        root.style.setProperty("--glass-bg", `rgba(28, 34, 46, 0.78)`);
-        root.style.setProperty("--glass-border", "rgba(255, 255, 255, 0.14)");
+        root.style.setProperty("--glass-bg", "rgba(26, 32, 44, 0.72)");
+        root.style.setProperty("--glass-border", "rgba(255, 255, 255, 0.16)");
         root.style.setProperty("--glass-text", "#f5f7fb");
-        root.style.setProperty("--glass-muted", "rgba(245, 247, 251, 0.68)");
-        root.style.setProperty("--glass-row-line", "rgba(255, 255, 255, 0.09)");
-        root.style.setProperty("--icon-chip-bg", "rgba(255, 255, 255, 0.12)");
+        root.style.setProperty("--glass-muted", "rgba(245, 247, 251, 0.7)");
+        root.style.setProperty("--glass-row-line", "rgba(255, 255, 255, 0.1)");
+        root.style.setProperty("--icon-chip-bg", "rgba(255, 255, 255, 0.13)");
         root.style.setProperty("--icon-chip-fg", "#f5f7fb");
       } else {
-        root.style.setProperty("--glass-bg", "rgba(14, 17, 23, 0.84)");
+        root.style.setProperty("--glass-bg", "rgba(16, 20, 28, 0.85)");
         root.style.setProperty("--glass-border", "rgba(255, 255, 255, 0.14)");
         root.style.setProperty("--glass-text", "#f5f7fa");
         root.style.setProperty("--glass-muted", "rgba(245, 247, 250, 0.65)");
@@ -768,6 +1062,16 @@
         root.style.setProperty("--icon-chip-bg", "rgba(255, 255, 255, 0.11)");
         root.style.setProperty("--icon-chip-fg", "#c8cfd9");
       }
+
+      root.style.setProperty("--glass-glow-a", `rgba(${r}, ${g}, ${b}, 0.32)`);
+      root.style.setProperty("--glass-glow-b", `rgba(${r}, ${g}, ${b}, 0.16)`);
+    }
+
+    function setLanguage(langCode) {
+      if (!I18N[langCode]) return;
+      state.lang = langCode;
+      saveState();
+      render();
     }
 
     function setScreen(name) {
@@ -783,7 +1087,6 @@
       render();
     }
 
-    /* Всегда берём самый короткий активный (ON) блок, даже если замок открыт */
     function getShortestActiveApp() {
       const active = state.apps.filter(a => a && a.active && Number(a.minutes) > 0);
       if (!active.length) return null;
@@ -804,7 +1107,6 @@
       return formatSeconds(totalSec);
     }
 
-    /* Когда таймер доходит до 00:00: замок открывается, приложения уходят в OFF, заданные минуты остаются */
     function finishTimerCycle() {
       state.isLocked = false;
       state.lockAnim = true;
@@ -817,7 +1119,6 @@
       }, 380);
     }
 
-    /* Отсчёт идёт только при закрытом замке */
     setInterval(() => {
       if (!state.isLocked) return;
       const shortest = getShortestActiveApp();
@@ -838,6 +1139,21 @@
       }
       saveState();
     }, 1000);
+
+    function renderBreachModalContent() {
+      const card = document.getElementById("breachModalCard");
+      if (!card) return;
+      const tr = t();
+      card.innerHTML = `
+        <div style="font-size: 16px; font-weight: 700;">${tr.modalTitle}</div>
+        <div class="glass-sub" style="margin-top: 4px;">${tr.modalDesc}</div>
+        <div class="modal-actions">
+          <button class="plain-btn accent" onclick="paidBreach()">${tr.modalPaid}</button>
+          <button class="plain-btn" onclick="freeBreach()">${tr.modalFree}</button>
+          <button class="plain-btn glass-muted" onclick="closeModal()">${tr.modalStay}</button>
+        </div>
+      `;
+    }
 
     function triggerAgitation() {
       state.enraged = true;
@@ -868,6 +1184,7 @@
       render();
       setTimeout(() => { state.lockAnim = false; }, 380);
       triggerAgitation();
+      renderBreachModalContent();
       const modal = document.getElementById("breachModal");
       if (modal) modal.classList.add("open");
     }
@@ -913,9 +1230,7 @@
     }
 
     function toggleProfile(id) {
-      const p = state.profiles.find(pr => pr.id === id);
-      if (!p) return;
-      p.enabled = !p.enabled;
+      state.profileStates[id] = !state.profileStates[id];
       saveState();
       render();
     }
@@ -1000,7 +1315,6 @@
       updateEyeGaze(e.clientX, e.clientY);
     }, { passive: true });
 
-    /* Плавное перетаскивание монстров с выезжающим вторым персонажем */
     function bindMonsterSwipe() {
       const box = document.getElementById("swipeMonsterBox");
       const track = document.getElementById("swipeMonsterTrack");
@@ -1089,7 +1403,6 @@
               <path d="M90 12 C136 46, 146 134, 90 168 C34 134, 44 46, 90 12 Z" fill="${scleraFill}"/>
               <g ${pupilId} style="transform: translate(${tx}px, ${ty}px); transition: transform 0.14s ease-out;">
                 <ellipse cx="90" cy="90" rx="22" ry="34" fill="url(#alienIris-${attachGazeId ? 'main' : 'alt'})"/>
-                <!-- Вертикальный тонкий зрачок и на светлом, и на тёмном фоне -->
                 <ellipse cx="90" cy="90" rx="3.4" ry="16" fill="#090b0e"/>
                 <ellipse cx="83" cy="76" rx="3.8" ry="6.5" fill="#ffffff" opacity="0.85"/>
               </g>
@@ -1146,7 +1459,7 @@
         : `<path class="minimal-lock-stroke" d="M7 13 V8.5 A6 6 0 0 1 19 8.5 V10" />`;
 
       return `
-        <button class="minimal-lock-btn ${pulseClass}" onclick="toggleLockOrBreach()" title="Замок">
+        <button class="minimal-lock-btn ${pulseClass}" onclick="toggleLockOrBreach()" title="Lock">
           <svg width="26" height="30" viewBox="0 0 26 30">
             ${shacklePath}
             <rect class="minimal-lock-stroke" x="4.5" y="13" width="17" height="13.5" rx="3" />
@@ -1164,6 +1477,7 @@
     }
 
     function renderRail() {
+      const tr = t();
       const dots = document.querySelectorAll("#railDots .rail-dot");
       const activeIdx = getActiveDotIndex();
       dots.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
@@ -1176,22 +1490,23 @@
 
       if (state.screen === "protocols") {
         nav.innerHTML = `
-          <button class="rail-btn" onclick="setScreen('home')">HOME</button>
-          <button class="rail-btn ${state.protocolSubtab === 'customization' ? 'active' : ''}" onclick="setSubtab('customization')">CUSTOM</button>
-          <button class="rail-btn ${state.protocolSubtab === 'profiles' ? 'active' : ''}" onclick="setSubtab('profiles')">PROFILES</button>
-          <button class="rail-btn ${state.protocolSubtab === 'statistic' ? 'active' : ''}" onclick="setSubtab('statistic')">STAT</button>
+          <button class="rail-btn" onclick="setScreen('home')">${tr.navHome}</button>
+          <button class="rail-btn ${state.protocolSubtab === 'customization' ? 'active' : ''}" onclick="setSubtab('customization')">${tr.navCustom}</button>
+          <button class="rail-btn ${state.protocolSubtab === 'profiles' ? 'active' : ''}" onclick="setSubtab('profiles')">${tr.navProfiles}</button>
+          <button class="rail-btn ${state.protocolSubtab === 'statistic' ? 'active' : ''}" onclick="setSubtab('statistic')">${tr.navStat}</button>
         `;
       } else {
         nav.innerHTML = `
-          <button class="rail-btn ${state.screen === 'home' ? 'active' : ''}" onclick="setScreen('home')">HOME</button>
-          <button class="rail-btn ${state.screen === 'protocols' ? 'active' : ''}" onclick="setScreen('protocols')">PROTOCOLS</button>
-          <button class="rail-btn ${state.screen === 'plan' ? 'active' : ''}" onclick="setScreen('plan')">PLAN</button>
-          <button class="rail-btn ${state.screen === 'contacts' ? 'active' : ''}" onclick="setScreen('contacts')">CONTACTS</button>
+          <button class="rail-btn ${state.screen === 'home' ? 'active' : ''}" onclick="setScreen('home')">${tr.navHome}</button>
+          <button class="rail-btn ${state.screen === 'protocols' ? 'active' : ''}" onclick="setScreen('protocols')">${tr.navProtocols}</button>
+          <button class="rail-btn ${state.screen === 'plan' ? 'active' : ''}" onclick="setScreen('plan')">${tr.navPlan}</button>
+          <button class="rail-btn ${state.screen === 'contacts' ? 'active' : ''}" onclick="setScreen('contacts')">${tr.navContacts}</button>
         `;
       }
     }
 
     function renderHome() {
+      const tr = t();
       const shortest = getShortestActiveApp();
       const timerDisplay = shortest ? formatMinutesLabel(shortest.minutes) : "00:00";
 
@@ -1206,15 +1521,15 @@
             <span class="glass-timer-val ${app.active ? 'active-app' : ''}">${formatMinutesLabel(app.minutes)}</span>
             <button class="plain-btn glass-muted" onclick="adjustAppMinutes('${app.id}', 5)">+</button>
             <button class="plain-btn ${app.active ? 'accent' : 'glass-muted'}" onclick="toggleAppActive('${app.id}')">
-              ${app.active ? 'ON' : 'OFF'}
+              ${app.active ? tr.on : tr.off}
             </button>
           </div>
         </div>
       `).join("");
 
       return `
-        <div class="top-header">
-          <span class="trial-label">Free trial</span>
+        <div class="liquid-glass-panel glass-top-pill">
+          <span class="trial-label">${tr.freeTrial}</span>
           <span class="quota-label">${state.hasPro ? "PRO" : state.freeLimitLabel}</span>
         </div>
         ${renderSingleMonster(state.wardenType, true)}
@@ -1229,6 +1544,7 @@
     }
 
     function renderStatistic() {
+      const tr = t();
       const saved = calculateSavedMinutes();
       const axisMax = getBreachAxisMax();
       const axisMid = Math.round(axisMax / 2);
@@ -1240,22 +1556,22 @@
         return `<div class="bar-10" style="height:${pxHeight}px"></div>`;
       }).join("");
 
-      const dayLabels = Array.from({ length: 10 }, (_, i) => `Д${i + 1}`)
+      const dayLabels = Array.from({ length: 10 }, (_, i) => `${tr.dayCol}${i + 1}`)
         .map(d => `<span>${d}</span>`).join("");
 
       return `
         <div class="top-header">
-          <span class="section-title">Statistic</span>
-          <span class="quota-label">Серия ${state.streakDays}д</span>
+          <span class="section-title">${tr.statTitle}</span>
+          <span class="quota-label">${tr.streakPrefix} ${state.streakDays}${tr.dayShort}</span>
         </div>
         <div class="liquid-glass-panel" style="margin-bottom: 14px;">
-          <div class="glass-row-item"><span>Сэкономлено времени</span><strong>${saved} мин</strong></div>
-          <div class="glass-row-item"><span>Активных блокировок</span><strong>${state.apps.filter(a => a.active).length}</strong></div>
-          <div class="glass-row-item"><span>Бесплатных срывов</span><strong>${state.breaches}</strong></div>
-          <div class="glass-row-item"><span>Платных выходов</span><strong>${state.paidExits}</strong></div>
+          <div class="glass-row-item"><span>${tr.savedTime}</span><strong>${saved} ${tr.minShort}</strong></div>
+          <div class="glass-row-item"><span>${tr.activeLocks}</span><strong>${state.apps.filter(a => a.active).length}</strong></div>
+          <div class="glass-row-item"><span>${tr.freeBreaches}</span><strong>${state.breaches}</strong></div>
+          <div class="glass-row-item"><span>${tr.paidExits}</span><strong>${state.paidExits}</strong></div>
         </div>
         <div class="liquid-glass-panel glass-peninsula">
-          <div class="glass-sub" style="font-weight:600;">Срывы за 10 дней · шкала до ${axisMax}</div>
+          <div class="glass-sub" style="font-weight:600;">${tr.chartSub} ${axisMax}</div>
           <div class="chart-wrap">
             <div class="y-axis">
               <span>${axisMax}</span>
@@ -1272,28 +1588,53 @@
     }
 
     function renderProfilesListInGlass() {
+      const tr = t();
       return `
         <div class="top-header">
-          <span class="section-title">Protocols</span>
-          <span class="quota-label">Profiles</span>
+          <span class="section-title">${tr.protocolsTitle}</span>
+          <span class="quota-label">${tr.profilesSub}</span>
         </div>
         <div class="liquid-glass-panel glass-peninsula">
-          ${state.profiles.map(p => `
-            <div class="glass-row-item">
-              <div>
-                <div style="font-weight:600; font-size:14px;">${p.name}</div>
-                <div class="glass-sub">${p.days}</div>
+          ${tr.profilesData.map(p => {
+            const enabled = Boolean(state.profileStates[p.id]);
+            return `
+              <div class="glass-row-item">
+                <div>
+                  <div style="font-weight:600; font-size:14px;">${p.name}</div>
+                  <div class="glass-sub">${p.days}</div>
+                </div>
+                <button class="plain-btn ${enabled ? 'accent' : 'glass-muted'}" onclick="toggleProfile('${p.id}')">
+                  ${enabled ? tr.on : tr.off}
+                </button>
               </div>
-              <button class="plain-btn ${p.enabled ? 'accent' : 'glass-muted'}" onclick="toggleProfile('${p.id}')">
-                ${p.enabled ? "ON" : "OFF"}
-              </button>
-            </div>
-          `).join("")}
+            `;
+          }).join("")}
         </div>
       `;
     }
 
-    /* Без контура, со стеклянным бликом внутри самого круга */
+    function renderLanguageIsland() {
+      const langs = [
+        { code: "en", label: "EN" },
+        { code: "ru", label: "RU" },
+        { code: "fr", label: "FR" },
+        { code: "es", label: "ES" }
+      ];
+      return `
+        <div class="liquid-glass-panel glass-lang-island">
+          <div class="lang-buttons-row">
+            ${langs.map(item => `
+              <button
+                class="lang-choice-btn ${state.lang === item.code ? 'active' : ''}"
+                onclick="setLanguage('${item.code}')"
+              >${item.label}</button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    /* Без контура и без пластикового 3D-объёма: только глубокий размытый стеклянный срез */
     function renderSplitCircles() {
       return COLOR_PAIRS.map(pair => {
         const isActive = state.bgColor === pair.bg && state.textColor === pair.text && state.accentColor === pair.accent;
@@ -1310,19 +1651,18 @@
                 <clipPath id="botCut-${pair.id}">
                   <polygon points="-8,31 56,18 56,56 -8,56" />
                 </clipPath>
-                <radialGradient id="glassShine-${pair.id}" cx="32%" cy="24%" r="72%">
-                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
-                  <stop offset="55%" stop-color="#ffffff" stop-opacity="0.06" />
-                  <stop offset="100%" stop-color="#000000" stop-opacity="0.16" />
+                <radialGradient id="softGlass-${pair.id}" cx="35%" cy="25%" r="75%">
+                  <stop offset="0%" stop-color="${pair.accent}" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="${pair.accent}" stop-opacity="0.04" />
                 </radialGradient>
               </defs>
               <g clip-path="url(#botCut-${pair.id})" transform="translate(1, 1)">
                 <circle cx="24" cy="24" r="20" fill="${pair.bg}" />
-                <circle cx="24" cy="24" r="20" fill="url(#glassShine-${pair.id})" />
+                <circle cx="24" cy="24" r="20" fill="url(#softGlass-${pair.id})" />
               </g>
               <g clip-path="url(#topCut-${pair.id})" transform="translate(-1, -1)">
                 <circle cx="24" cy="24" r="20" fill="${pair.text}" />
-                <circle cx="24" cy="24" r="20" fill="url(#glassShine-${pair.id})" />
+                <circle cx="24" cy="24" r="20" fill="url(#softGlass-${pair.id})" />
               </g>
             </svg>
           </button>
@@ -1331,6 +1671,7 @@
     }
 
     function renderProtocols() {
+      const tr = t();
       if (state.protocolSubtab === "statistic") {
         return renderStatistic();
       }
@@ -1340,14 +1681,15 @@
 
       return `
         <div class="top-header">
-          <span class="section-title">Protocols</span>
-          <span class="quota-label">Custom</span>
+          <span class="section-title">${tr.protocolsTitle}</span>
+          <span class="quota-label">${tr.customSub}</span>
         </div>
         <div class="inline-actions" style="justify-content:center; gap:24px; margin-bottom:2px;">
-          <button class="plain-btn ${state.wardenType === 'demon' ? 'accent' : 'muted'}" onclick="setWardenType('demon')">Демон</button>
-          <button class="plain-btn ${state.wardenType === 'eye' ? 'accent' : 'muted'}" onclick="setWardenType('eye')">Глаз</button>
+          <button class="plain-btn ${state.wardenType === 'demon' ? 'accent' : 'muted'}" onclick="setWardenType('demon')">${tr.demon}</button>
+          <button class="plain-btn ${state.wardenType === 'eye' ? 'accent' : 'muted'}" onclick="setWardenType('eye')">${tr.eye}</button>
         </div>
         ${renderMonsterSlider()}
+        ${renderLanguageIsland()}
         <div class="liquid-glass-panel glass-peninsula">
           <div class="split-palette-row">${renderSplitCircles()}</div>
         </div>
@@ -1355,36 +1697,37 @@
     }
 
     function renderPlan() {
+      const tr = t();
       return `
         <div class="top-header">
-          <span class="section-title">Plan</span>
+          <span class="section-title">${tr.planTitle}</span>
           <span class="quota-label">${state.hasPro ? "PRO" : state.freeLimitLabel}</span>
         </div>
         <div class="liquid-glass-panel glass-peninsula">
           <div class="glass-row-item">
             <div>
-              <div style="font-weight:600;">FREE старт</div>
-              <div class="glass-sub">Базовый лимит ${state.freeLimitLabel} и стандартные надзиратели</div>
+              <div style="font-weight:600;">${tr.freeStart}</div>
+              <div class="glass-sub">${tr.freeDesc} (${state.freeLimitLabel})</div>
             </div>
-            <span class="glass-sub">${!state.hasPro ? "Активен" : "База"}</span>
+            <span class="glass-sub">${!state.hasPro ? tr.activePlan : tr.basePlan}</span>
           </div>
           <div class="glass-row-item">
             <div>
-              <div style="font-weight:600;">Разовый выход</div>
-              <div class="glass-sub">Снятие блокировки в тарифе PRO</div>
+              <div style="font-weight:600;">${tr.singleExit}</div>
+              <div class="glass-sub">${tr.singleExitDesc}</div>
             </div>
             <strong>50 Stars</strong>
           </div>
           <div class="glass-row-item">
             <div>
-              <div style="font-weight:600;">PRO подписка</div>
-              <div class="glass-sub">3 дня триал · все палитры · профили и детализация</div>
+              <div style="font-weight:600;">${tr.proSub}</div>
+              <div class="glass-sub">${tr.proDesc}</div>
             </div>
-            <strong>250 Stars / мес</strong>
+            <strong>${tr.proPerMonth}</strong>
           </div>
           <div style="margin-top:16px;">
             <button class="plain-btn accent" onclick="activateProDemo()">
-              ${state.hasPro ? "Отключить демо-PRO" : "Активировать демо-PRO"}
+              ${state.hasPro ? tr.disablePro : tr.enablePro}
             </button>
           </div>
         </div>
@@ -1399,31 +1742,32 @@
     }
 
     function renderContacts() {
+      const tr = t();
       return `
         <div class="top-header">
-          <span class="section-title">Contacts</span>
-          <span class="quota-label">Связь</span>
+          <span class="section-title">${tr.contactsTitle}</span>
+          <span class="quota-label">${tr.contactsSub}</span>
         </div>
         <div class="liquid-glass-panel glass-peninsula">
           <div class="glass-row-item">
             <div>
-              <div style="font-weight:600;">Поддержка</div>
+              <div style="font-weight:600;">${tr.supportLabel}</div>
               <div class="glass-sub">support@nadziratel.app</div>
             </div>
-            <button class="icon-action-btn" onclick="copySupportEmail()" title="Копировать">
+            <button class="icon-action-btn" onclick="copySupportEmail()" title="Copy">
               ${renderCopyIcon(state.contactCopied)}
             </button>
           </div>
           <div class="glass-row-item">
-            <span>Канал / Mini App</span>
+            <span>${tr.channelLabel}</span>
             <span class="glass-sub">@nadziratel_app</span>
           </div>
           <div style="margin-top:12px;">
-            <div class="glass-sub" style="margin-bottom:6px;">Баг-репорт</div>
-            <textarea id="contactNoteField" class="glass-input" rows="2" placeholder="Опиши найденный баг...">${state.contactNote || ""}</textarea>
+            <div class="glass-sub" style="margin-bottom:6px;">${tr.bugReport}</div>
+            <textarea id="contactNoteField" class="glass-input" rows="2" placeholder="${tr.bugPlaceholder}">${state.contactNote || ""}</textarea>
             <div class="inline-actions" style="margin-top:10px;">
-              <button class="plain-btn accent" onclick="sendContactMessage()">Отправить</button>
-              ${state.contactSent ? `<span id="savedToast" class="fade-toast">Сохранено локально</span>` : ""}
+              <button class="plain-btn accent" onclick="sendContactMessage()">${tr.sendBtn}</button>
+              ${state.contactSent ? `<span id="savedToast" class="fade-toast">${tr.savedLocal}</span>` : ""}
             </div>
           </div>
         </div>
