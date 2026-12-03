@@ -8,15 +8,15 @@
   <style>
     :root {
       --bg: #f6f7f9;
-      --rail-bg: rgba(238, 240, 244, 0.58);
+      --rail-bg: rgba(238, 240, 244, 0.45);
       --text: #14161a;
       --muted: #676e7d;
-      --line: rgba(20, 22, 26, 0.08);
+      --line: rgba(20, 22, 26, 0.06);
       --accent: #1d6fe8;
       --accent-soft: rgba(29, 111, 232, 0.22);
-      --rail-glow: rgba(29, 111, 232, 0.08);
+      --rail-glow: rgba(29, 111, 232, 0.06);
       --glass-bg: rgba(16, 20, 28, 0.85);
-      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-border: none;
       --glass-text: #f5f7fa;
       --glass-muted: rgba(245, 247, 250, 0.65);
       --glass-row-line: rgba(255, 255, 255, 0.08);
@@ -64,12 +64,12 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      padding: 16px 14px 0 16px;
+      padding: 14px 14px 0 16px;
       transition: padding 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .app-shell.rail-hidden .main-stage {
-      padding: 16px 22px 0 22px;
+      padding: 14px 22px 0 22px;
     }
 
     .side-rail {
@@ -115,12 +115,17 @@
       display: grid;
       grid-template-columns: repeat(2, 6px);
       gap: 5px;
-      transition: gap 0.24s ease;
+      transform-origin: center;
     }
 
-    .rail-dots.morph-circle {
-      gap: 2px;
-      transform: rotate(45deg) scale(0.92);
+    .rail-dots.spin-once {
+      animation: dots-spin-360 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes dots-spin-360 {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.08); }
+      100% { transform: rotate(360deg) scale(1); }
     }
 
     .rail-dot {
@@ -215,13 +220,13 @@
       background: var(--glass-bg);
       backdrop-filter: blur(36px) saturate(145%);
       -webkit-backdrop-filter: blur(36px) saturate(145%);
-      border: 1px solid var(--glass-border);
+      border: none;
       border-radius: var(--radius);
       padding: 13px 15px;
       color: var(--glass-text);
       box-shadow: 0 -6px 24px rgba(10, 13, 18, 0.12);
       isolation: isolate;
-      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     .liquid-glass-panel::before {
@@ -248,7 +253,7 @@
       justify-content: space-between;
       border-radius: 16px;
       padding: 8px 14px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       font-size: 13px;
       font-weight: 600;
       flex-shrink: 0;
@@ -288,8 +293,8 @@
 
     .swipe-stage {
       position: relative;
-      width: 230px;
-      height: 168px;
+      width: 240px;
+      height: 174px;
       margin: 2px auto 2px;
       overflow: hidden;
       flex-shrink: 0;
@@ -333,15 +338,15 @@
     }
 
     .home-monster-svg {
-      width: 224px;
-      height: 170px;
+      width: 260px;
+      height: 196px;
       overflow: visible;
-      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.16));
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.18));
     }
 
     .monster-svg {
-      width: 196px;
-      height: 146px;
+      width: 204px;
+      height: 152px;
       overflow: visible;
       filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.14));
     }
@@ -350,7 +355,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 10px 0 12px;
+      margin: 22px 0 12px;
       flex-shrink: 0;
     }
 
@@ -405,14 +410,22 @@
       flex-direction: column;
       justify-content: flex-start;
       border-radius: var(--radius) var(--radius) 0 0;
-      border-bottom: none;
-      padding: 12px 15px 18px 15px;
+      padding: 11px 15px 16px 15px;
+    }
+
+    .home-peninsula {
+      flex: 0 0 auto;
+      height: 164px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      padding: 10px 14px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .scroll-app-list {
       flex: 1;
-      min-height: 132px;
-      max-height: 176px;
+      min-height: 0;
       overflow-y: auto;
       scrollbar-width: none;
       -ms-overflow-style: none;
@@ -429,18 +442,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding-top: 8px;
+      padding-top: 6px;
       border-top: 1px solid var(--glass-row-line);
       margin-top: 4px;
       flex-shrink: 0;
     }
 
     .plus-circle-btn {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      background: rgba(255, 255, 255, 0.09);
       color: var(--accent);
       display: inline-flex;
       align-items: center;
@@ -457,7 +470,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 2px;
+      padding: 8px 2px;
       border-bottom: 1px solid var(--glass-row-line);
       gap: 8px;
     }
@@ -553,18 +566,17 @@
       align-items: center;
       gap: 12px;
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid transparent;
+      border: none;
       border-radius: 14px;
       padding: 10px 12px;
       color: var(--glass-text);
       cursor: pointer;
       text-align: left;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      transition: background 0.2s ease;
     }
 
     .plan-choice-btn.selected {
-      border-color: var(--accent);
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.13);
     }
 
     .plan-divider {
@@ -579,8 +591,8 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid var(--accent);
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
       border-radius: 14px;
       padding: 11px 14px;
       color: var(--glass-text);
@@ -607,7 +619,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(14, 17, 23, 0.18);
+      background: rgba(14, 17, 23, 0.24);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -621,15 +633,15 @@
 
     .modal-glass {
       width: 100%;
-      max-width: 390px;
+      max-width: 400px;
       background: var(--glass-bg);
       backdrop-filter: blur(34px) saturate(145%);
       -webkit-backdrop-filter: blur(34px) saturate(145%);
       color: var(--glass-text);
-      border: 1px solid var(--glass-border);
+      border: none;
       border-radius: var(--radius);
       padding: 16px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
     }
 
     .modal-actions {
@@ -644,7 +656,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 9px 2px;
+      padding: 8px 2px;
       border-bottom: 1px solid var(--glass-row-line);
       font-size: 14px;
       gap: 10px;
@@ -652,6 +664,12 @@
 
     .glass-row-item:last-child {
       border-bottom: none;
+    }
+
+    .profile-item-click {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
     }
 
     .glass-sub {
@@ -760,7 +778,7 @@
     .day-pills-row {
       display: flex;
       gap: 5px;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .day-pill-btn {
@@ -783,7 +801,7 @@
     .inline-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       align-items: center;
     }
 
@@ -795,7 +813,7 @@
       color: var(--glass-text);
       font-family: inherit;
       font-size: 13px;
-      padding: 7px 2px;
+      padding: 6px 2px;
       outline: none;
       resize: none;
     }
@@ -804,7 +822,36 @@
       color: var(--glass-muted);
     }
 
-    /* 5-шаговый онбординг над целевыми кнопками */
+    .glass-select {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--glass-text);
+      border: none;
+      border-radius: 10px;
+      padding: 5px 8px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .glass-select option {
+      background: #141820;
+      color: #f5f7fa;
+    }
+
+    .draft-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .draft-chip {
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--glass-text);
+      border-radius: 10px;
+      padding: 4px 8px;
+    }
+
     .tour-callout {
       position: fixed;
       left: 16px;
@@ -815,7 +862,7 @@
       backdrop-filter: blur(28px) saturate(150%);
       -webkit-backdrop-filter: blur(28px) saturate(150%);
       color: var(--glass-text);
-      border: 1px solid var(--accent);
+      border: none;
       border-radius: 18px;
       padding: 12px 14px;
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.26);
@@ -832,13 +879,6 @@
       font-size: 11px;
       color: var(--glass-muted);
       margin-bottom: 4px;
-    }
-
-    .tour-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 10px;
     }
   </style>
 </head>
@@ -881,7 +921,7 @@
       } catch (e) {}
     }
 
-    const STORAGE_KEY = "nadziratel_mvp_state_v13";
+    const STORAGE_KEY = "nadziratel_mvp_state_v14";
 
     const I18N = {
       ru: {
@@ -897,7 +937,6 @@
         off: "OFF",
         demon: "Демон",
         eye: "Глаз",
-        profilesSub: "Профили",
         streakPrefix: "Серия",
         dayShort: "д",
         savedTime: "Сэкономлено времени",
@@ -928,17 +967,21 @@
         bugReport: "Баг-репорт",
         bugPlaceholder: "Опиши найденный баг...",
         sendBtn: "Отправить",
+        createBtn: "Создать",
+        addAppToProfileBtn: "Добавить",
+        deleteConfirmBtn: "Точно удалить?",
+        cancelBtn: "Отмена",
+        closeBtn: "Закрыть",
         savedLocal: "Сохранено локально",
         modalTitle: "Попытка снять таймер",
         modalDesc: "Досрочный выход фиксирует срыв и стоит Stars.",
         modalPaid: "Снять за 50 Stars (макет)",
         modalStay: "Остаться в таймере",
         customProfileTitle: "Свой профиль",
-        customProfileMinutes: "Лимит минут",
-        customProfileStrict: "Автозапуск при закрытии замка",
-        customProfileSaved: "Профиль обновлён",
+        customProfileMinutes: "Лимит в день",
+        profileCreatedToast: "Профиль создан",
         newAppPlaceholder: "Название приложения",
-        addAppBtn: "Добавить",
+        addBtn: "Добавить",
         skipTour: "Пропустить",
         tourSteps: [
           { target: "app-toggle", screen: "home", text: "Включи приложение кнопкой ON, чтобы выбрать его лимит в таймере." },
@@ -947,10 +990,25 @@
           { target: "nav-plan", screen: "protocols", text: "Перейди в ТАРИФЫ, чтобы посмотреть недельный, месячный и годовой планы." },
           { target: "nav-contacts", screen: "plan", text: "В КОНТАКТАХ можно скопировать почту и отправить баг-репорт." }
         ],
-        profilesData: [
-          { id: "work", name: "Фокус день", days: "Пн–Пт · 30 мин" },
-          { id: "evening", name: "Вечер без лент", days: "Ежедневно · 20 мин" },
-          { id: "weekend", name: "Выходной режим", days: "Сб–Вс · 45 мин" }
+        initialProfiles: [
+          {
+            id: "work",
+            name: "Фокус день",
+            days: ["Пн", "Вт", "Ср", "Чт", "Пт"],
+            apps: [
+              { name: "TikTok", minutes: 20 },
+              { name: "YouTube", minutes: 30 }
+            ]
+          },
+          {
+            id: "evening",
+            name: "Вечер без лент",
+            days: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"],
+            apps: [
+              { name: "Instagram", minutes: 15 },
+              { name: "X", minutes: 15 }
+            ]
+          }
         ],
         weekDays: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
       },
@@ -967,7 +1025,6 @@
         off: "OFF",
         demon: "Demon",
         eye: "Eye",
-        profilesSub: "Profiles",
         streakPrefix: "Streak",
         dayShort: "d",
         savedTime: "Time saved",
@@ -998,17 +1055,21 @@
         bugReport: "Bug report",
         bugPlaceholder: "Describe the bug you found...",
         sendBtn: "Send",
+        createBtn: "Create",
+        addAppToProfileBtn: "Add",
+        deleteConfirmBtn: "Confirm delete?",
+        cancelBtn: "Cancel",
+        closeBtn: "Close",
         savedLocal: "Saved locally",
         modalTitle: "Early unlock attempt",
         modalDesc: "Early exit logs a breach and costs Stars.",
         modalPaid: "Unlock for 50 Stars (preview)",
         modalStay: "Stay locked in",
         customProfileTitle: "Custom profile",
-        customProfileMinutes: "Minute limit",
-        customProfileStrict: "Auto-start when lock closes",
-        customProfileSaved: "Profile updated",
+        customProfileMinutes: "Daily limit",
+        profileCreatedToast: "Profile created",
         newAppPlaceholder: "App name",
-        addAppBtn: "Add",
+        addBtn: "Add",
         skipTour: "Skip",
         tourSteps: [
           { target: "app-toggle", screen: "home", text: "Toggle ON on an app so its limit feeds into the main timer." },
@@ -1017,10 +1078,25 @@
           { target: "nav-plan", screen: "protocols", text: "Open PLAN to compare weekly, monthly, and yearly options." },
           { target: "nav-contacts", screen: "plan", text: "Use CONTACTS to copy support email or send a bug report." }
         ],
-        profilesData: [
-          { id: "work", name: "Focus day", days: "Mon–Fri · 30 min" },
-          { id: "evening", name: "No-feed evening", days: "Daily · 20 min" },
-          { id: "weekend", name: "Weekend mode", days: "Sat–Sun · 45 min" }
+        initialProfiles: [
+          {
+            id: "work",
+            name: "Focus day",
+            days: ["Mo", "Tu", "We", "Th", "Fr"],
+            apps: [
+              { name: "TikTok", minutes: 20 },
+              { name: "YouTube", minutes: 30 }
+            ]
+          },
+          {
+            id: "evening",
+            name: "No-feed evening",
+            days: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
+            apps: [
+              { name: "Instagram", minutes: 15 },
+              { name: "X", minutes: 15 }
+            ]
+          }
         ],
         weekDays: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
       },
@@ -1037,7 +1113,6 @@
         off: "OFF",
         demon: "Démon",
         eye: "Œil",
-        profilesSub: "Profils",
         streakPrefix: "Série",
         dayShort: "j",
         savedTime: "Temps économisé",
@@ -1068,17 +1143,21 @@
         bugReport: "Signalement de bug",
         bugPlaceholder: "Décris le bug rencontré...",
         sendBtn: "Envoyer",
+        createBtn: "Créer",
+        addAppToProfileBtn: "Ajouter",
+        deleteConfirmBtn: "Confirmer ?",
+        cancelBtn: "Annuler",
+        closeBtn: "Fermer",
         savedLocal: "Enregistré localement",
         modalTitle: "Sortie anticipée",
         modalDesc: "La sortie anticipée enregistre un écart en Stars.",
         modalPaid: "Débloquer pour 50 Stars (aperçu)",
         modalStay: "Rester concentré",
-        customProfileTitle: "Profil personnalisé",
-        customProfileMinutes: "Limite en minutes",
-        customProfileStrict: "Lancer auto à la fermeture du verrou",
-        customProfileSaved: "Profil mis à jour",
+        customProfileTitle: "Profil perso",
+        customProfileMinutes: "Limite / jour",
+        profileCreatedToast: "Profil créé",
         newAppPlaceholder: "Nom de l'app",
-        addAppBtn: "Ajouter",
+        addBtn: "Ajouter",
         skipTour: "Passer",
         tourSteps: [
           { target: "app-toggle", screen: "home", text: "Active ON sur une app pour prendre sa limite dans le minuteur." },
@@ -1087,10 +1166,25 @@
           { target: "nav-plan", screen: "protocols", text: "Va sur OFFRES pour comparer semaine, mois et année." },
           { target: "nav-contacts", screen: "plan", text: "Dans CONTACTS, copie l'adresse ou signale un bug." }
         ],
-        profilesData: [
-          { id: "work", name: "Jour focus", days: "Lun–Ven · 30 min" },
-          { id: "evening", name: "Soir sans flux", days: "Tous les jours · 20 min" },
-          { id: "weekend", name: "Mode week-end", days: "Sam–Dim · 45 min" }
+        initialProfiles: [
+          {
+            id: "work",
+            name: "Jour focus",
+            days: ["Lu", "Ma", "Me", "Je", "Ve"],
+            apps: [
+              { name: "TikTok", minutes: 20 },
+              { name: "YouTube", minutes: 30 }
+            ]
+          },
+          {
+            id: "evening",
+            name: "Soir sans flux",
+            days: ["Lu", "Ma", "Me", "Je", "Ve", "Sa", "Di"],
+            apps: [
+              { name: "Instagram", minutes: 15 },
+              { name: "X", minutes: 15 }
+            ]
+          }
         ],
         weekDays: ["Lu", "Ma", "Me", "Je", "Ve", "Sa", "Di"]
       },
@@ -1107,7 +1201,6 @@
         off: "OFF",
         demon: "Demonio",
         eye: "Ojo",
-        profilesSub: "Perfiles",
         streakPrefix: "Racha",
         dayShort: "d",
         savedTime: "Tiempo ahorrado",
@@ -1138,17 +1231,21 @@
         bugReport: "Reporte de error",
         bugPlaceholder: "Describe el error encontrado...",
         sendBtn: "Enviar",
+        createBtn: "Crear",
+        addAppToProfileBtn: "Añadir",
+        deleteConfirmBtn: "¿Eliminar?",
+        cancelBtn: "Cancelar",
+        closeBtn: "Cerrar",
         savedLocal: "Guardado localmente",
         modalTitle: "Salida anticipada",
         modalDesc: "Salir antes registra una fuga y cuesta Stars.",
         modalPaid: "Desbloquear por 50 Stars (vista previa)",
         modalStay: "Seguir enfocado",
         customProfileTitle: "Perfil propio",
-        customProfileMinutes: "Límite en minutos",
-        customProfileStrict: "Iniciar auto al cerrar candado",
-        customProfileSaved: "Perfil actualizado",
+        customProfileMinutes: "Límite diario",
+        profileCreatedToast: "Perfil creado",
         newAppPlaceholder: "Nombre de app",
-        addAppBtn: "Añadir",
+        addBtn: "Añadir",
         skipTour: "Saltar",
         tourSteps: [
           { target: "app-toggle", screen: "home", text: "Activa ON en una app para usar su límite en el timer." },
@@ -1157,33 +1254,48 @@
           { target: "nav-plan", screen: "protocols", text: "Ve a PLANES para comparar semanal, mensual y anual." },
           { target: "nav-contacts", screen: "plan", text: "En CONTACTOS puedes copiar el correo o enviar un error." }
         ],
-        profilesData: [
-          { id: "work", name: "Día de enfoque", days: "Lun–Vie · 30 min" },
-          { id: "evening", name: "Noche sin feeds", days: "A diario · 20 min" },
-          { id: "weekend", name: "Modo fin de semana", days: "Sáb–Dom · 45 min" }
+        initialProfiles: [
+          {
+            id: "work",
+            name: "Día de enfoque",
+            days: ["L", "M", "X", "J", "V"],
+            apps: [
+              { name: "TikTok", minutes: 20 },
+              { name: "YouTube", minutes: 30 }
+            ]
+          },
+          {
+            id: "evening",
+            name: "Noche sin feeds",
+            days: ["L", "M", "X", "J", "V", "S", "D"],
+            apps: [
+              { name: "Instagram", minutes: 15 },
+              { name: "X", minutes: 15 }
+            ]
+          }
         ],
         weekDays: ["L", "M", "X", "J", "V", "S", "D"]
       }
     };
 
     const COLOR_PAIRS = [
-      { id: "light-blue", text: "#14161a", bg: "#f6f7f9", rail: "rgba(238, 240, 244, 0.58)", accent: "#1d6fe8", dark: false },
-      { id: "light-green", text: "#141c17", bg: "#f4f7f5", rail: "rgba(232, 239, 233, 0.58)", accent: "#1f9d55", dark: false },
-      { id: "light-brown", text: "#1f1814", bg: "#faf6f2", rail: "rgba(241, 234, 226, 0.58)", accent: "#8c5327", dark: false },
-      { id: "light-black", text: "#111214", bg: "#f5f5f6", rail: "rgba(233, 234, 237, 0.58)", accent: "#22252a", dark: false },
-      { id: "dark-blue", text: "#f3f6fb", bg: "#0d1117", rail: "rgba(20, 27, 36, 0.52)", accent: "#3b82f6", dark: true },
-      { id: "dark-green", text: "#f2f8f4", bg: "#0c130f", rail: "rgba(19, 30, 24, 0.52)", accent: "#22c55e", dark: true },
-      { id: "dark-brown", text: "#faf5f0", bg: "#140f0c", rail: "rgba(30, 22, 18, 0.52)", accent: "#b8733f", dark: true },
-      { id: "dark-black", text: "#f5f5f7", bg: "#090a0c", rail: "rgba(18, 20, 23, 0.52)", accent: "#a1a8b3", dark: true },
+      { id: "light-blue", text: "#14161a", bg: "#f6f7f9", rail: "rgba(238, 240, 244, 0.45)", accent: "#1d6fe8", dark: false },
+      { id: "light-green", text: "#141c17", bg: "#f4f7f5", rail: "rgba(232, 239, 233, 0.45)", accent: "#1f9d55", dark: false },
+      { id: "light-brown", text: "#1f1814", bg: "#faf6f2", rail: "rgba(241, 234, 226, 0.45)", accent: "#8c5327", dark: false },
+      { id: "light-black", text: "#111214", bg: "#f5f5f6", rail: "rgba(233, 234, 237, 0.45)", accent: "#22252a", dark: false },
+      { id: "dark-blue", text: "#f3f6fb", bg: "#0d1117", rail: "rgba(20, 27, 36, 0.42)", accent: "#3b82f6", dark: true },
+      { id: "dark-green", text: "#f2f8f4", bg: "#0c130f", rail: "rgba(19, 30, 24, 0.42)", accent: "#22c55e", dark: true },
+      { id: "dark-brown", text: "#faf5f0", bg: "#140f0c", rail: "rgba(30, 22, 18, 0.42)", accent: "#b8733f", dark: true },
+      { id: "dark-black", text: "#f5f5f7", bg: "#090a0c", rail: "rgba(18, 20, 23, 0.42)", accent: "#a1a8b3", dark: true },
 
-      { id: "soft-light-blue", text: "#25303d", bg: "#f4f6f8", rail: "rgba(234, 237, 242, 0.58)", accent: "#5a7ea6", dark: false },
-      { id: "soft-light-green", text: "#243029", bg: "#f3f6f4", rail: "rgba(232, 237, 234, 0.58)", accent: "#5d876f", dark: false },
-      { id: "soft-light-brown", text: "#332924", bg: "#f8f5f2", rail: "rgba(238, 233, 228, 0.58)", accent: "#8f6d54", dark: false },
-      { id: "soft-light-slate", text: "#26282c", bg: "#f5f5f6", rail: "rgba(233, 234, 236, 0.58)", accent: "#595e68", dark: false },
-      { id: "soft-dark-blue", text: "#dce3ec", bg: "#11151c", rail: "rgba(24, 30, 39, 0.52)", accent: "#5d7fa8", dark: true },
-      { id: "soft-dark-green", text: "#dce5df", bg: "#101713", rail: "rgba(23, 32, 27, 0.52)", accent: "#5f8770", dark: true },
-      { id: "soft-dark-brown", text: "#e8e1dc", bg: "#171311", rail: "rgba(32, 27, 24, 0.52)", accent: "#8c6b52", dark: true },
-      { id: "soft-dark-slate", text: "#e2e4e8", bg: "#121316", rail: "rgba(26, 28, 32, 0.52)", accent: "#6d737d", dark: true }
+      { id: "soft-light-blue", text: "#25303d", bg: "#f4f6f8", rail: "rgba(234, 237, 242, 0.45)", accent: "#5a7ea6", dark: false },
+      { id: "soft-light-green", text: "#243029", bg: "#f3f6f4", rail: "rgba(232, 237, 234, 0.45)", accent: "#5d876f", dark: false },
+      { id: "soft-light-brown", text: "#332924", bg: "#f8f5f2", rail: "rgba(238, 233, 228, 0.45)", accent: "#8f6d54", dark: false },
+      { id: "soft-light-slate", text: "#26282c", bg: "#f5f5f6", rail: "rgba(233, 234, 236, 0.45)", accent: "#595e68", dark: false },
+      { id: "soft-dark-blue", text: "#dce3ec", bg: "#11151c", rail: "rgba(24, 30, 39, 0.42)", accent: "#5d7fa8", dark: true },
+      { id: "soft-dark-green", text: "#dce5df", bg: "#101713", rail: "rgba(23, 32, 27, 0.42)", accent: "#5f8770", dark: true },
+      { id: "soft-dark-brown", text: "#e8e1dc", bg: "#171311", rail: "rgba(32, 27, 24, 0.42)", accent: "#8c6b52", dark: true },
+      { id: "soft-dark-slate", text: "#e2e4e8", bg: "#121316", rail: "rgba(26, 28, 32, 0.42)", accent: "#6d737d", dark: true }
     ];
 
     const defaultState = {
@@ -1192,6 +1304,7 @@
       protocolSubtab: "customization",
       selectedPlan: "month",
       railHidden: false,
+      dotsSpinAnim: false,
       tourStep: 0,
       tourSkipped: false,
       isLocked: false,
@@ -1203,7 +1316,7 @@
       freeLimitLabel: "60/3",
       wardenType: "eye",
       bgColor: "#f6f7f9",
-      railColor: "rgba(238, 240, 244, 0.58)",
+      railColor: "rgba(238, 240, 244, 0.45)",
       textColor: "#14161a",
       accentColor: "#1d6fe8",
       darkTheme: false,
@@ -1214,10 +1327,17 @@
       contactNote: "",
       contactSent: false,
       contactCopied: false,
-      customProfileDays: [true, true, true, true, true, false, false],
-      customProfileMinutes: 25,
-      customProfileAutoStart: true,
-      customProfileSaved: false,
+      editingProfileName: false,
+      draftProfileName: "Свой профиль",
+      draftProfileDays: [true, true, true, true, true, false, false],
+      draftSelectedApp: "TikTok",
+      draftAppMinutes: 25,
+      draftProfileApps: [],
+      profileCreatedFlash: false,
+      confirmDeleteId: null,
+      inspectedProfileId: null,
+      profiles: [],
+      profileActiveMap: {},
       apps: [
         { id: "x", name: "X", icon: "x", minutes: 15, active: false },
         { id: "ig", name: "Instagram", icon: "ig", minutes: 135, active: false },
@@ -1227,37 +1347,57 @@
         { id: "sc", name: "Snapchat", icon: "sc", minutes: 20, active: true },
         { id: "vk", name: "Вконтакте", icon: "vk", minutes: 60, active: false }
       ],
-      profileStates: {
-        work: true,
-        evening: false,
-        weekend: false
-      },
       tenDayBreaches: [1, 3, 0, 0, 0, 0, 0, 0, 0, 0]
     };
+
+    function seedProfilesForLang(langCode) {
+      const tr = I18N[langCode] || I18N.ru;
+      return tr.initialProfiles.map(p => ({ ...p, apps: p.apps.map(a => ({ ...a })) }));
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { ...defaultState };
+        if (!raw) {
+          return {
+            ...defaultState,
+            profiles: seedProfilesForLang("ru"),
+            profileActiveMap: { work: true, evening: false }
+          };
+        }
         const parsed = JSON.parse(raw);
-        if (!parsed || typeof parsed !== "object") return { ...defaultState };
+        if (!parsed || typeof parsed !== "object") {
+          return {
+            ...defaultState,
+            profiles: seedProfilesForLang("ru"),
+            profileActiveMap: { work: true, evening: false }
+          };
+        }
+        const lang = I18N[parsed.lang] ? parsed.lang : defaultState.lang;
+        const profiles = Array.isArray(parsed.profiles) ? parsed.profiles : seedProfilesForLang(lang);
         return {
           ...defaultState,
           ...parsed,
-          lang: I18N[parsed.lang] ? parsed.lang : defaultState.lang,
+          lang,
+          profiles,
+          profileActiveMap: parsed.profileActiveMap && typeof parsed.profileActiveMap === "object"
+            ? parsed.profileActiveMap
+            : { work: true, evening: false },
+          draftProfileDays: Array.isArray(parsed.draftProfileDays) && parsed.draftProfileDays.length === 7
+            ? parsed.draftProfileDays
+            : defaultState.draftProfileDays,
+          draftProfileApps: Array.isArray(parsed.draftProfileApps) ? parsed.draftProfileApps : [],
           apps: Array.isArray(parsed.apps) && parsed.apps.length ? parsed.apps : defaultState.apps,
-          customProfileDays: Array.isArray(parsed.customProfileDays) && parsed.customProfileDays.length === 7
-            ? parsed.customProfileDays
-            : defaultState.customProfileDays,
-          profileStates: parsed.profileStates && typeof parsed.profileStates === "object"
-            ? { ...defaultState.profileStates, ...parsed.profileStates }
-            : defaultState.profileStates,
           tenDayBreaches: Array.isArray(parsed.tenDayBreaches) && parsed.tenDayBreaches.length === 10
             ? parsed.tenDayBreaches
             : defaultState.tenDayBreaches
         };
       } catch (e) {
-        return { ...defaultState };
+        return {
+          ...defaultState,
+          profiles: seedProfilesForLang("ru"),
+          profileActiveMap: { work: true, evening: false }
+        };
       }
     }
 
@@ -1280,7 +1420,7 @@
         .filter(a => a && a.active)
         .reduce((acc, a) => acc + Math.max(0, Number(a.minutes || 0)), 0);
       const activeCount = state.apps.filter(a => a && a.active).length;
-      const activeProfiles = Object.values(state.profileStates || {}).filter(Boolean).length;
+      const activeProfiles = Object.values(state.profileActiveMap || {}).filter(Boolean).length;
       const total = activeMins * 2 + activeCount * 15 + activeProfiles * 20 + Number(state.streakDays || 0) * 10;
       return Math.max(0, Math.round(total));
     }
@@ -1308,17 +1448,16 @@
       }
 
       root.style.setProperty("--bg", state.bgColor || "#f6f7f9");
-      root.style.setProperty("--rail-bg", state.railColor || "rgba(238, 240, 244, 0.58)");
+      root.style.setProperty("--rail-bg", state.railColor || "rgba(238, 240, 244, 0.45)");
       root.style.setProperty("--text", state.textColor || "#14161a");
       root.style.setProperty("--accent", accent);
       root.style.setProperty("--accent-soft", `rgba(${r}, ${g}, ${b}, 0.24)`);
-      root.style.setProperty("--rail-glow", `rgba(${r}, ${g}, ${b}, ${isDark ? "0.12" : "0.07"})`);
+      root.style.setProperty("--rail-glow", `rgba(${r}, ${g}, ${b}, ${isDark ? "0.1" : "0.06"})`);
       root.style.setProperty("--muted", isDark ? "#8f98ab" : "#676e7d");
-      root.style.setProperty("--line", isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(20, 22, 26, 0.08)");
+      root.style.setProperty("--line", isDark ? "rgba(255, 255, 255, 0.06)" : "rgba(20, 22, 26, 0.06)");
 
       if (isDark) {
         root.style.setProperty("--glass-bg", "rgba(26, 32, 44, 0.72)");
-        root.style.setProperty("--glass-border", "rgba(255, 255, 255, 0.16)");
         root.style.setProperty("--glass-text", "#f5f7fb");
         root.style.setProperty("--glass-muted", "rgba(245, 247, 251, 0.7)");
         root.style.setProperty("--glass-row-line", "rgba(255, 255, 255, 0.1)");
@@ -1326,7 +1465,6 @@
         root.style.setProperty("--icon-chip-fg", "#f5f7fb");
       } else {
         root.style.setProperty("--glass-bg", "rgba(16, 20, 28, 0.85)");
-        root.style.setProperty("--glass-border", "rgba(255, 255, 255, 0.14)");
         root.style.setProperty("--glass-text", "#f5f7fa");
         root.style.setProperty("--glass-muted", "rgba(245, 247, 250, 0.65)");
         root.style.setProperty("--glass-row-line", "rgba(255, 255, 255, 0.08)");
@@ -1345,9 +1483,6 @@
       if (!current) return;
       if (current.target === targetKey) {
         state.tourStep += 1;
-        if (current.screen && state.screen !== current.screen && targetKey.startsWith("nav-")) {
-          // Навигация сама откроет целевой экран
-        }
         saveState();
       }
     }
@@ -1359,9 +1494,14 @@
     }
 
     function toggleSideRail() {
+      state.dotsSpinAnim = true;
       state.railHidden = !state.railHidden;
       saveState();
       render();
+      setTimeout(() => {
+        state.dotsSpinAnim = false;
+        render();
+      }, 370);
     }
 
     function setLanguage(langCode) {
@@ -1383,6 +1523,7 @@
 
     function setSubtab(sub) {
       state.protocolSubtab = sub;
+      state.confirmDeleteId = null;
       saveState();
       render();
     }
@@ -1449,6 +1590,33 @@
     function renderBreachModalContent() {
       const card = document.getElementById("breachModalCard");
       if (!card) return;
+
+      if (state.inspectedProfileId) {
+        const prof = state.profiles.find(p => p.id === state.inspectedProfileId);
+        const tr = t();
+        if (prof) {
+          const daysText = prof.days && prof.days.length ? prof.days.join(", ") : tr.weekDays.join(", ");
+          const rowsHtml = (prof.apps || []).length
+            ? prof.apps.map(a => `
+                <div class="glass-row-item">
+                  <span style="font-weight:600;">${a.name}</span>
+                  <span class="glass-sub">${daysText} · ${a.minutes} ${tr.minShort}</span>
+                </div>
+              `).join("")
+            : `<div class="glass-sub">${daysText}</div>`;
+
+          card.innerHTML = `
+            <div style="font-size:16px; font-weight:700;">${prof.name}</div>
+            <div class="glass-sub" style="margin-top:2px;">${daysText}</div>
+            <div style="margin-top:10px;">${rowsHtml}</div>
+            <div class="modal-actions">
+              <button class="plain-btn accent" onclick="closeModal()">${tr.closeBtn}</button>
+            </div>
+          `;
+          return;
+        }
+      }
+
       const tr = t();
       card.innerHTML = `
         <div style="font-size: 16px; font-weight: 700;">${tr.modalTitle}</div>
@@ -1458,6 +1626,13 @@
           <button class="plain-btn glass-muted" onclick="closeModal()">${tr.modalStay}</button>
         </div>
       `;
+    }
+
+    function openProfileInspect(profileId) {
+      state.inspectedProfileId = profileId;
+      renderBreachModalContent();
+      const modal = document.getElementById("breachModal");
+      if (modal) modal.classList.add("open");
     }
 
     function triggerAgitation() {
@@ -1490,6 +1665,7 @@
       render();
       setTimeout(() => { state.lockAnim = false; }, 380);
       triggerAgitation();
+      state.inspectedProfileId = null;
       renderBreachModalContent();
       const modal = document.getElementById("breachModal");
       if (modal) modal.classList.add("open");
@@ -1497,12 +1673,12 @@
 
     function closeModal() {
       state.enraged = false;
+      state.inspectedProfileId = null;
       const modal = document.getElementById("breachModal");
       if (modal) modal.classList.remove("open");
       render();
     }
 
-    /* Досрочное снятие фиксирует срыв и отражается в статистике и графике */
     function paidBreach() {
       state.isLocked = false;
       state.paidExits += 1;
@@ -1548,9 +1724,8 @@
         render();
         return;
       }
-      const newId = "app_" + Date.now();
       state.apps.push({
-        id: newId,
+        id: "app_" + Date.now(),
         name: rawName,
         icon: "tg",
         minutes: 20,
@@ -1562,43 +1737,104 @@
       render();
     }
 
-    function toggleProfile(id) {
-      state.profileStates[id] = !state.profileStates[id];
+    function toggleProfileActive(id) {
+      state.profileActiveMap[id] = !state.profileActiveMap[id];
       saveState();
       render();
     }
 
-    function toggleCustomDay(idx) {
-      state.customProfileDays[idx] = !state.customProfileDays[idx];
-      state.customProfileSaved = false;
+    function requestDeleteProfile(id) {
+      state.confirmDeleteId = id;
+      render();
+    }
+
+    function cancelDeleteProfile() {
+      state.confirmDeleteId = null;
+      render();
+    }
+
+    function confirmDeleteProfile(id) {
+      state.profiles = state.profiles.filter(p => p.id !== id);
+      delete state.profileActiveMap[id];
+      state.confirmDeleteId = null;
       saveState();
       render();
     }
 
-    function adjustCustomMinutes(delta) {
-      state.customProfileMinutes = Math.max(5, Math.min(180, Number(state.customProfileMinutes || 25) + delta));
-      state.customProfileSaved = false;
+    function startEditProfileName() {
+      state.editingProfileName = true;
+      render();
+      setTimeout(() => {
+        const inp = document.getElementById("draftProfileNameInput");
+        if (inp) inp.focus();
+      }, 20);
+    }
+
+    function commitProfileName() {
+      const inp = document.getElementById("draftProfileNameInput");
+      const val = (inp ? inp.value : state.draftProfileName || "").trim();
+      if (val) state.draftProfileName = val;
+      state.editingProfileName = false;
       saveState();
       render();
     }
 
-    function toggleCustomAutoStart() {
-      state.customProfileAutoStart = !state.customProfileAutoStart;
-      state.customProfileSaved = false;
+    function toggleDraftDay(idx) {
+      state.draftProfileDays[idx] = !state.draftProfileDays[idx];
       saveState();
       render();
     }
 
-    function applyCustomProfileToApps() {
-      state.apps.forEach(a => {
-        a.minutes = Number(state.customProfileMinutes || 25);
-      });
-      if (state.customProfileAutoStart) {
-        state.isLocked = true;
+    function onDraftAppChange(val) {
+      state.draftSelectedApp = val;
+      saveState();
+    }
+
+    function adjustDraftMinutes(delta) {
+      state.draftAppMinutes = Math.max(5, Math.min(180, Number(state.draftAppMinutes || 25) + delta));
+      saveState();
+      render();
+    }
+
+    function addAppToDraftProfile() {
+      const appName = state.draftSelectedApp || (state.apps[0] && state.apps[0].name) || "TikTok";
+      const mins = Number(state.draftAppMinutes || 25);
+      const existingIdx = state.draftProfileApps.findIndex(item => item.name === appName);
+      if (existingIdx >= 0) {
+        state.draftProfileApps[existingIdx].minutes = mins;
+      } else {
+        state.draftProfileApps.push({ name: appName, minutes: mins });
       }
-      state.customProfileSaved = true;
       saveState();
       render();
+    }
+
+    function createCustomProfile() {
+      const tr = t();
+      const chosenDays = tr.weekDays.filter((_, idx) => Boolean(state.draftProfileDays[idx]));
+      const finalDays = chosenDays.length ? chosenDays : [tr.weekDays[0]];
+      const finalApps = state.draftProfileApps.length
+        ? state.draftProfileApps.map(a => ({ ...a }))
+        : [{ name: state.draftSelectedApp || "TikTok", minutes: Number(state.draftAppMinutes || 25) }];
+
+      const newId = "prof_" + Date.now();
+      const profName = (state.draftProfileName || tr.customProfileTitle).trim() || tr.customProfileTitle;
+
+      state.profiles.push({
+        id: newId,
+        name: profName,
+        days: finalDays,
+        apps: finalApps
+      });
+      state.profileActiveMap[newId] = true;
+      state.draftProfileApps = [];
+      state.profileCreatedFlash = true;
+      saveState();
+      render();
+      setTimeout(() => {
+        state.profileCreatedFlash = false;
+        render();
+      }, 1800);
     }
 
     function setWardenType(type) {
@@ -1651,8 +1887,8 @@
     }
 
     function updateEyeGaze(clientX, clientY) {
-      const tx = Math.max(-9, Math.min(9, (clientX - window.innerWidth * 0.45) * 0.04));
-      const ty = Math.max(-14, Math.min(14, (clientY - window.innerHeight * 0.32) * 0.05));
+      const tx = Math.max(-7, Math.min(7, (clientX - window.innerWidth * 0.45) * 0.032));
+      const ty = Math.max(-4.5, Math.min(4.5, (clientY - window.innerHeight * 0.32) * 0.025));
       state.lookX = tx;
       state.lookY = ty;
 
@@ -1677,7 +1913,7 @@
       let startX = 0;
       let currentDx = 0;
       let dragging = false;
-      const width = box.clientWidth || 230;
+      const width = box.clientWidth || 240;
 
       const baseOffset = state.wardenType === "demon" ? 0 : -width;
       track.style.transition = "none";
@@ -1733,6 +1969,7 @@
       return `<span class="mono-app-icon">${icons[type] || icons.tg}</span>`;
     }
 
+    /* Белые дуги у демона — сами белки глаз; внутри них выразительная радужка/зрачок */
     function renderSingleMonster(type, uid = "a", isHomeLarge = false) {
       const cls = state.enraged ? "monster-wrap enraged" : "monster-wrap";
       const svgClass = isHomeLarge ? "home-monster-svg" : "monster-svg";
@@ -1765,8 +2002,8 @@
 
       const demonFill = isDark ? "#f7f8fa" : `url(#demonGrad-${uid})`;
       const cutoutFill = isDark ? "var(--bg)" : `url(#toothGrad-${uid})`;
-      const eyeSocketFill = isDark ? "#12151c" : "#ffffff";
-      const pupilColor = isDark ? "var(--accent)" : "#0b0d12";
+      const scleraWhite = isDark ? "#0d1117" : "#ffffff";
+      const irisStroke = isDark ? "#ffffff" : "#141820";
 
       return `
         <div class="${cls}">
@@ -1780,15 +2017,35 @@
                 <stop offset="0%" stop-color="#ffffff" />
                 <stop offset="100%" stop-color="#dce2ea" />
               </linearGradient>
+              <clipPath id="scleraClipL-${uid}">
+                <path d="M24 58 C46 38, 76 42, 102 64 C82 68, 52 68, 24 58 Z" />
+              </clipPath>
+              <clipPath id="scleraClipR-${uid}">
+                <path d="M216 58 C194 38, 164 42, 138 64 C158 68, 188 68, 216 58 Z" />
+              </clipPath>
             </defs>
-            <path d="M24 58 C46 38, 76 42, 102 64 C82 68, 52 68, 24 58 Z" fill="${demonFill}"/>
-            <path d="M216 58 C194 38, 164 42, 138 64 C158 68, 188 68, 216 58 Z" fill="${demonFill}"/>
-            <ellipse cx="90" cy="72" rx="9.5" ry="6.5" fill="${eyeSocketFill}"/>
-            <ellipse cx="150" cy="72" rx="9.5" ry="6.5" fill="${eyeSocketFill}"/>
-            <g class="gaze-track-target" style="transform: translate(${(Number(tx) * 0.45).toFixed(1)}px, ${(Number(ty) * 0.35).toFixed(1)}px); transition: transform 0.14s ease-out;">
-              <circle cx="90" cy="72" r="3.4" fill="${pupilColor}"/>
-              <circle cx="150" cy="72" r="3.4" fill="${pupilColor}"/>
+
+            <!-- Левый глаз-белок -->
+            <path d="M24 58 C46 38, 76 42, 102 64 C82 68, 52 68, 24 58 Z" fill="${scleraWhite}"/>
+            <g clip-path="url(#scleraClipL-${uid})">
+              <g class="gaze-track-target" style="transform: translate(${tx}px, ${ty}px); transition: transform 0.14s ease-out;">
+                <ellipse cx="66" cy="57" rx="11" ry="8" fill="var(--accent)" />
+                <ellipse cx="66" cy="57" rx="4.5" ry="6.5" fill="${irisStroke}" />
+                <path d="M62 54 L66 51 L70 54 L66 63 Z" fill="var(--accent)" opacity="0.9" />
+              </g>
             </g>
+
+            <!-- Правый глаз-белок -->
+            <path d="M216 58 C194 38, 164 42, 138 64 C158 68, 188 68, 216 58 Z" fill="${scleraWhite}"/>
+            <g clip-path="url(#scleraClipR-${uid})">
+              <g class="gaze-track-target" style="transform: translate(${tx}px, ${ty}px); transition: transform 0.14s ease-out;">
+                <ellipse cx="174" cy="57" rx="11" ry="8" fill="var(--accent)" />
+                <ellipse cx="174" cy="57" rx="4.5" ry="6.5" fill="${irisStroke}" />
+                <path d="M170 54 L174 51 L178 54 L174 63 Z" fill="var(--accent)" opacity="0.9" />
+              </g>
+            </g>
+
+            <!-- Пасть с зубами -->
             <path d="M46 92 C86 112, 154 112, 194 92 C188 134, 158 158, 120 158 C82 158, 52 134, 46 92 Z" fill="${demonFill}"/>
             <polygon points="74,104 82,122 90,106" fill="${cutoutFill}"/>
             <polygon points="104,108 112,128 120,109" fill="${cutoutFill}"/>
@@ -1842,7 +2099,9 @@
       if (shell) shell.classList.toggle("rail-hidden", Boolean(state.railHidden));
 
       const dotsWrap = document.getElementById("railDots");
-      if (dotsWrap) dotsWrap.classList.toggle("morph-circle", Boolean(state.railHidden));
+      if (dotsWrap) {
+        dotsWrap.classList.toggle("spin-once", Boolean(state.dotsSpinAnim));
+      }
 
       const dots = document.querySelectorAll("#railDots .rail-dot");
       const activeIdx = getActiveDotIndex();
@@ -1896,14 +2155,14 @@
       const addAppBar = state.addingApp
         ? `
           <div class="add-app-footer" style="gap:8px;">
-            <input id="newAppInput" class="glass-input" style="padding:4px 2px;" placeholder="${tr.newAppPlaceholder}" value="${state.newAppName || ""}" />
-            <button class="plain-btn accent" onclick="confirmAddApp()">${tr.addAppBtn}</button>
+            <input id="newAppInput" class="glass-input" style="padding:3px 2px;" placeholder="${tr.newAppPlaceholder}" value="${state.newAppName || ""}" />
+            <button class="plain-btn accent" onclick="confirmAddApp()">${tr.addBtn}</button>
           </div>
         `
         : `
           <div class="add-app-footer">
-            <button class="plus-circle-btn" onclick="openAddAppInput()" title="${tr.addAppBtn}">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <button class="plus-circle-btn" onclick="openAddAppInput()" title="${tr.addBtn}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </button>
           </div>
         `;
@@ -1918,7 +2177,7 @@
           <div id="liveMainTimer" class="main-timer">${timerDisplay}</div>
           ${renderMinimalLock()}
         </div>
-        <div class="liquid-glass-panel glass-peninsula">
+        <div class="liquid-glass-panel home-peninsula">
           <div class="scroll-app-list">${appRows}</div>
           ${addAppBar}
         </div>
@@ -1966,51 +2225,91 @@
       `;
     }
 
+    function renderPencilIcon() {
+      return `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+        </svg>
+      `;
+    }
+
     function renderProfilesListInGlass() {
       const tr = t();
       const dayButtons = tr.weekDays.map((dLabel, idx) => {
-        const active = Boolean(state.customProfileDays[idx]);
-        return `<button class="day-pill-btn ${active ? 'active' : ''}" onclick="toggleCustomDay(${idx})">${dLabel}</button>`;
+        const active = Boolean(state.draftProfileDays[idx]);
+        return `<button class="day-pill-btn ${active ? 'active' : ''}" onclick="toggleDraftDay(${idx})">${dLabel}</button>`;
       }).join("");
 
-      return `
-        <div class="liquid-glass-panel glass-island">
-          ${tr.profilesData.map(p => {
-            const enabled = Boolean(state.profileStates[p.id]);
-            return `
-              <div class="glass-row-item">
-                <div>
-                  <div style="font-weight:600; font-size:14px;">${p.name}</div>
-                  <div class="glass-sub">${p.days}</div>
-                </div>
-                <button class="plain-btn ${enabled ? 'accent' : 'glass-muted'}" onclick="toggleProfile('${p.id}')">
-                  ${enabled ? tr.on : tr.off}
-                </button>
-              </div>
-            `;
-          }).join("")}
-        </div>
-
-        <div class="liquid-glass-panel glass-peninsula" style="gap:10px;">
-          <div style="font-weight:700; font-size:14px;">${tr.customProfileTitle}</div>
-          <div class="day-pills-row">${dayButtons}</div>
+      const profileRowsHtml = state.profiles.map(p => {
+        const enabled = Boolean(state.profileActiveMap[p.id]);
+        const summary = `${(p.days || []).join(", ")} · ${(p.apps || []).length} apps`;
+        const isConfirming = state.confirmDeleteId === p.id;
+        return `
           <div class="glass-row-item">
-            <span>${tr.customProfileMinutes}</span>
+            <div class="profile-item-click" onclick="openProfileInspect('${p.id}')">
+              <div style="font-weight:600; font-size:14px;">${p.name}</div>
+              <div class="glass-sub">${summary}</div>
+            </div>
             <div class="glass-app-right">
-              <button class="plain-btn glass-muted" onclick="adjustCustomMinutes(-5)">-</button>
-              <strong class="nowrap-price">${state.customProfileMinutes} ${tr.minShort}</strong>
-              <button class="plain-btn glass-muted" onclick="adjustCustomMinutes(5)">+</button>
+              <button class="plain-btn ${enabled ? 'accent' : 'glass-muted'}" onclick="toggleProfileActive('${p.id}')">
+                ${enabled ? tr.on : tr.off}
+              </button>
+              ${isConfirming
+                ? `
+                  <button class="plain-btn accent" onclick="confirmDeleteProfile('${p.id}')">${tr.deleteConfirmBtn}</button>
+                  <button class="plain-btn glass-muted" onclick="cancelDeleteProfile()">${tr.cancelBtn}</button>
+                `
+                : `<button class="plain-btn glass-muted" onclick="requestDeleteProfile('${p.id}')" title="Delete">-</button>`
+              }
             </div>
           </div>
-          <div class="glass-row-item">
-            <span>${tr.customProfileStrict}</span>
-            <button class="plain-btn ${state.customProfileAutoStart ? 'accent' : 'glass-muted'}" onclick="toggleCustomAutoStart()">
-              ${state.customProfileAutoStart ? tr.on : tr.off}
+        `;
+      }).join("");
+
+      const appOptionsHtml = state.apps.map(a =>
+        `<option value="${a.name}" ${state.draftSelectedApp === a.name ? 'selected' : ''}>${a.name}</option>`
+      ).join("");
+
+      const draftChipsHtml = state.draftProfileApps.map(item =>
+        `<span class="draft-chip">${item.name} · ${item.minutes}${tr.minShort}</span>`
+      ).join("");
+
+      return `
+        <div class="liquid-glass-panel glass-island" style="max-height: 185px; overflow-y: auto; scrollbar-width: none;">
+          ${profileRowsHtml}
+        </div>
+
+        <div class="liquid-glass-panel glass-peninsula" style="gap:8px; overflow-y: auto; scrollbar-width: none;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            ${state.editingProfileName
+              ? `<input id="draftProfileNameInput" class="glass-input" style="padding:2px 4px; font-weight:700;" value="${state.draftProfileName}" onblur="commitProfileName()" />`
+              : `<span style="font-weight:700; font-size:14px;">${state.draftProfileName || tr.customProfileTitle}</span>`
+            }
+            <button class="icon-action-btn" onclick="startEditProfileName()" title="Rename">
+              ${renderPencilIcon()}
             </button>
           </div>
+
+          <div class="day-pills-row">${dayButtons}</div>
+
+          <div class="glass-row-item">
+            <select class="glass-select" onchange="onDraftAppChange(this.value)">
+              ${appOptionsHtml}
+            </select>
+            <div class="glass-app-right">
+              <button class="plain-btn glass-muted" onclick="adjustDraftMinutes(-5)">-</button>
+              <strong class="nowrap-price">${state.draftAppMinutes} ${tr.minShort}</strong>
+              <button class="plain-btn glass-muted" onclick="adjustDraftMinutes(5)">+</button>
+              <button class="plain-btn accent" onclick="addAppToDraftProfile()">+ ${tr.addAppToProfileBtn}</button>
+            </div>
+          </div>
+
+          ${draftChipsHtml ? `<div class="draft-chips">${draftChipsHtml}</div>` : ""}
+
           <div class="inline-actions" style="margin-top:4px;">
-            <button class="plain-btn accent" onclick="applyCustomProfileToApps()">${tr.sendBtn}</button>
-            ${state.customProfileSaved ? `<span class="glass-sub">${tr.customProfileSaved}</span>` : ""}
+            <button class="plain-btn accent" onclick="createCustomProfile()">${tr.createBtn}</button>
+            ${state.profileCreatedFlash ? `<span class="glass-sub">${tr.profileCreatedToast}</span>` : ""}
           </div>
         </div>
       `;
