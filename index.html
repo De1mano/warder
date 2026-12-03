@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Надзиратель — MVP</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --rail-bg: #eef0f3;
+      --text: #16181d;
+      --muted: #6e7482;
+      --line: #dfe3ea;
+      --accent: #e03e3e;
+      --accent-soft: rgba(224, 62, 62, 0.14);
+      --ok: #1f8a5b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      height: 100dvh;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+    }
+
+    /* Основная рабочая область без свайп-переключения между экранами */
+    .main-stage {
+      flex: 1;
+      height: 100%;
+      overflow-y: auto;
+      padding: 18px 16px 28px 18px;
+      touch-action: pan-y;
+    }
+
+    /* Правая вертикальная панель навигации */
+    .side-rail {
+      width: 54px;
+      flex-shrink: 0;
+      background: var(--rail-bg);
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    .rail-dots {
+      display: grid;
+      grid-template-columns: repeat(2, 6px);
+      gap: 4px;
+    }
+
+    .rail-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #b7becb;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .rail-dot.active {
+      background: var(--accent);
+      transform: scale(1.15);
+    }
+
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    /* Кнопки строго без границ/рамок */
+    .rail-btn {
+      background: none;
+      border: none;
+      padding: 4px 2px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      writing-mode: vertical-rl;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .rail-btn.active {
+      color: var(--text);
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .screen-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .limit-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .subtabs {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+
+    .subtab-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .subtab-btn.active {
+      color: var(--accent);
+    }
+
+    .timer-hero {
+      text-align: center;
+      padding: 8px 0 14px;
+    }
+
+    .lock-trigger {
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .big-timer {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      line-height: 1.1;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-caption {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .app-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0 18px;
+    }
+
+    .app-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 2px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .app-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .app-icon-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e6e9ef;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .app-name {
+      font-weight: 500;
+    }
+
+    .app-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .plain-action {
+      background: none;
+      border: none;
+      padding: 4px 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .plain-action.danger {
+      color: var(--accent);
+    }
+
+    .plain-action.muted {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Надзиратель: Демон / Глаз */
+    .warden-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0;
+      transition: transform 0.25s ease;
+    }
+
+    .warden-stage.enraged {
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .warden-svg {
+      width: 140px;
+      height: 110px;
+    }
+
+    .warden-stroke {
+      stroke: var(--text);
+      fill: none;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke 0.25s ease, fill 0.25s ease;
+    }
+
+    .warden-stage.enraged .warden-stroke {
+      stroke: var(--accent);
+      fill: var(--accent-soft);
+    }
+
+    /* Палитра цветов шарами */
+    .palette-row {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .color-orb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+
+    .color-orb.active {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text);
+    }
+
+    /* Модалка при попытке срыва */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 24, 29, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 30;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 360px;
+      background: var(--bg);
+      padding: 22px 18px;
+      border-radius: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .stat-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 90px;
+      margin: 18px 0 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bar {
+      flex: 1;
+      background: var(--text);
+      opacity: 0.75;
+      border-radius: 3px 3px 0 0;
+      min-height: 6px;
+    }
+
+    .day-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .profile-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .switch-link {
+      background: none;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="main-stage" id="stage"></main>
+
+    <aside class="side-rail" aria-label="Навигация">
+      <div class="rail-dots" id="railDots">
+        <span class="rail-dot active"></span>
+        <span class="rail-dot"></span>
+        <span class="rail-dot"></span>
+        <span class="rail-dot"></span>
+      </div>
+
+      <nav class="rail-nav" id="railNav"></nav>
+
+      <div style="font-size: 10px; color: var(--muted); writing-mode: vertical-rl;" id="planTag">FREE</div>
+    </aside>
+  </div>
+
+  <!-- Модалка срыва: платный выход или бесплатный срыв -->
+  <div class="modal-backdrop" id="breachModal">
+    <div class="modal-sheet">
+      <div style="font-size: 17px; font-weight: 700;">Попытка снятия блокировки</div>
+      <div style="font-size: 13px; color: var(--muted); margin-top: 6px;">
+        Надзиратель фиксирует выход. Выбери действие без ожидания:
+      </div>
+      <div class="modal-actions">
+        <button class="plain-action danger" onclick="paidBreach()">Оплатить выход (50 Stars / демо)</button>
+        <button class="plain-action" onclick="freeBreach()">Сорвать бесплатно (сброс серии и +1 срыв)</button>
+        <button class="plain-action muted" onclick="closeModal()">Остаться на посту</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const STORAGE_KEY = "nadziratel_mvp_state_v1";
+
+    const defaultState = {
+      screen: "home", // home | statistic | protocols | profiles | contacts | plan
+      protocolSubtab: "customization", // customization | profiles | statistic
+      isLocked: true,
+      enraged: false,
+      streakDays: 3,
+      savedMinutes: 145,
+      breaches: 1,
+      paidExits: 0,
+      freeLimitLabel: "60/3",
+      hasPro: false,
+      wardenType: "demon", // demon | eye
+      accentColor: "#e03e3e",
+      apps: [
+        { id: "ig", name: "Instagram", code: "IG", minutes: 15, active: true },
+        { id: "yt", name: "YouTube", code: "YT", minutes: 30, active: true },
+        { id: "tt", name: "TikTok", code: "TT", minutes: 60, active: true },
+        { id: "vk", name: "VK", code: "VK", minutes: 50, active: false }
+      ],
+      profiles: [
+        { id: "work", name: "Фокус день", days: "Пн–Пт · 09:00–18:00", enabled: true },
+        { id: "evening", name: "Вечер без лент", days: "Ежедневно · 21:00–23:30", enabled: false },
+        { id: "weekend", name: "Выходной режим", days: "Сб–Вс · 10:00–16:00", enabled: false }
+      ],
+      weeklyMinutes: [25, 40, 15, 35, 30, 0, 0]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function setScreen(name) {
+      state.screen = name;
+      saveState();
+      render();
+    }
+
+    function setSubtab(sub) {
+      state.protocolSubtab = sub;
+      saveState();
+      render();
+    }
+
+    function getNearestMinutes() {
+      const active = state.apps.filter(a => a.active && a.minutes > 0);
+      if (!active.length) return 0;
+      return Math.min(...active.map(a => a.minutes));
+    }
+
+    function formatTimer(mins) {
+      const totalSec = Math.max(0, Math.round(mins * 60));
+      const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function toggleLockOrBreach() {
+      if (!state.isLocked) {
+        state.isLocked = true;
+        state.enraged = true;
+        saveState();
+        render();
+        setTimeout(() => {
+          state.enraged = false;
+          render();
+        }, 700);
+        return;
+      }
+      state.enraged = true;
+      render();
+      document.getElementById("breachModal").classList.add("open");
+    }
+
+    function closeModal() {
+      state.enraged = false;
+      document.getElementById("breachModal").classList.remove("open");
+      render();
+    }
+
+    function freeBreach() {
+      state.isLocked = false;
+      state.breaches += 1;
+      state.streakDays = 0;
+      closeModal();
+    }
+
+    function paidBreach() {
+      // Демо-активация платного выхода; в продакшене здесь вызывается инвойс Telegram Stars (XTR)
+      state.isLocked = false;
+      state.paidExits += 1;
+      closeModal();
+    }
+
+    function adjustAppMinutes(id, delta) {
+      const item = state.apps.find(a => a.id === id);
+      if (!item) return;
+      item.minutes = Math.max(5, Math.min(180, item.minutes + delta));
+      saveState();
+      render();
+    }
+
+    function toggleAppActive(id) {
+      const item = state.apps.find(a => a.id === id);
+      if (!item) return;
+      item.active = !item.active;
+      saveState();
+      render();
+    }
+
+    function toggleProfile(id) {
+      const p = state.profiles.find(pr => pr.id === id);
+      if (!p) return;
+      p.enabled = !p.enabled;
+      saveState();
+      render();
+    }
+
+    function setWardenType(type) {
+      state.wardenType = type;
+      saveState();
+      render();
+    }
+
+    function setColor(hex) {
+      state.accentColor = hex;
+      document.documentElement.style.setProperty("--accent", hex);
+      saveState();
+      render();
+    }
+
+    function activateProDemo() {
+      state.hasPro = !state.hasPro;
+      saveState();
+      render();
+    }
+
+    function renderWardenSvg() {
+      const angryClass = state.enraged ? "warden-stage enraged" : "warden-stage";
+      if (state.wardenType === "eye") {
+        return `
+          <div class="${angryClass}">
+            <svg class="warden-svg" viewBox="0 0 160 110">
+              <path class="warden-stroke" d="M18 55 Q80 6 142 55 Q80 104 18 55 Z" />
+              <circle class="warden-stroke" cx="80" cy="55" r="18" />
+              <line class="warden-stroke" x1="80" y1="41" x2="80" y2="69" />
+            </svg>
+          </div>
+        `;
+      }
+      return `
+        <div class="${angryClass}">
+          <svg class="warden-svg" viewBox="0 0 160 110">
+            <path class="warden-stroke" d="M36 42 C22 24, 24 10, 34 8 C38 20, 44 28, 50 32" />
+            <path class="warden-stroke" d="M124 42 C138 24, 136 10, 126 8 C122 20, 116 28, 110 32" />
+            <path class="warden-stroke" d="M42 46 Q80 26 118 46 Q114 86 80 98 Q46 86 42 46 Z" />
+            <path class="warden-stroke" d="M54 54 L72 60 M106 54 L88 60" />
+            <path class="warden-stroke" d="M58 76 Q80 86 102 76" />
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderRail() {
+      const dots = document.querySelectorAll("#railDots .rail-dot");
+      const order = ["home", "statistic", "protocols", "profiles"];
+      const activeIdx = Math.max(0, order.indexOf(state.screen));
+      dots.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
+
+      document.getElementById("planTag").textContent = state.hasPro ? "PRO" : "FREE";
+
+      const nav = document.getElementById("railNav");
+      if (state.screen === "protocols") {
+        nav.innerHTML = `
+          <button class="rail-btn" onclick="setScreen('home')">HOME</button>
+          <button class="rail-btn ${state.protocolSubtab === 'customization' ? 'active' : ''}" onclick="setSubtab('customization')">CUSTOM</button>
+          <button class="rail-btn ${state.protocolSubtab === 'profiles' ? 'active' : ''}" onclick="setSubtab('profiles')">PROFILES</button>
+          <button class="rail-btn ${state.protocolSubtab === 'statistic' ? 'active' : ''}" onclick="setSubtab('statistic')">STAT</button>
+        `;
+      } else {
+        nav.innerHTML = `
+          <button class="rail-btn ${state.screen === 'home' ? 'active' : ''}" onclick="setScreen('home')">HOME</button>
+          <button class="rail-btn ${state.screen === 'statistic' ? 'active' : ''}" onclick="setScreen('statistic')">STATISTIC</button>
+          <button class="rail-btn ${state.screen === 'protocols' ? 'active' : ''}" onclick="setScreen('protocols')">PROTOCOLS</button>
+          <button class="rail-btn ${state.screen === 'profiles' ? 'active' : ''}" onclick="setScreen('profiles')">PROFILES</button>
+          <button class="rail-btn ${state.screen === 'contacts' ? 'active' : ''}" onclick="setScreen('contacts')">CONTACTS</button>
+          <button class="rail-btn ${state.screen === 'plan' ? 'active' : ''}" onclick="setScreen('plan')">PLAN</button>
+        `;
+      }
+    }
+
+    function renderHome() {
+      const nearest = getNearestMinutes();
+      const rows = state.apps.map(app => `
+        <div class="app-row">
+          <div class="app-left">
+            <span class="app-icon-circle">${app.code}</span>
+            <span class="app-name">${app.name}</span>
+          </div>
+          <div class="app-right">
+            <button class="switch-link" onclick="adjustAppMinutes('${app.id}', -5)">-</button>
+            <span>${app.minutes}м</span>
+            <button class="switch-link" onclick="adjustAppMinutes('${app.id}', 5)">+</button>
+            <button class="switch-link" style="color:${app.active ? 'var(--accent)' : 'var(--muted)'}" onclick="toggleAppActive('${app.id}')">
+              ${app.active ? 'ON' : 'OFF'}
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      return `
+        <div class="top-bar">
+          <div class="screen-title">Home</div>
+          <div class="limit-badge">${state.hasPro ? "PRO" : state.freeLimitLabel} · Серия ${state.streakDays}д</div>
+        </div>
+        <div class="timer-hero">
+          <button class="lock-trigger" onclick="toggleLockOrBreach()" title="Замок / Срыв">
+            ${state.isLocked ? "🔒" : "🔓"}
+          </button>
+          <div class="big-timer">${state.isLocked ? formatTimer(nearest) : "00:00"}</div>
+          <div class="timer-caption">
+            ${state.isLocked ? "Ближайший разлок по активным приложениям · нажми на замок для выхода" : "Блокировка снята"}
+          </div>
+        </div>
+        <div class="app-list">${rows}</div>
+        ${renderWardenSvg()}
+      `;
+    }
+
+    function renderStatistic() {
+      const maxVal = Math.max(10, ...state.weeklyMinutes);
+      const bars = state.weeklyMinutes.map(v => {
+        const h = Math.max(8, Math.round((v / maxVal) * 80));
+        return `<div class="bar" style="height:${h}px"></div>`;
+      }).join("");
+
+      return `
+        <div class="top-bar">
+          <div class="screen-title">Statistic</div>
+          <div class="limit-badge">Сводка</div>
+        </div>
+        <div class="stat-line"><span>Сэкономлено времени</span><strong>${state.savedMinutes} мин</strong></div>
+        <div class="stat-line"><span>Заблокировано приложений</span><strong>${state.apps.filter(a => a.active).length}</strong></div>
+        <div class="stat-line"><span>Бесплатных срывов</span><strong>${state.breaches}</strong></div>
+        <div class="stat-line"><span>Платных выходов</span><strong>${state.paidExits}</strong></div>
+        <div class="bars">${bars}</div>
+        <div class="day-labels">
+          <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+        </div>
+      `;
+    }
+
+    function renderProtocols() {
+      const subbar = `
+        <div class="subtabs">
+          <button class="subtab-btn ${state.protocolSubtab === 'customization' ? 'active' : ''}" onclick="setSubtab('customization')">Customization</button>
+          <button class="subtab-btn ${state.protocolSubtab === 'profiles' ? 'active' : ''}" onclick="setSubtab('profiles')">Profiles</button>
+          <button class="subtab-btn ${state.protocolSubtab === 'statistic' ? 'active' : ''}" onclick="setSubtab('statistic')">Statistic</button>
+        </div>
+      `;
+
+      let body = "";
+      if (state.protocolSubtab === "customization") {
+        const colors = ["#e03e3e", "#7c3aed", "#0284c7", "#16a34a", "#16181d"];
+        const orbs = colors.map(c => `
+          <button class="color-orb ${state.accentColor === c ? 'active' : ''}" style="background:${c}" onclick="setColor('${c}')"></button>
+        `).join("");
+
+        body = `
+          <div style="display:flex; justify-content:center; gap:24px; margin-bottom:10px;">
+            <button class="plain-action ${state.wardenType === 'demon' ? 'danger' : 'muted'}" onclick="setWardenType('demon')">Демон</button>
+            <button class="plain-action ${state.wardenType === 'eye' ? 'danger' : 'muted'}" onclick="setWardenType('eye')">Глаз</button>
+          </div>
+          ${renderWardenSvg()}
+          <div class="palette-row">${orbs}</div>
+          <div style="text-align:center; font-size:12px; color:var(--muted); margin-top:12px;">
+            Цвет подсветки и реакции при активации замка
+          </div>
+        `;
+      } else if (state.protocolSubtab === "profiles") {
+        body = renderProfilesContent();
+      } else {
+        body = renderStatistic();
+      }
+
+      return `
+        <div class="top-bar">
+          <div class="screen-title">Protocols</div>
+          <button class="plain-action muted" onclick="setScreen('home')">← Home</button>
+        </div>
+        ${subbar}
+        ${body}
+      `;
+    }
+
+    function renderProfilesContent() {
+      return state.profiles.map(p => `
+        <div class="profile-item">
+          <div>
+            <div style="font-weight:600; font-size:14px;">${p.name}</div>
+            <div style="font-size:12px; color:var(--muted);">${p.days}</div>
+          </div>
+          <button class="switch-link" style="color:${p.enabled ? 'var(--ok)' : 'var(--muted)'}" onclick="toggleProfile('${p.id}')">
+            ${p.enabled ? "АКТИВЕН" : "ВЫКЛ"}
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function renderProfiles() {
+      return `
+        <div class="top-bar">
+          <div class="screen-title">Profiles</div>
+          <div class="limit-badge">Расписание</div>
+        </div>
+        ${renderProfilesContent()}
+      `;
+    }
+
+    function renderContacts() {
+      return `
+        <div class="top-bar">
+          <div class="screen-title">Contacts</div>
+          <div class="limit-badge">Связь</div>
+        </div>
+        <div class="stat-line">
+          <span>Почта автора</span>
+          <a href="mailto:support@example.com" style="color:var(--text); text-decoration:none; font-weight:600;">support@example.com</a>
+        </div>
+        <div class="stat-line">
+          <span>Формат</span>
+          <span>Telegram Mini App / Web</span>
+        </div>
+        <div style="font-size:13px; color:var(--muted); margin-top:16px; line-height:1.5;">
+          Вопросы по работе таймеров, срывам и оплате через Telegram Stars можно направить на почту выше.
+        </div>
+      `;
+    }
+
+    function renderPlan() {
+      return `
+        <div class="top-bar">
+          <div class="screen-title">Plan</div>
+          <div class="limit-badge">${state.hasPro ? "PRO активен" : "Бесплатный лимит"}</div>
+        </div>
+        <div class="stat-line"><span>Базовый бесплатный старт</span><strong>${state.freeLimitLabel}</strong></div>
+        <div class="stat-line"><span>Разовый выход без ожидания</span><strong>50 Stars</strong></div>
+        <div class="stat-line"><span>Подписка (триал 3 дня)</span><strong>250 Stars / мес</strong></div>
+        <div style="margin-top:20px; display:flex; flex-direction:column; gap:12px;">
+          <button class="plain-action danger" onclick="activateProDemo()">
+            ${state.hasPro ? "Отключить демо-PRO" : "Активировать демо-PRO (тест тарифа)"}
+          </button>
+          <div style="font-size:12px; color:var(--muted); line-height:1.45;">
+            Для реальных списаний в Telegram используется валюта XTR (Telegram Stars) через бота.
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      document.documentElement.style.setProperty("--accent", state.accentColor);
+      renderRail();
+      const stage = document.getElementById("stage");
+      if (state.screen === "home") stage.innerHTML = renderHome();
+      else if (state.screen === "statistic") stage.innerHTML = renderStatistic();
+      else if (state.screen === "protocols") stage.innerHTML = renderProtocols();
+      else if (state.screen === "profiles") stage.innerHTML = renderProfiles();
+      else if (state.screen === "contacts") stage.innerHTML = renderContacts();
+      else if (state.screen === "plan") stage.innerHTML = renderPlan();
+    }
+
+    render();
+  </script>
+</body>
+</html>
