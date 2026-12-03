@@ -13,7 +13,8 @@
       --muted: #676e7d;
       --line: rgba(20, 22, 26, 0.09);
       --accent: #1d6fe8;
-      --accent-soft: rgba(29, 111, 232, 0.24);
+      --accent-soft: rgba(29, 111, 232, 0.22);
+      --rail-glow: rgba(29, 111, 232, 0.09);
       --glass-bg: rgba(16, 20, 28, 0.85);
       --glass-border: rgba(255, 255, 255, 0.14);
       --glass-text: #f5f7fa;
@@ -75,16 +76,17 @@
     }
 
     .side-rail {
-      width: 54px;
+      width: 56px;
       flex-shrink: 0;
-      background: var(--rail-bg);
+      background: linear-gradient(180deg, var(--rail-glow), transparent 45%), var(--rail-bg);
       border-left: 1px solid var(--line);
+      box-shadow: inset 6px 0 18px -10px var(--accent-soft);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       padding: 18px 0;
-      transition: background 0.25s ease, border-color 0.25s ease;
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       z-index: 5;
     }
 
@@ -112,7 +114,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
     }
 
     .rail-btn {
@@ -122,9 +124,10 @@
       color: var(--muted);
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       writing-mode: vertical-rl;
       cursor: pointer;
+      white-space: nowrap;
       transition: color 0.22s ease, text-shadow 0.22s ease;
     }
 
@@ -155,9 +158,15 @@
       color: var(--glass-text);
       font-weight: 700;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
-    /* Стекло с мягким размытым цветовым слоем внутри (без пластика) */
+    .nowrap-price {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
     .liquid-glass-panel {
       position: relative;
       overflow: hidden;
@@ -205,7 +214,7 @@
 
     .glass-lang-island {
       border-radius: 18px;
-      padding: 10px 14px;
+      padding: 9px 12px;
       margin-bottom: 12px;
       flex-shrink: 0;
     }
@@ -214,7 +223,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .lang-choice-btn {
@@ -222,7 +231,7 @@
       background: rgba(255, 255, 255, 0.06);
       border: none;
       border-radius: 12px;
-      padding: 7px 6px;
+      padding: 6px 4px;
       color: var(--glass-muted);
       font-size: 12px;
       font-weight: 700;
@@ -344,9 +353,10 @@
       flex: 1 0 auto;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       border-radius: var(--radius) var(--radius) 0 0;
       border-bottom: none;
-      padding: 14px 15px 26px 15px;
+      padding: 14px 15px 24px 15px;
     }
 
     .scroll-app-list {
@@ -457,6 +467,27 @@
       font-weight: 500;
     }
 
+    .plan-choice-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid transparent;
+      border-radius: 14px;
+      padding: 10px 12px;
+      color: var(--glass-text);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .plan-choice-btn.selected {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
     .icon-action-btn {
       background: none;
       border: none;
@@ -504,7 +535,7 @@
     .modal-actions {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 12px;
       margin-top: 12px;
       align-items: flex-start;
     }
@@ -513,7 +544,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 11px 2px;
+      padding: 10px 2px;
       border-bottom: 1px solid var(--glass-row-line);
       font-size: 14px;
       gap: 10px;
@@ -544,9 +575,9 @@
       display: flex;
       gap: 10px;
       align-items: stretch;
-      margin-top: 12px;
+      margin-top: 10px;
       flex: 1;
-      min-height: 150px;
+      min-height: 145px;
     }
 
     .y-axis {
@@ -572,7 +603,7 @@
       display: flex;
       align-items: flex-end;
       gap: 5px;
-      height: 124px;
+      height: 120px;
       padding-bottom: 6px;
       border-bottom: 1px solid var(--glass-row-line);
     }
@@ -594,14 +625,13 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Без контура и без «пластикового» объёма: плоская стеклянная глубина */
     .split-palette-row {
       display: grid;
       grid-template-columns: repeat(4, 48px);
       gap: 12px;
       align-items: center;
       justify-content: center;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .split-circle-btn {
@@ -658,7 +688,7 @@
 
       <nav class="rail-nav" id="railNav"></nav>
 
-      <div style="font-size: 10px; color: var(--muted); font-weight: 700; writing-mode: vertical-rl;" id="planTag">FREE</div>
+      <div style="font-size: 10px; color: var(--muted); font-weight: 700; writing-mode: vertical-rl;" id="planTag">TRIAL</div>
     </aside>
   </div>
 
@@ -675,48 +705,52 @@
       } catch (e) {}
     }
 
-    const STORAGE_KEY = "nadziratel_mvp_state_v11";
+    const STORAGE_KEY = "nadziratel_mvp_state_v12";
 
     const I18N = {
       ru: {
-        navHome: "HOME",
-        navProtocols: "PROTOCOLS",
-        navPlan: "PLAN",
-        navContacts: "CONTACTS",
-        navCustom: "CUSTOM",
-        navProfiles: "PROFILES",
-        navStat: "STAT",
+        navHome: "ГЛАВНАЯ",
+        navProtocols: "ПРОТОКОЛЫ",
+        navPlan: "ТАРИФЫ",
+        navContacts: "КОНТАКТЫ",
+        navCustom: "ВИД",
+        navProfiles: "ПРОФИЛИ",
+        navStat: "СТАТ",
         freeTrial: "Free trial",
         on: "ON",
         off: "OFF",
         demon: "Демон",
         eye: "Глаз",
-        protocolsTitle: "Protocols",
-        customSub: "Custom",
-        profilesSub: "Profiles",
-        statTitle: "Statistic",
+        protocolsTitle: "Протоколы",
+        customSub: "Вид",
+        profilesSub: "Профили",
+        statTitle: "Статистика",
         streakPrefix: "Серия",
         dayShort: "д",
         savedTime: "Сэкономлено времени",
         minShort: "мин",
-        activeLocks: "Активных блокировок",
-        freeBreaches: "Бесплатных срывов",
+        activeLocks: "Активных таймеров",
+        freeBreaches: "Срывов",
         paidExits: "Платных выходов",
         chartSub: "Срывы за 10 дней · шкала до",
         dayCol: "Д",
-        planTitle: "Plan",
-        freeStart: "FREE старт",
-        freeDesc: "Базовый лимит и стандартные надзиратели",
-        activePlan: "Активен",
-        basePlan: "База",
+        planTitle: "Тарифы",
+        trialBadge: "ТРИАЛ",
+        planWeek: "Недельный",
+        planWeekDesc: "Короткий спринт дисциплины",
+        planWeekPrice: "90 Stars",
+        planMonth: "Месячный",
+        planMonthDesc: "Полный доступ на месяц · 3 дня триал",
+        planMonthPrice: "250 Stars",
+        planYear: "Годовой",
+        planYearDesc: "Максимальная выгода на 12 месяцев",
+        planYearPrice: "1 690 Stars",
         singleExit: "Разовый выход",
-        singleExitDesc: "Снятие блокировки в тарифе PRO",
-        proSub: "PRO подписка",
-        proDesc: "3 дня триал · все палитры · профили",
-        proPerMonth: "250 Stars / мес",
-        enablePro: "Активировать демо-PRO",
-        disablePro: "Отключить демо-PRO",
-        contactsTitle: "Contacts",
+        singleExitDesc: "Снять активный таймер досрочно",
+        singleExitPrice: "50 Stars",
+        selectPlanCta: "Выбрать план (макет)",
+        selectedPlanLabel: "Выбран",
+        contactsTitle: "Контакты",
         contactsSub: "Связь",
         supportLabel: "Поддержка",
         channelLabel: "Канал / Mini App",
@@ -724,11 +758,10 @@
         bugPlaceholder: "Опиши найденный баг...",
         sendBtn: "Отправить",
         savedLocal: "Сохранено локально",
-        modalTitle: "Попытка снятия блокировки",
-        modalDesc: "Надзиратель фиксирует выход.",
-        modalPaid: "Оплатить выход (50 Stars / демо)",
-        modalFree: "Сорвать бесплатно (сброс серии и +1 срыв)",
-        modalStay: "Остаться на посту",
+        modalTitle: "Попытка снять таймер",
+        modalDesc: "Досрочный выход доступен только за Stars.",
+        modalPaid: "Снять за 50 Stars (макет)",
+        modalStay: "Остаться в таймере",
         profilesData: [
           { id: "work", name: "Фокус день", days: "Пн–Пт · 09:00–18:00" },
           { id: "evening", name: "Вечер без лент", days: "Ежедневно · 21:00–23:30" },
@@ -756,23 +789,27 @@
         dayShort: "d",
         savedTime: "Time saved",
         minShort: "min",
-        activeLocks: "Active locks",
-        freeBreaches: "Free breaches",
+        activeLocks: "Active timers",
+        freeBreaches: "Breaches",
         paidExits: "Paid exits",
         chartSub: "10-day breaches · scale up to",
         dayCol: "D",
         planTitle: "Plan",
-        freeStart: "FREE start",
-        freeDesc: "Base quota and standard wardens",
-        activePlan: "Active",
-        basePlan: "Base",
-        singleExit: "Single exit",
-        singleExitDesc: "Unlock access on PRO plan",
-        proSub: "PRO plan",
-        proDesc: "3-day trial · all palettes · profiles",
-        proPerMonth: "250 Stars / mo",
-        enablePro: "Activate demo PRO",
-        disablePro: "Disable demo PRO",
+        trialBadge: "TRIAL",
+        planWeek: "Weekly",
+        planWeekDesc: "Short discipline sprint",
+        planWeekPrice: "90 Stars",
+        planMonth: "Monthly",
+        planMonthDesc: "Full monthly access · 3-day trial",
+        planMonthPrice: "250 Stars",
+        planYear: "Yearly",
+        planYearDesc: "Best value for 12 months",
+        planYearPrice: "1,690 Stars",
+        singleExit: "Single unlock",
+        singleExitDesc: "End current timer early",
+        singleExitPrice: "50 Stars",
+        selectPlanCta: "Select plan (preview)",
+        selectedPlanLabel: "Selected",
         contactsTitle: "Contacts",
         contactsSub: "Contact",
         supportLabel: "Support",
@@ -781,11 +818,10 @@
         bugPlaceholder: "Describe the bug you found...",
         sendBtn: "Send",
         savedLocal: "Saved locally",
-        modalTitle: "Unlock attempt detected",
-        modalDesc: "Warden logs your exit attempt.",
-        modalPaid: "Pay to exit (50 Stars / demo)",
-        modalFree: "Break free (reset streak & +1 breach)",
-        modalStay: "Stay on watch",
+        modalTitle: "Early unlock attempt",
+        modalDesc: "Early exit is paid-only with Stars.",
+        modalPaid: "Unlock for 50 Stars (preview)",
+        modalStay: "Stay locked in",
         profilesData: [
           { id: "work", name: "Focus day", days: "Mon–Fri · 09:00–18:00" },
           { id: "evening", name: "No-feed evening", days: "Daily · 21:00–23:30" },
@@ -793,43 +829,47 @@
         ]
       },
       fr: {
-        navHome: "HOME",
-        navProtocols: "PROTOCOLS",
-        navPlan: "PLAN",
+        navHome: "ACCUEIL",
+        navProtocols: "PROTOCOLES",
+        navPlan: "OFFRES",
         navContacts: "CONTACTS",
-        navCustom: "CUSTOM",
-        navProfiles: "PROFILES",
-        navStat: "STAT",
+        navCustom: "STYLE",
+        navProfiles: "PROFILS",
+        navStat: "STATS",
         freeTrial: "Free trial",
         on: "ON",
         off: "OFF",
         demon: "Démon",
         eye: "Œil",
-        protocolsTitle: "Protocols",
-        customSub: "Custom",
-        profilesSub: "Profiles",
-        statTitle: "Statistic",
+        protocolsTitle: "Protocoles",
+        customSub: "Style",
+        profilesSub: "Profils",
+        statTitle: "Statistiques",
         streakPrefix: "Série",
         dayShort: "j",
         savedTime: "Temps économisé",
         minShort: "min",
-        activeLocks: "Blocages actifs",
-        freeBreaches: "Écarts gratuits",
+        activeLocks: "Minuteurs actifs",
+        freeBreaches: "Écarts",
         paidExits: "Sorties payantes",
         chartSub: "Écarts sur 10 jours · échelle jusqu'à",
         dayCol: "J",
-        planTitle: "Plan",
-        freeStart: "Offre FREE",
-        freeDesc: "Quota de base et gardiens standards",
-        activePlan: "Actif",
-        basePlan: "Base",
+        planTitle: "Offres",
+        trialBadge: "ESSAI",
+        planWeek: "Hebdomadaire",
+        planWeekDesc: "Sprint court de discipline",
+        planWeekPrice: "90 Stars",
+        planMonth: "Mensuel",
+        planMonthDesc: "Accès mensuel · essai 3 jours",
+        planMonthPrice: "250 Stars",
+        planYear: "Annuel",
+        planYearDesc: "Meilleur tarif sur 12 mois",
+        planYearPrice: "1 690 Stars",
         singleExit: "Sortie unique",
-        singleExitDesc: "Déverrouillage avec l'offre PRO",
-        proSub: "Abonnement PRO",
-        proDesc: "Essai 3 jours · palettes · profils",
-        proPerMonth: "250 Stars / mois",
-        enablePro: "Activer démo PRO",
-        disablePro: "Désactiver démo PRO",
+        singleExitDesc: "Arrêter le minuteur avant la fin",
+        singleExitPrice: "50 Stars",
+        selectPlanCta: "Choisir l'offre (aperçu)",
+        selectedPlanLabel: "Choisie",
         contactsTitle: "Contacts",
         contactsSub: "Contact",
         supportLabel: "Assistance",
@@ -838,10 +878,9 @@
         bugPlaceholder: "Décris le bug rencontré...",
         sendBtn: "Envoyer",
         savedLocal: "Enregistré localement",
-        modalTitle: "Tentative de déverrouillage",
-        modalDesc: "Le gardien enregistre la sortie.",
-        modalPaid: "Payer la sortie (50 Stars / démo)",
-        modalFree: "Forcer sans payer (série à 0 et +1 écart)",
+        modalTitle: "Sortie anticipée",
+        modalDesc: "La sortie anticipée se fait uniquement en Stars.",
+        modalPaid: "Débloquer pour 50 Stars (aperçu)",
         modalStay: "Rester concentré",
         profilesData: [
           { id: "work", name: "Jour focus", days: "Lun–Ven · 09:00–18:00" },
@@ -850,44 +889,48 @@
         ]
       },
       es: {
-        navHome: "HOME",
-        navProtocols: "PROTOCOLS",
-        navPlan: "PLAN",
-        navContacts: "CONTACTS",
-        navCustom: "CUSTOM",
-        navProfiles: "PROFILES",
-        navStat: "STAT",
+        navHome: "INICIO",
+        navProtocols: "PROTOCOLOS",
+        navPlan: "PLANES",
+        navContacts: "CONTACTOS",
+        navCustom: "ESTILO",
+        navProfiles: "PERFILES",
+        navStat: "ESTAD",
         freeTrial: "Free trial",
         on: "ON",
         off: "OFF",
         demon: "Demonio",
         eye: "Ojo",
-        protocolsTitle: "Protocols",
-        customSub: "Custom",
-        profilesSub: "Profiles",
-        statTitle: "Statistic",
+        protocolsTitle: "Protocolos",
+        customSub: "Estilo",
+        profilesSub: "Perfiles",
+        statTitle: "Estadísticas",
         streakPrefix: "Racha",
         dayShort: "d",
         savedTime: "Tiempo ahorrado",
         minShort: "min",
-        activeLocks: "Bloqueos activos",
-        freeBreaches: "Fugas gratis",
+        activeLocks: "Timers activos",
+        freeBreaches: "Fugas",
         paidExits: "Salidas pagas",
         chartSub: "Fugas en 10 días · escala hasta",
         dayCol: "D",
-        planTitle: "Plan",
-        freeStart: "Inicio FREE",
-        freeDesc: "Límite base y guardianes estándar",
-        activePlan: "Activo",
-        basePlan: "Base",
+        planTitle: "Planes",
+        trialBadge: "PRUEBA",
+        planWeek: "Semanal",
+        planWeekDesc: "Impulso corto de enfoque",
+        planWeekPrice: "90 Stars",
+        planMonth: "Mensual",
+        planMonthDesc: "Acceso mensual · 3 días prueba",
+        planMonthPrice: "250 Stars",
+        planYear: "Anual",
+        planYearDesc: "Mejor precio por 12 meses",
+        planYearPrice: "1.690 Stars",
         singleExit: "Salida única",
-        singleExitDesc: "Desbloqueo en el plan PRO",
-        proSub: "Suscripción PRO",
-        proDesc: "3 días de prueba · paletas · perfiles",
-        proPerMonth: "250 Stars / mes",
-        enablePro: "Activar demo PRO",
-        disablePro: "Desactivar demo PRO",
-        contactsTitle: "Contacts",
+        singleExitDesc: "Detener el timer antes de tiempo",
+        singleExitPrice: "50 Stars",
+        selectPlanCta: "Elegir plan (vista previa)",
+        selectedPlanLabel: "Elegido",
+        contactsTitle: "Contactos",
         contactsSub: "Contacto",
         supportLabel: "Soporte",
         channelLabel: "Canal / Mini App",
@@ -895,11 +938,10 @@
         bugPlaceholder: "Describe el error encontrado...",
         sendBtn: "Enviar",
         savedLocal: "Guardado localmente",
-        modalTitle: "Intento de desbloqueo",
-        modalDesc: "El guardián registra la salida.",
-        modalPaid: "Pagar salida (50 Stars / demo)",
-        modalFree: "Salir gratis (reinicia racha y +1 fuga)",
-        modalStay: "Seguir en guardia",
+        modalTitle: "Salida anticipada",
+        modalDesc: "Salir antes de tiempo solo es posible con Stars.",
+        modalPaid: "Desbloquear por 50 Stars (vista previa)",
+        modalStay: "Seguir enfocado",
         profilesData: [
           { id: "work", name: "Día de enfoque", days: "Lun–Vie · 09:00–18:00" },
           { id: "evening", name: "Noche sin feeds", days: "A diario · 21:00–23:30" },
@@ -932,6 +974,7 @@
       lang: "ru",
       screen: "home",
       protocolSubtab: "customization",
+      selectedPlan: "month",
       isLocked: false,
       lockAnim: false,
       enraged: false,
@@ -939,7 +982,6 @@
       breaches: 2,
       paidExits: 1,
       freeLimitLabel: "60/3",
-      hasPro: false,
       wardenType: "eye",
       bgColor: "#f6f7f9",
       railColor: "#eef0f4",
@@ -1042,6 +1084,7 @@
       root.style.setProperty("--text", state.textColor || "#14161a");
       root.style.setProperty("--accent", accent);
       root.style.setProperty("--accent-soft", `rgba(${r}, ${g}, ${b}, 0.24)`);
+      root.style.setProperty("--rail-glow", `rgba(${r}, ${g}, ${b}, ${isDark ? "0.14" : "0.09"})`);
       root.style.setProperty("--muted", isDark ? "#8f98ab" : "#676e7d");
       root.style.setProperty("--line", isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(20, 22, 26, 0.09)");
 
@@ -1083,6 +1126,12 @@
 
     function setSubtab(sub) {
       state.protocolSubtab = sub;
+      saveState();
+      render();
+    }
+
+    function selectPlanOption(planId) {
+      state.selectedPlan = planId;
       saveState();
       render();
     }
@@ -1149,7 +1198,6 @@
         <div class="glass-sub" style="margin-top: 4px;">${tr.modalDesc}</div>
         <div class="modal-actions">
           <button class="plain-btn accent" onclick="paidBreach()">${tr.modalPaid}</button>
-          <button class="plain-btn" onclick="freeBreach()">${tr.modalFree}</button>
           <button class="plain-btn glass-muted" onclick="closeModal()">${tr.modalStay}</button>
         </div>
       `;
@@ -1196,15 +1244,7 @@
       render();
     }
 
-    function freeBreach() {
-      state.isLocked = false;
-      state.breaches += 1;
-      state.streakDays = 0;
-      state.tenDayBreaches[9] = Number(state.tenDayBreaches[9] || 0) + 1;
-      saveState();
-      closeModal();
-    }
-
+    /* Досрочное снятие теперь только платное */
     function paidBreach() {
       state.isLocked = false;
       state.paidExits += 1;
@@ -1253,12 +1293,6 @@
       render();
     }
 
-    function activateProDemo() {
-      state.hasPro = !state.hasPro;
-      saveState();
-      render();
-    }
-
     function copySupportEmail() {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText("support@nadziratel.app").catch(() => {});
@@ -1291,20 +1325,14 @@
     }
 
     function updateEyeGaze(clientX, clientY) {
-      const pupil = document.getElementById("eyePupilGroup");
-      const eyeSvg = document.getElementById("eyeMonsterSvg");
-      if (!pupil || !eyeSvg) return;
-      const rect = eyeSvg.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = clientX - cx;
-      const dy = clientY - cy;
-      const angle = Math.atan2(dy, dx);
-      const tx = Math.cos(angle) * Math.min(9, Math.abs(dx) * 0.09);
-      const ty = Math.sin(angle) * Math.min(18, Math.abs(dy) * 0.13);
+      const tx = Math.max(-9, Math.min(9, (clientX - window.innerWidth * 0.45) * 0.04));
+      const ty = Math.max(-14, Math.min(14, (clientY - window.innerHeight * 0.32) * 0.05));
       state.lookX = tx;
       state.lookY = ty;
-      pupil.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px)`;
+
+      document.querySelectorAll(".gaze-track-target").forEach(el => {
+        el.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px)`;
+      });
     }
 
     document.addEventListener("pointermove", (e) => {
@@ -1379,30 +1407,27 @@
       return `<span class="mono-app-icon">${icons[type] || icons.tg}</span>`;
     }
 
-    function renderSingleMonster(type, attachGazeId = false) {
+    function renderSingleMonster(type, uid = "a") {
       const cls = state.enraged ? "monster-wrap enraged" : "monster-wrap";
       const isDark = Boolean(state.darkTheme);
+      const tx = Number(state.lookX || 0).toFixed(1);
+      const ty = Number(state.lookY || 0).toFixed(1);
 
       if (type === "eye") {
-        const tx = Number(state.lookX || 0).toFixed(1);
-        const ty = Number(state.lookY || 0).toFixed(1);
         const scleraFill = isDark ? "#f6f8fb" : "#151922";
-        const svgId = attachGazeId ? `id="eyeMonsterSvg"` : "";
-        const pupilId = attachGazeId ? `id="eyePupilGroup"` : "";
-
         return `
           <div class="${cls}">
-            <svg ${svgId} class="monster-svg" viewBox="0 0 180 180">
+            <svg class="monster-svg" viewBox="0 0 180 180">
               <defs>
-                <radialGradient id="alienIris-${attachGazeId ? 'main' : 'alt'}" cx="40%" cy="35%" r="65%">
+                <radialGradient id="alienIris-${uid}" cx="40%" cy="35%" r="65%">
                   <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3" />
                   <stop offset="60%" stop-color="var(--accent)" />
                   <stop offset="100%" stop-color="var(--accent)" />
                 </radialGradient>
               </defs>
               <path d="M90 12 C136 46, 146 134, 90 168 C34 134, 44 46, 90 12 Z" fill="${scleraFill}"/>
-              <g ${pupilId} style="transform: translate(${tx}px, ${ty}px); transition: transform 0.14s ease-out;">
-                <ellipse cx="90" cy="90" rx="22" ry="34" fill="url(#alienIris-${attachGazeId ? 'main' : 'alt'})"/>
+              <g class="gaze-track-target" style="transform: translate(${tx}px, ${ty}px); transition: transform 0.14s ease-out;">
+                <ellipse cx="90" cy="90" rx="22" ry="34" fill="url(#alienIris-${uid})"/>
                 <ellipse cx="90" cy="90" rx="3.4" ry="16" fill="#090b0e"/>
                 <ellipse cx="83" cy="76" rx="3.8" ry="6.5" fill="#ffffff" opacity="0.85"/>
               </g>
@@ -1411,24 +1436,33 @@
         `;
       }
 
-      const demonFill = isDark ? "#f7f8fa" : "url(#demonGrad)";
-      const cutoutFill = isDark ? "var(--bg)" : "url(#toothGrad)";
+      const demonFill = isDark ? "#f7f8fa" : `url(#demonGrad-${uid})`;
+      const cutoutFill = isDark ? "var(--bg)" : `url(#toothGrad-${uid})`;
+      const eyeSocketFill = isDark ? "#12151c" : "#ffffff";
+      const pupilColor = isDark ? "var(--accent)" : "#0b0d12";
 
       return `
         <div class="${cls}">
           <svg class="monster-svg" viewBox="0 0 240 175">
             <defs>
-              <linearGradient id="demonGrad" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id="demonGrad-${uid}" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#2c313c" />
                 <stop offset="100%" stop-color="#0b0d12" />
               </linearGradient>
-              <linearGradient id="toothGrad" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id="toothGrad-${uid}" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#ffffff" />
                 <stop offset="100%" stop-color="#dce2ea" />
               </linearGradient>
             </defs>
             <path d="M24 58 C46 38, 76 42, 102 64 C82 68, 52 68, 24 58 Z" fill="${demonFill}"/>
             <path d="M216 58 C194 38, 164 42, 138 64 C158 68, 188 68, 216 58 Z" fill="${demonFill}"/>
+            <!-- Наблюдающие глаза демона -->
+            <ellipse cx="90" cy="72" rx="9.5" ry="6.5" fill="${eyeSocketFill}"/>
+            <ellipse cx="150" cy="72" rx="9.5" ry="6.5" fill="${eyeSocketFill}"/>
+            <g class="gaze-track-target" style="transform: translate(${(Number(tx) * 0.45).toFixed(1)}px, ${(Number(ty) * 0.35).toFixed(1)}px); transition: transform 0.14s ease-out;">
+              <circle cx="90" cy="72" r="3.4" fill="${pupilColor}"/>
+              <circle cx="150" cy="72" r="3.4" fill="${pupilColor}"/>
+            </g>
             <path d="M46 92 C86 112, 154 112, 194 92 C188 134, 158 158, 120 158 C82 158, 52 134, 46 92 Z" fill="${demonFill}"/>
             <polygon points="74,104 82,122 90,106" fill="${cutoutFill}"/>
             <polygon points="104,108 112,128 120,109" fill="${cutoutFill}"/>
@@ -1445,8 +1479,8 @@
       return `
         <div id="swipeMonsterBox" class="swipe-stage">
           <div id="swipeMonsterTrack" class="swipe-track">
-            <div class="monster-slide">${renderSingleMonster("demon", false)}</div>
-            <div class="monster-slide">${renderSingleMonster("eye", true)}</div>
+            <div class="monster-slide">${renderSingleMonster("demon", "slideD")}</div>
+            <div class="monster-slide">${renderSingleMonster("eye", "slideE")}</div>
           </div>
         </div>
       `;
@@ -1483,7 +1517,7 @@
       dots.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
 
       const planTag = document.getElementById("planTag");
-      if (planTag) planTag.textContent = state.hasPro ? "PRO" : "FREE";
+      if (planTag) planTag.textContent = tr.trialBadge;
 
       const nav = document.getElementById("railNav");
       if (!nav) return;
@@ -1530,9 +1564,9 @@
       return `
         <div class="liquid-glass-panel glass-top-pill">
           <span class="trial-label">${tr.freeTrial}</span>
-          <span class="quota-label">${state.hasPro ? "PRO" : state.freeLimitLabel}</span>
+          <span class="quota-label">${state.freeLimitLabel}</span>
         </div>
-        ${renderSingleMonster(state.wardenType, true)}
+        ${renderSingleMonster(state.wardenType, "home")}
         <div class="center-lock-block">
           <div id="liveMainTimer" class="main-timer">${timerDisplay}</div>
           ${renderMinimalLock()}
@@ -1564,11 +1598,11 @@
           <span class="section-title">${tr.statTitle}</span>
           <span class="quota-label">${tr.streakPrefix} ${state.streakDays}${tr.dayShort}</span>
         </div>
-        <div class="liquid-glass-panel" style="margin-bottom: 14px;">
-          <div class="glass-row-item"><span>${tr.savedTime}</span><strong>${saved} ${tr.minShort}</strong></div>
-          <div class="glass-row-item"><span>${tr.activeLocks}</span><strong>${state.apps.filter(a => a.active).length}</strong></div>
-          <div class="glass-row-item"><span>${tr.freeBreaches}</span><strong>${state.breaches}</strong></div>
-          <div class="glass-row-item"><span>${tr.paidExits}</span><strong>${state.paidExits}</strong></div>
+        <div class="liquid-glass-panel" style="margin-bottom: 12px;">
+          <div class="glass-row-item"><span>${tr.savedTime}</span><strong class="nowrap-price">${saved} ${tr.minShort}</strong></div>
+          <div class="glass-row-item"><span>${tr.activeLocks}</span><strong class="nowrap-price">${state.apps.filter(a => a.active).length}</strong></div>
+          <div class="glass-row-item"><span>${tr.freeBreaches}</span><strong class="nowrap-price">${state.breaches}</strong></div>
+          <div class="glass-row-item"><span>${tr.paidExits}</span><strong class="nowrap-price">${state.paidExits}</strong></div>
         </div>
         <div class="liquid-glass-panel glass-peninsula">
           <div class="glass-sub" style="font-weight:600;">${tr.chartSub} ${axisMax}</div>
@@ -1594,7 +1628,7 @@
           <span class="section-title">${tr.protocolsTitle}</span>
           <span class="quota-label">${tr.profilesSub}</span>
         </div>
-        <div class="liquid-glass-panel glass-peninsula">
+        <div class="liquid-glass-panel glass-peninsula" style="justify-content:flex-start; gap:4px;">
           ${tr.profilesData.map(p => {
             const enabled = Boolean(state.profileStates[p.id]);
             return `
@@ -1634,7 +1668,7 @@
       `;
     }
 
-    /* Без контура и без пластикового 3D-объёма: только глубокий размытый стеклянный срез */
+    /* Верхняя половина круга сдвинута сильнее вверх-влево */
     function renderSplitCircles() {
       return COLOR_PAIRS.map(pair => {
         const isActive = state.bgColor === pair.bg && state.textColor === pair.text && state.accentColor === pair.accent;
@@ -1646,21 +1680,21 @@
             <svg width="48" height="48" viewBox="0 0 48 48" overflow="visible">
               <defs>
                 <clipPath id="topCut-${pair.id}">
-                  <polygon points="-8,-8 56,-8 56,18 -8,31" />
+                  <polygon points="-10,-10 58,-10 58,17 -10,31" />
                 </clipPath>
                 <clipPath id="botCut-${pair.id}">
-                  <polygon points="-8,31 56,18 56,56 -8,56" />
+                  <polygon points="-10,31 58,17 58,58 -10,58" />
                 </clipPath>
                 <radialGradient id="softGlass-${pair.id}" cx="35%" cy="25%" r="75%">
                   <stop offset="0%" stop-color="${pair.accent}" stop-opacity="0.28" />
                   <stop offset="100%" stop-color="${pair.accent}" stop-opacity="0.04" />
                 </radialGradient>
               </defs>
-              <g clip-path="url(#botCut-${pair.id})" transform="translate(1, 1)">
+              <g clip-path="url(#botCut-${pair.id})" transform="translate(1.2, 1.2)">
                 <circle cx="24" cy="24" r="20" fill="${pair.bg}" />
                 <circle cx="24" cy="24" r="20" fill="url(#softGlass-${pair.id})" />
               </g>
-              <g clip-path="url(#topCut-${pair.id})" transform="translate(-1, -1)">
+              <g clip-path="url(#topCut-${pair.id})" transform="translate(-3.4, -3.4)">
                 <circle cx="24" cy="24" r="20" fill="${pair.text}" />
                 <circle cx="24" cy="24" r="20" fill="url(#softGlass-${pair.id})" />
               </g>
@@ -1690,7 +1724,7 @@
         </div>
         ${renderMonsterSlider()}
         ${renderLanguageIsland()}
-        <div class="liquid-glass-panel glass-peninsula">
+        <div class="liquid-glass-panel glass-peninsula" style="justify-content:center;">
           <div class="split-palette-row">${renderSplitCircles()}</div>
         </div>
       `;
@@ -1698,37 +1732,42 @@
 
     function renderPlan() {
       const tr = t();
+      const plans = [
+        { id: "week", title: tr.planWeek, desc: tr.planWeekDesc, price: tr.planWeekPrice },
+        { id: "month", title: tr.planMonth, desc: tr.planMonthDesc, price: tr.planMonthPrice },
+        { id: "year", title: tr.planYear, desc: tr.planYearDesc, price: tr.planYearPrice }
+      ];
+
       return `
         <div class="top-header">
           <span class="section-title">${tr.planTitle}</span>
-          <span class="quota-label">${state.hasPro ? "PRO" : state.freeLimitLabel}</span>
+          <span class="quota-label">${state.freeLimitLabel}</span>
         </div>
-        <div class="liquid-glass-panel glass-peninsula">
-          <div class="glass-row-item">
-            <div>
-              <div style="font-weight:600;">${tr.freeStart}</div>
-              <div class="glass-sub">${tr.freeDesc} (${state.freeLimitLabel})</div>
-            </div>
-            <span class="glass-sub">${!state.hasPro ? tr.activePlan : tr.basePlan}</span>
-          </div>
-          <div class="glass-row-item">
+        <div class="liquid-glass-panel glass-peninsula" style="justify-content:flex-start; gap:10px;">
+          ${plans.map(item => {
+            const isSel = state.selectedPlan === item.id;
+            return `
+              <button class="plan-choice-btn ${isSel ? 'selected' : ''}" onclick="selectPlanOption('${item.id}')">
+                <div>
+                  <div style="font-weight:700; font-size:14px;">${item.title}</div>
+                  <div class="glass-sub">${item.desc}</div>
+                </div>
+                <strong class="nowrap-price ${isSel ? 'plain-btn accent' : ''}">${item.price}</strong>
+              </button>
+            `;
+          }).join("")}
+
+          <div class="glass-row-item" style="margin-top:2px;">
             <div>
               <div style="font-weight:600;">${tr.singleExit}</div>
               <div class="glass-sub">${tr.singleExitDesc}</div>
             </div>
-            <strong>50 Stars</strong>
+            <strong class="nowrap-price">${tr.singleExitPrice}</strong>
           </div>
-          <div class="glass-row-item">
-            <div>
-              <div style="font-weight:600;">${tr.proSub}</div>
-              <div class="glass-sub">${tr.proDesc}</div>
-            </div>
-            <strong>${tr.proPerMonth}</strong>
-          </div>
-          <div style="margin-top:16px;">
-            <button class="plain-btn accent" onclick="activateProDemo()">
-              ${state.hasPro ? tr.disablePro : tr.enablePro}
-            </button>
+
+          <div class="inline-actions" style="margin-top:6px;">
+            <button class="plain-btn accent" onclick="selectPlanOption(state.selectedPlan)">${tr.selectPlanCta}</button>
+            <span class="glass-sub">${tr.selectedPlanLabel}: ${plans.find(p => p.id === state.selectedPlan)?.title || tr.planMonth}</span>
           </div>
         </div>
       `;
@@ -1748,7 +1787,7 @@
           <span class="section-title">${tr.contactsTitle}</span>
           <span class="quota-label">${tr.contactsSub}</span>
         </div>
-        <div class="liquid-glass-panel glass-peninsula">
+        <div class="liquid-glass-panel glass-peninsula" style="justify-content:flex-start; gap:8px;">
           <div class="glass-row-item">
             <div>
               <div style="font-weight:600;">${tr.supportLabel}</div>
@@ -1762,10 +1801,10 @@
             <span>${tr.channelLabel}</span>
             <span class="glass-sub">@nadziratel_app</span>
           </div>
-          <div style="margin-top:12px;">
+          <div style="margin-top:8px;">
             <div class="glass-sub" style="margin-bottom:6px;">${tr.bugReport}</div>
             <textarea id="contactNoteField" class="glass-input" rows="2" placeholder="${tr.bugPlaceholder}">${state.contactNote || ""}</textarea>
-            <div class="inline-actions" style="margin-top:10px;">
+            <div class="inline-actions" style="margin-top:12px;">
               <button class="plain-btn accent" onclick="sendContactMessage()">${tr.sendBtn}</button>
               ${state.contactSent ? `<span id="savedToast" class="fade-toast">${tr.savedLocal}</span>` : ""}
             </div>
