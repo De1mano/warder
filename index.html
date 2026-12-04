@@ -77,6 +77,11 @@
       max-width: 440px;
     }
 
+    .app-shell.rail-hidden .main-stage > .glass-top-pill,
+    .app-shell.rail-hidden .main-stage > .top-header {
+      padding-right: 46px;
+    }
+
     .side-rail {
       width: 56px;
       flex-shrink: 0;
@@ -199,6 +204,15 @@
       text-shadow: 0 0 12px var(--accent-soft);
     }
 
+    .rail-trial-tag {
+      font-size: 10px;
+      color: var(--accent);
+      text-shadow: 0 0 10px var(--accent-soft);
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      writing-mode: vertical-rl;
+    }
+
     .top-header {
       display: flex;
       align-items: center;
@@ -220,6 +234,29 @@
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
       flex-shrink: 0;
+    }
+
+    .plan-price-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .plan-diff-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .plan-strike-sub {
+      font-size: 10px;
+      color: var(--glass-muted);
+      text-decoration: line-through;
+      font-variant-numeric: tabular-nums;
     }
 
     .liquid-glass-panel {
@@ -880,7 +917,7 @@
     }
 
     .app-shell.rail-hidden .tour-callout {
-      right: 16px;
+      right: 54px;
     }
 
     .tour-top-meta {
@@ -918,14 +955,14 @@
 
       <nav class="rail-nav" id="railNav"></nav>
 
-      <div style="font-size: 10px; color: var(--muted); font-weight: 700; writing-mode: vertical-rl;" id="planTag">TRIAL</div>
+      <div class="rail-trial-tag" id="planTag">TRIAL</div>
     </aside>
   </div>
 
   <div class="tour-callout" id="tourCallout" style="display:none;"></div>
 
-  <div class="modal-backdrop" id="breachModal">
-    <div class="modal-glass" id="breachModalCard"></div>
+  <div class="modal-backdrop" id="breachModal" onclick="handleBackdropClick(event)">
+    <div class="modal-glass" id="breachModalCard" onclick="event.stopPropagation()"></div>
   </div>
 
   <script>
@@ -937,7 +974,7 @@
       } catch (e) {}
     }
 
-    const STORAGE_KEY = "nadziratel_mvp_state_v15";
+    const STORAGE_KEY = "nadziratel_mvp_state_v16";
 
     const I18N = {
       ru: {
@@ -964,12 +1001,17 @@
         planWeek: "Недельный",
         planWeekDesc: "Короткий спринт дисциплины",
         planWeekPrice: "90 Stars",
+        planWeekStrike: "350 Stars",
         planMonth: "Месячный",
         planMonthDesc: "Полный доступ на месяц · 3 дня триал",
         planMonthPrice: "250 Stars",
+        planMonthDiff: "-136 Stars",
+        planMonthStrike: "1 500 Stars",
         planYear: "Годовой",
         planYearDesc: "Максимальная выгода на 12 месяцев",
         planYearPrice: "1 690 Stars",
+        planYearDiff: "-1 310 Stars",
+        planYearStrike: "18 250 Stars",
         singleExit: "Разовый выход",
         singleExitDesc: "Снять активный таймер досрочно",
         singleExitPrice: "50 Stars",
@@ -1061,12 +1103,17 @@
         planWeek: "Weekly",
         planWeekDesc: "Short discipline sprint",
         planWeekPrice: "90 Stars",
+        planWeekStrike: "350 Stars",
         planMonth: "Monthly",
         planMonthDesc: "Full monthly access · 3-day trial",
         planMonthPrice: "250 Stars",
+        planMonthDiff: "-136 Stars",
+        planMonthStrike: "1,500 Stars",
         planYear: "Yearly",
         planYearDesc: "Best value for 12 months",
         planYearPrice: "1,690 Stars",
+        planYearDiff: "-1,310 Stars",
+        planYearStrike: "18,250 Stars",
         singleExit: "Single unlock",
         singleExitDesc: "End current timer early",
         singleExitPrice: "50 Stars",
@@ -1158,12 +1205,17 @@
         planWeek: "Hebdomadaire",
         planWeekDesc: "Sprint court de discipline",
         planWeekPrice: "90 Stars",
+        planWeekStrike: "350 Stars",
         planMonth: "Mensuel",
         planMonthDesc: "Accès mensuel · essai 3 jours",
         planMonthPrice: "250 Stars",
+        planMonthDiff: "-136 Stars",
+        planMonthStrike: "1 500 Stars",
         planYear: "Annuel",
         planYearDesc: "Meilleur tarif sur 12 mois",
         planYearPrice: "1 690 Stars",
+        planYearDiff: "-1 310 Stars",
+        planYearStrike: "18 250 Stars",
         singleExit: "Sortie unique",
         singleExitDesc: "Arrêter le minuteur avant la fin",
         singleExitPrice: "50 Stars",
@@ -1255,12 +1307,17 @@
         planWeek: "Semanal",
         planWeekDesc: "Impulso corto de enfoque",
         planWeekPrice: "90 Stars",
+        planWeekStrike: "350 Stars",
         planMonth: "Mensual",
         planMonthDesc: "Acceso mensual · 3 días prueba",
         planMonthPrice: "250 Stars",
+        planMonthDiff: "-136 Stars",
+        planMonthStrike: "1.500 Stars",
         planYear: "Anual",
         planYearDesc: "Mejor precio por 12 meses",
         planYearPrice: "1.690 Stars",
+        planYearDiff: "-1.310 Stars",
+        planYearStrike: "18.250 Stars",
         singleExit: "Salida única",
         singleExitDesc: "Detener el timer antes de tiempo",
         singleExitPrice: "50 Stars",
@@ -1693,6 +1750,12 @@
       if (modal) modal.classList.add("open");
     }
 
+    function handleBackdropClick(e) {
+      if (e && e.target && e.target.id === "breachModal") {
+        closeModal();
+      }
+    }
+
     function triggerAgitation() {
       state.enraged = true;
       render();
@@ -1950,10 +2013,14 @@
       scheduleToastFade();
     }
 
-    /* Увеличенный порог отклика и хода зрачка */
     function updateEyeGaze(clientX, clientY) {
-      const tx = Math.max(-13, Math.min(13, (clientX - window.innerWidth * 0.45) * 0.06));
-      const ty = Math.max(-9, Math.min(9, (clientY - window.innerHeight * 0.32) * 0.045));
+      if (typeof clientX !== "number" || typeof clientY !== "number") return;
+      const w = window.innerWidth || 390;
+      const h = window.innerHeight || 844;
+      const normX = (clientX / w - 0.5) * 2;
+      const normY = (clientY / h - 0.35) * 2;
+      const tx = Math.max(-14, Math.min(14, normX * 14));
+      const ty = Math.max(-10, Math.min(10, normY * 10));
       state.lookX = tx;
       state.lookY = ty;
 
@@ -1962,12 +2029,18 @@
       });
     }
 
-    document.addEventListener("pointermove", (e) => {
+    window.addEventListener("pointermove", (e) => {
       updateEyeGaze(e.clientX, e.clientY);
     }, { passive: true });
 
-    document.addEventListener("pointerdown", (e) => {
+    window.addEventListener("mousemove", (e) => {
       updateEyeGaze(e.clientX, e.clientY);
+    }, { passive: true });
+
+    window.addEventListener("touchmove", (e) => {
+      if (e.touches && e.touches.length) {
+        updateEyeGaze(e.touches[0].clientX, e.touches[0].clientY);
+      }
     }, { passive: true });
 
     function bindMonsterSwipe() {
@@ -2054,7 +2127,7 @@
                 </radialGradient>
               </defs>
               <path d="M90 12 C136 46, 146 134, 90 168 C34 134, 44 46, 90 12 Z" fill="${scleraFill}"/>
-              <g class="gaze-track-target" style="transform: translate(${tx}px, ${ty}px); transition: transform 0.12s ease-out;">
+              <g class="gaze-track-target" style="transform: translate(${tx}px, ${ty}px); transition: transform 0.09s ease-out;">
                 <ellipse cx="90" cy="90" rx="22" ry="34" fill="url(#alienIris-${uid})"/>
                 <ellipse cx="90" cy="90" rx="4.2" ry="18" fill="#090b0e"/>
                 <ellipse cx="82" cy="75" rx="4.2" ry="7" fill="#ffffff" opacity="0.88"/>
@@ -2091,7 +2164,7 @@
 
             <path d="M24 58 C46 38, 76 42, 102 64 C82 68, 52 68, 24 58 Z" fill="${scleraWhite}"/>
             <g clip-path="url(#scleraClipL-${uid})">
-              <g class="gaze-track-target" style="transform: translate(${tx}px, ${ty}px); transition: transform 0.12s ease-out;">
+              <g class="gaze-track-target" style="transform: translate(${tx}px, ${ty}px); transition: transform 0.09s ease-out;">
                 <ellipse cx="66" cy="57" rx="12" ry="8.5" fill="var(--accent)" />
                 <ellipse cx="66" cy="57" rx="5" ry="7" fill="${irisStroke}" />
                 <path d="M61 54 L66 50 L71 54 L66 64 Z" fill="var(--accent)" opacity="0.92" />
@@ -2100,7 +2173,7 @@
 
             <path d="M216 58 C194 38, 164 42, 138 64 C158 68, 188 68, 216 58 Z" fill="${scleraWhite}"/>
             <g clip-path="url(#scleraClipR-${uid})">
-              <g class="gaze-track-target" style="transform: translate(${tx}px, ${ty}px); transition: transform 0.12s ease-out;">
+              <g class="gaze-track-target" style="transform: translate(${tx}px, ${ty}px); transition: transform 0.09s ease-out;">
                 <ellipse cx="174" cy="57" rx="12" ry="8.5" fill="var(--accent)" />
                 <ellipse cx="174" cy="57" rx="5" ry="7" fill="${irisStroke}" />
                 <path d="M169 54 L174 50 L179 54 L174 64 Z" fill="var(--accent)" opacity="0.92" />
@@ -2310,13 +2383,13 @@
 
       const profileRowsHtml = state.profiles.map(p => {
         const enabled = Boolean(state.profileActiveMap[p.id]);
-        const appCount = (p.apps || []).length;
+        const appNamesText = (p.apps || []).map(a => a.name).join(" · ");
         const isConfirming = state.confirmDeleteId === p.id;
         return `
           <div class="glass-row-item">
             <div class="profile-item-click" onclick="openProfileInspect('${p.id}')">
               <div style="font-weight:600; font-size:13.5px;">${p.name}</div>
-              <div class="glass-sub">${appCount}</div>
+              ${appNamesText ? `<div class="glass-sub">${appNamesText}</div>` : ""}
             </div>
             <div class="glass-app-right">
               <button class="plain-btn ${enabled ? 'accent' : 'glass-muted'}" onclick="toggleProfileActive('${p.id}')">
@@ -2464,9 +2537,30 @@
     function renderPlan() {
       const tr = t();
       const plans = [
-        { id: "week", title: tr.planWeek, desc: tr.planWeekDesc, price: tr.planWeekPrice },
-        { id: "month", title: tr.planMonth, desc: tr.planMonthDesc, price: tr.planMonthPrice },
-        { id: "year", title: tr.planYear, desc: tr.planYearDesc, price: tr.planYearPrice }
+        {
+          id: "week",
+          title: tr.planWeek,
+          desc: tr.planWeekDesc,
+          price: tr.planWeekPrice,
+          diff: "",
+          strike: tr.planWeekStrike
+        },
+        {
+          id: "month",
+          title: tr.planMonth,
+          desc: tr.planMonthDesc,
+          price: tr.planMonthPrice,
+          diff: tr.planMonthDiff,
+          strike: tr.planMonthStrike
+        },
+        {
+          id: "year",
+          title: tr.planYear,
+          desc: tr.planYearDesc,
+          price: tr.planYearPrice,
+          diff: tr.planYearDiff,
+          strike: tr.planYearStrike
+        }
       ];
       const currentPlan = plans.find(p => p.id === state.selectedPlan) || plans[1];
 
@@ -2484,7 +2578,11 @@
                   <div style="font-weight:700; font-size:14px;">${item.title}</div>
                   <div class="glass-sub">${item.desc}</div>
                 </div>
-                <strong class="nowrap-price ${isSel ? 'plain-btn accent' : ''}">${item.price}</strong>
+                <div class="plan-price-col">
+                  <strong class="nowrap-price ${isSel ? 'plain-btn accent' : ''}">${item.price}</strong>
+                  ${item.diff ? `<span class="plan-diff-sub">${item.diff}</span>` : ""}
+                  ${item.strike ? `<span class="plan-strike-sub">${item.strike}</span>` : ""}
+                </div>
               </button>
             `;
           }).join("")}
