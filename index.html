@@ -23,8 +23,9 @@
       --glass-glow-b: rgba(29, 111, 232, 0.16);
       --icon-chip-bg: rgba(255, 255, 255, 0.11);
       --icon-chip-fg: #c8cfd9;
+      --dots-pill-bg: rgba(20, 22, 26, 0.06);
       --rail-w: 44px;
-      --radius: 22px;
+      --radius: 17px;
     }
 
     * {
@@ -115,11 +116,11 @@
       width: 34px;
       height: 34px;
       border: none;
-      border-radius: 50%;
-      background: var(--rail-bg);
+      border-radius: 11px;
+      background: var(--dots-pill-bg);
       backdrop-filter: blur(18px) saturate(130%);
       -webkit-backdrop-filter: blur(18px) saturate(130%);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
       display: none;
       align-items: center;
       justify-content: center;
@@ -132,16 +133,18 @@
     }
 
     .rail-toggle-btn {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border: none;
-      background: transparent;
+      border-radius: 9px;
+      background: var(--dots-pill-bg);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       padding: 0;
       flex-shrink: 0;
+      transition: background 0.25s ease;
     }
 
     .rail-dots {
@@ -152,26 +155,28 @@
       gap: 4px;
       align-content: center;
       justify-content: center;
+      transform-origin: center;
+      will-change: transform;
     }
 
-    @keyframes spinDotsRight {
+    @keyframes spinDotsSmoothRight {
       0% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(180deg) scale(1.16); }
+      50% { transform: rotate(180deg) scale(1.08); }
       100% { transform: rotate(360deg) scale(1); }
     }
 
-    @keyframes spinDotsLeft {
+    @keyframes spinDotsSmoothLeft {
       0% { transform: rotate(360deg) scale(1); }
-      50% { transform: rotate(180deg) scale(1.16); }
+      50% { transform: rotate(180deg) scale(1.08); }
       100% { transform: rotate(0deg) scale(1); }
     }
 
     .rail-dots.spin-right {
-      animation: spinDotsRight 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: spinDotsSmoothRight 0.58s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
     }
 
     .rail-dots.spin-left {
-      animation: spinDotsLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: spinDotsSmoothLeft 0.58s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
     }
 
     .rail-dot {
@@ -179,14 +184,14 @@
       height: 5px;
       border-radius: 50%;
       background: var(--muted);
-      opacity: 0.42;
-      transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+      opacity: 0.45;
+      transition: transform 0.25s ease, opacity 0.25s ease, background 0.25s ease;
     }
 
     .rail-dot.active {
       background: var(--accent);
       opacity: 1;
-      transform: scale(1.25);
+      transform: scale(1.22);
     }
 
     .rail-nav {
@@ -303,7 +308,7 @@
     .lang-choice-btn {
       background: rgba(255, 255, 255, 0.05);
       border: none;
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 6px 4px;
       font-size: 11px;
       font-weight: 700;
@@ -320,7 +325,7 @@
     .swipe-stage {
       width: 100%;
       max-width: 260px;
-      height: 134px;
+      height: 138px;
       margin: 2px auto 6px auto;
       overflow: hidden;
       position: relative;
@@ -331,13 +336,13 @@
 
     .swipe-track {
       display: flex;
-      width: 200%;
+      width: 300%;
       height: 100%;
       will-change: transform;
     }
 
     .monster-slide {
-      width: 50%;
+      width: 33.3333%;
       height: 100%;
       display: flex;
       align-items: center;
@@ -346,6 +351,7 @@
     }
 
     .monster-wrap {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -353,31 +359,77 @@
       flex-shrink: 0;
     }
 
+    @keyframes breathAura {
+      0%, 100% {
+        opacity: 0.42;
+        transform: scale(0.94);
+      }
+      50% {
+        opacity: 0.92;
+        transform: scale(1.12);
+      }
+    }
+
+    .warden-aura {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent) 0%, var(--accent-soft) 45%, transparent 72%);
+      filter: blur(18px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .home-monster-wrap .warden-aura {
+      width: 190px;
+      height: 190px;
+      filter: blur(22px);
+    }
+
+    .monster-wrap.enraged .warden-aura {
+      opacity: 0.85;
+      animation: breathAura 1.8s ease-in-out infinite;
+    }
+
     @keyframes angerShake {
-      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1.06); }
-      20% { transform: translate(-4px, -2px) rotate(-3deg) scale(1.08); }
-      40% { transform: translate(4px, 1px) rotate(3deg) scale(1.08); }
-      60% { transform: translate(-3px, 2px) rotate(-2deg) scale(1.07); }
-      80% { transform: translate(3px, -1px) rotate(2deg) scale(1.07); }
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1.05); }
+      25% { transform: translate(-3px, -1.5px) rotate(-2deg) scale(1.07); }
+      50% { transform: translate(3px, 1px) rotate(2deg) scale(1.07); }
+      75% { transform: translate(-2px, 1.5px) rotate(-1.5deg) scale(1.06); }
     }
 
     .monster-wrap.enraged {
-      animation: angerShake 0.42s ease-in-out infinite;
+      animation: angerShake 0.48s ease-in-out infinite;
     }
 
     .monster-svg {
-      width: 136px;
-      height: 116px;
+      position: relative;
+      z-index: 1;
+      width: 142px;
+      height: 122px;
       overflow: visible;
       display: block;
     }
 
+    .home-monster-wrap {
+      flex: 1 1 auto;
+      min-height: 145px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .home-monster-svg {
-      width: 196px;
-      height: 158px;
+      position: relative;
+      z-index: 1;
+      width: 224px;
+      height: 182px;
       overflow: visible;
       display: block;
-      margin: 4px auto 2px auto;
+      margin: 0 auto;
       flex-shrink: 0;
     }
 
@@ -385,9 +437,9 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      margin: 4px 0 10px 0;
-      gap: 4px;
+      justify-content: flex-end;
+      margin: 4px 0 8px 0;
+      gap: 2px;
       flex-shrink: 0;
     }
 
@@ -404,7 +456,7 @@
     .minimal-lock-btn {
       background: none;
       border: none;
-      padding: 4px;
+      padding: 3px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -445,6 +497,7 @@
       -webkit-backdrop-filter: blur(28px) saturate(145%);
       color: var(--glass-text);
       border: none;
+      border-radius: var(--radius);
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
       overflow: hidden;
       transition: background 0.3s ease, color 0.3s ease;
@@ -457,7 +510,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
       flex-shrink: 0;
     }
 
@@ -482,7 +535,7 @@
       flex: 0 0 212px;
       height: 212px;
       max-height: 212px;
-      margin-top: auto;
+      margin-top: 2px;
       border-radius: var(--radius) var(--radius) 0 0;
       padding: 8px 14px 10px 14px;
       display: flex;
@@ -518,7 +571,7 @@
     .plus-circle-btn {
       width: 26px;
       height: 26px;
-      border-radius: 50%;
+      border-radius: 7px;
       border: none;
       background: rgba(255, 255, 255, 0.09);
       color: var(--accent);
@@ -557,7 +610,7 @@
     .mono-app-icon {
       width: 24px;
       height: 24px;
-      border-radius: 8px;
+      border-radius: 6px;
       background: var(--icon-chip-bg);
       color: var(--icon-chip-fg);
       display: inline-flex;
@@ -635,7 +688,7 @@
       gap: 12px;
       background: rgba(255, 255, 255, 0.05);
       border: none;
-      border-radius: 14px;
+      border-radius: 11px;
       padding: 10px 12px;
       color: var(--glass-text);
       cursor: pointer;
@@ -661,7 +714,7 @@
       gap: 12px;
       background: rgba(255, 255, 255, 0.12);
       border: none;
-      border-radius: 14px;
+      border-radius: 11px;
       padding: 11px 14px;
       color: var(--glass-text);
       cursor: pointer;
@@ -829,7 +882,7 @@
     .bar-10 {
       flex: 1;
       background: linear-gradient(180deg, var(--accent), var(--accent-soft));
-      border-radius: 5px 5px 0 0;
+      border-radius: 4px 4px 0 0;
       min-height: 4px;
       display: flex;
       align-items: flex-start;
@@ -886,7 +939,7 @@
       min-width: 0;
       background: rgba(255, 255, 255, 0.06);
       border: none;
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 4px 0;
       font-size: 10.5px;
       font-weight: 700;
@@ -958,7 +1011,7 @@
       background: rgba(255, 255, 255, 0.08);
       color: var(--glass-text);
       border: none;
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 4px 5px;
       font-size: 11.5px;
       outline: none;
@@ -980,7 +1033,7 @@
       font-size: 11px;
       background: rgba(255, 255, 255, 0.09);
       color: var(--glass-text);
-      border-radius: 10px;
+      border-radius: 7px;
       padding: 3px 7px;
     }
 
@@ -995,7 +1048,7 @@
       -webkit-backdrop-filter: blur(28px) saturate(150%);
       color: var(--glass-text);
       border: none;
-      border-radius: 18px;
+      border-radius: var(--radius);
       padding: 12px 14px;
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.26);
     }
@@ -1058,7 +1111,7 @@
       } catch (e) {}
     }
 
-    const STORAGE_KEY = "nadziratel_mvp_state_v18";
+    const STORAGE_KEY = "nadziratel_mvp_state_v19";
 
     const I18N = {
       ru: {
@@ -1073,13 +1126,14 @@
         on: "ON",
         off: "OFF",
         demon: "Демон",
+        orb: "Шар",
         eye: "Глаз",
         savedTime: "Сэкономлено времени",
         minShort: "мин",
         activeLocks: "Активных таймеров",
         freeBreaches: "Срывов",
         paidExits: "Платных выходов",
-        chartSub: "Срывы за 10 дней · шкала до",
+        chartTitle: "Срывы",
         dayCol: "Д",
         planTitle: "Тарифы",
         planWeek: "Недельный",
@@ -1168,7 +1222,7 @@
           { q: "Что происходит при нажатии на замок?", a: "Открытый замок запускает отсчёт выбранного лимита. Нажатие по закрытому замку во время активного сеанса фиксирует попытку раннего выхода." },
           { q: "Зачем нужны профили и отдельные дни у приложений?", a: "Можно задать разные дни недели и минуты под каждое приложение в одном профиле — например, один режим для будней и другой для выходных." },
           { q: "Зачем скрывать боковую панель с точками?", a: "Чтобы сфокусироваться на таймере или экране без лишних элементов. Вернуть панель можно тапом по четырём точкам." },
-          { q: "Как работает выбор темы и Надзирателя?", a: "Во вкладке ВИД переключается образ (Демон или Глаз), язык интерфейса и готовые цветовые пары, которые меняют фон, текст, шторку и акцент." },
+          { q: "Как работает выбор темы и Надзирателя?", a: "Во вкладке ВИД переключается образ, язык интерфейса и готовые цветовые пары, которые меняют фон, текст, шторку и акцент." },
           { q: "Откуда берутся цифры в статистике?", a: "Статистика отражает активные лимиты, число срывов, платные выходы и 10-дневную шкалу срывов на основе ваших действий в приложении." },
           { q: "Как формируется цена в тарифах и зачёркнутая сумма?", a: "Зачёркнутая сумма показывает условную стоимость при ежедневной оплате, а разница под ценой — экономию относительно предыдущего периода." },
           { q: "Что делать, если я нашёл ошибку или сбой?", a: "Опишите проблему в поле баг-репорта выше или напишите в поддержку — при необходимости локальное состояние можно сбросить без потери аккаунта Telegram." }
@@ -1186,13 +1240,14 @@
         on: "ON",
         off: "OFF",
         demon: "Demon",
+        orb: "Orb",
         eye: "Eye",
         savedTime: "Time saved",
         minShort: "min",
         activeLocks: "Active timers",
         freeBreaches: "Breaches",
         paidExits: "Paid exits",
-        chartSub: "10-day breaches · scale up to",
+        chartTitle: "Breaches",
         dayCol: "D",
         planTitle: "Plan",
         planWeek: "Weekly",
@@ -1281,7 +1336,7 @@
           { q: "What happens when I tap the lock button?", a: "An unlocked lock starts the countdown; tapping a locked lock during a session records an early exit attempt." },
           { q: "Why do profiles support different days per app?", a: "Each app inside a profile can have its own days and minute cap—for instance weekdays vs. weekends." },
           { q: "Why hide the side rail with four dots?", a: "To keep the screen clean during focus sessions. Tap the four dots anytime to bring the rail back." },
-          { q: "How do Warden styles and color pairs work?", a: "Under CUSTOM you can switch Demon or Eye, choose language, and pick color pairs that update background, text, rail, and accent." },
+          { q: "How do Warden styles and color pairs work?", a: "Under CUSTOM you can switch wardens, choose language, and pick color pairs that update background, text, rail, and accent." },
           { q: "Where do statistics numbers come from?", a: "They reflect active limits, breach counts, paid exits, and a 10-day breach chart based on your activity." },
           { q: "What do the savings and strikethrough prices mean?", a: "The strikethrough shows a hypothetical daily-pay total, and the label below price shows savings over the previous tier." },
           { q: "What if I spot a bug or glitch?", a: "Leave a note in the bug report field above or message support." }
@@ -1299,13 +1354,14 @@
         on: "ON",
         off: "OFF",
         demon: "Démon",
+        orb: "Orbe",
         eye: "Œil",
         savedTime: "Temps économisé",
         minShort: "min",
         activeLocks: "Minuteurs actifs",
         freeBreaches: "Écarts",
         paidExits: "Sorties payantes",
-        chartSub: "Écarts sur 10 jours · échelle jusqu'à",
+        chartTitle: "Écarts",
         dayCol: "J",
         planTitle: "Offres",
         planWeek: "Hebdomadaire",
@@ -1394,7 +1450,7 @@
           { q: "Que fait le bouton cadenas ?", a: "Il lance le compte à rebours ou signale une sortie anticipée si déjà verrouillé." },
           { q: "Pourquoi des jours différents par application ?", a: "Pour adapter les limites selon les jours de la semaine dans un même profil." },
           { q: "À quoi sert de masquer la barre latérale ?", a: "Pour réduire les distractions ; touchez les 4 points pour la rouvrir." },
-          { q: "Comment changer l'apparence ?", a: "Dans STYLE, choisissez Démon ou Œil, la langue et une palette de couleurs." },
+          { q: "Comment changer l'apparence ?", a: "Dans STYLE, choisissez le gardien, la langue et une palette de couleurs." },
           { q: "D'où viennent les statistiques ?", a: "Elles reflètent vos limites actives, écarts et sorties payantes sur 10 jours." },
           { q: "Que représentent les prix barrés et l'écart ?", a: "Le prix barré est une comparaison journalière et l'écart indique l'économie vs l'offre précédente." },
           { q: "Comment signaler un bug ?", a: "Utilisez le champ de signalement ci-dessus ou contactez le support." }
@@ -1412,13 +1468,14 @@
         on: "ON",
         off: "OFF",
         demon: "Demonio",
+        orb: "Orbe",
         eye: "Ojo",
         savedTime: "Tiempo ahorrado",
         minShort: "min",
         activeLocks: "Timers activos",
         freeBreaches: "Fugas",
         paidExits: "Salidas pagas",
-        chartSub: "Fugas en 10 días · escala hasta",
+        chartTitle: "Fugas",
         dayCol: "D",
         planTitle: "Planes",
         planWeek: "Semanal",
@@ -1507,7 +1564,7 @@
           { q: "¿Qué ocurre al pulsar el candado?", a: "Inicia la cuenta atrás o registra una salida anticipada si ya está bloqueado." },
           { q: "¿Para qué sirven los días por app?", a: "Permiten distintos días y minutos para cada app dentro de un mismo perfil." },
           { q: "¿Por qué ocultar la barra lateral?", a: "Para tener más foco; toca los cuatro puntos para mostrarla de nuevo." },
-          { q: "¿Cómo cambian el Guardián y los colores?", a: "En ESTILO eliges Demonio u Ojo, idioma y pares de color." },
+          { q: "¿Cómo cambian el Guardián y los colores?", a: "En ESTILO eliges el guardián, idioma y pares de color." },
           { q: "¿De dónde salen las estadísticas?", a: "Reflejan tus límites activos, fugas, salidas pagas y el gráfico de 10 días." },
           { q: "¿Qué significan el ahorro y el precio tachado?", a: "El tachado es un cálculo diario de referencia y el ahorro muestra la diferencia frente al plan previo." },
           { q: "¿Cómo reportar un fallo?", a: "Escribe el detalle en el reporte de error arriba o contacta con soporte." }
@@ -1703,6 +1760,7 @@
         root.style.setProperty("--glass-row-line", "rgba(255, 255, 255, 0.1)");
         root.style.setProperty("--icon-chip-bg", "rgba(255, 255, 255, 0.13)");
         root.style.setProperty("--icon-chip-fg", "#f5f7fb");
+        root.style.setProperty("--dots-pill-bg", "rgba(255, 255, 255, 0.08)");
       } else {
         root.style.setProperty("--glass-bg", "rgba(16, 20, 28, 0.85)");
         root.style.setProperty("--glass-text", "#f5f7fa");
@@ -1710,6 +1768,7 @@
         root.style.setProperty("--glass-row-line", "rgba(255, 255, 255, 0.08)");
         root.style.setProperty("--icon-chip-bg", "rgba(255, 255, 255, 0.11)");
         root.style.setProperty("--icon-chip-fg", "#c8cfd9");
+        root.style.setProperty("--dots-pill-bg", "rgba(20, 22, 26, 0.06)");
       }
 
       root.style.setProperty("--glass-glow-a", `rgba(${r}, ${g}, ${b}, 0.32)`);
@@ -1741,7 +1800,7 @@
       setTimeout(() => {
         state.dotsSpinDir = "";
         render();
-      }, 370);
+      }, 600);
     }
 
     function setLanguage(langCode) {
@@ -1906,7 +1965,7 @@
           state.enraged = false;
           render();
         }
-      }, 500);
+      }, 650);
     }
 
     function toggleLockOrBreach() {
@@ -2163,8 +2222,8 @@
       const h = window.innerHeight || 844;
       const normX = (clientX / w - 0.5) * 2;
       const normY = (clientY / h - 0.35) * 2;
-      const tx = Math.max(-14, Math.min(14, normX * 14));
-      const ty = Math.max(-10, Math.min(10, normY * 10));
+      const tx = Math.max(-13, Math.min(13, normX * 13));
+      const ty = Math.max(-9, Math.min(9, normY * 9));
       state.lookX = tx;
       state.lookY = ty;
 
@@ -2187,17 +2246,23 @@
       }
     }, { passive: true });
 
+    function getWardenOrder() {
+      return ["demon", "orb", "eye"];
+    }
+
     function bindMonsterSwipe() {
       const box = document.getElementById("swipeMonsterBox");
       const track = document.getElementById("swipeMonsterTrack");
       if (!box || !track) return;
 
+      const order = getWardenOrder();
+      const idx = Math.max(0, order.indexOf(state.wardenType));
       let startX = 0;
       let currentDx = 0;
       let dragging = false;
       const width = box.clientWidth || 250;
+      const baseOffset = -idx * width;
 
-      const baseOffset = state.wardenType === "demon" ? 0 : -width;
       track.style.transition = "none";
       track.style.transform = `translate3d(${baseOffset}px, 0, 0)`;
 
@@ -2212,26 +2277,24 @@
       box.addEventListener("touchmove", (e) => {
         if (!dragging || !e.touches || !e.touches.length) return;
         const dx = e.touches[0].clientX - startX;
-        if (state.wardenType === "demon") {
-          currentDx = Math.max(-width, Math.min(0, dx));
-        } else {
-          currentDx = Math.max(0, Math.min(width, dx));
-        }
+        currentDx = Math.max(-width, Math.min(width, dx));
         track.style.transform = `translate3d(${baseOffset + currentDx}px, 0, 0)`;
       }, { passive: true });
 
       box.addEventListener("touchend", () => {
         if (!dragging) return;
         dragging = false;
-        const threshold = width * 0.28;
-        track.style.transition = "transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)";
+        const threshold = width * 0.25;
+        track.style.transition = "transform 0.26s cubic-bezier(0.22, 1, 0.36, 1)";
 
-        if (state.wardenType === "demon" && currentDx < -threshold) {
-          track.style.transform = `translate3d(${-width}px, 0, 0)`;
-          setTimeout(() => setWardenType("eye"), 210);
-        } else if (state.wardenType === "eye" && currentDx > threshold) {
-          track.style.transform = `translate3d(0px, 0, 0)`;
-          setTimeout(() => setWardenType("demon"), 210);
+        if (currentDx < -threshold && idx < order.length - 1) {
+          const nextType = order[idx + 1];
+          track.style.transform = `translate3d(${-(idx + 1) * width}px, 0, 0)`;
+          setTimeout(() => setWardenType(nextType), 210);
+        } else if (currentDx > threshold && idx > 0) {
+          const prevType = order[idx - 1];
+          track.style.transform = `translate3d(${-(idx - 1) * width}px, 0, 0)`;
+          setTimeout(() => setWardenType(prevType), 210);
         } else {
           track.style.transform = `translate3d(${baseOffset}px, 0, 0)`;
         }
@@ -2252,29 +2315,74 @@
     }
 
     function renderSingleMonster(type, uid = "a", isHomeLarge = false) {
-      const cls = state.enraged ? "monster-wrap enraged" : "monster-wrap";
+      const wrapClasses = [
+        "monster-wrap",
+        isHomeLarge ? "home-monster-wrap" : "",
+        state.enraged ? "enraged" : ""
+      ].filter(Boolean).join(" ");
       const svgClass = isHomeLarge ? "home-monster-svg" : "monster-svg";
       const isDark = Boolean(state.darkTheme);
       const tx = Number(state.lookX || 0).toFixed(1);
       const ty = Number(state.lookY || 0).toFixed(1);
+      const smallTx = (Number(state.lookX || 0) * 0.45).toFixed(1);
+      const smallTy = (Number(state.lookY || 0) * 0.45).toFixed(1);
+
+      const auraHtml = `<span class="warden-aura"></span>`;
+
+      if (type === "orb") {
+        const bodyStroke = isDark ? "#f4f6fa" : "#161920";
+        const bodyFill = isDark ? "#151922" : "#f7f8fa";
+        const orbShell = isDark ? "#0d1117" : "#ffffff";
+        return `
+          <div class="${wrapClasses}">
+            ${auraHtml}
+            <svg class="${svgClass}" viewBox="0 0 210 180">
+              <path d="M58 148 C56 122, 68 104, 86 102 L124 102 C142 104, 154 122, 152 148 Z" fill="${bodyFill}" stroke="${bodyStroke}" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M72 104 L60 84 M138 104 L150 84" stroke="${bodyStroke}" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="105" cy="64" r="34" fill="${orbShell}" stroke="${bodyStroke}" stroke-width="5"/>
+              <g class="gaze-track-target" style="transform: translate(${tx}px, ${ty}px); transition: transform 0.09s ease-out;">
+                <circle cx="105" cy="64" r="18" fill="var(--accent)" opacity="0.28"/>
+                <circle cx="105" cy="64" r="12.5" fill="var(--accent)"/>
+                <circle cx="105" cy="64" r="5.5" fill="${bodyStroke}"/>
+                <circle cx="99" cy="57" r="3.4" fill="#ffffff" opacity="0.9"/>
+              </g>
+            </svg>
+          </div>
+        `;
+      }
 
       if (type === "eye") {
-        const scleraFill = isDark ? "#f6f8fb" : "#151922";
+        const ringColor = isDark ? "#f5f7fb" : "#151922";
+        const miniSclera = isDark ? "#10141c" : "#ffffff";
+        const miniPupil = isDark ? "#ffffff" : "#141820";
+        const miniEyes = [
+          { cx: 46, cy: 42, rx: 13, ry: 8, rot: -24 },
+          { cx: 146, cy: 36, rx: 14, ry: 8.5, rot: 22 },
+          { cx: 162, cy: 96, rx: 12, ry: 7.5, rot: 14 },
+          { cx: 138, cy: 148, rx: 13, ry: 8, rot: -18 },
+          { cx: 52, cy: 146, rx: 12.5, ry: 7.5, rot: 20 },
+          { cx: 28, cy: 92, rx: 11.5, ry: 7, rot: -12 }
+        ].map(me => `
+          <g transform="translate(${me.cx}, ${me.cy}) rotate(${me.rot})">
+            <ellipse cx="0" cy="0" rx="${me.rx}" ry="${me.ry}" fill="${miniSclera}" stroke="${ringColor}" stroke-width="2.6"/>
+            <g class="gaze-track-target" style="transform: translate(${smallTx}px, ${smallTy}px); transition: transform 0.09s ease-out;">
+              <circle cx="0" cy="0" r="5.2" fill="var(--accent)"/>
+              <circle cx="0" cy="0" r="2.2" fill="${miniPupil}"/>
+            </g>
+          </g>
+        `).join("");
+
         return `
-          <div class="${cls}">
-            <svg class="${svgClass}" viewBox="0 0 180 180">
-              <defs>
-                <radialGradient id="alienIris-${uid}" cx="40%" cy="35%" r="65%">
-                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
-                  <stop offset="60%" stop-color="var(--accent)" />
-                  <stop offset="100%" stop-color="var(--accent)" />
-                </radialGradient>
-              </defs>
-              <path d="M90 12 C136 46, 146 134, 90 168 C34 134, 44 46, 90 12 Z" fill="${scleraFill}"/>
+          <div class="${wrapClasses}">
+            ${auraHtml}
+            <svg class="${svgClass}" viewBox="0 0 190 180">
+              ${miniEyes}
+              <path d="M36 90 C64 52, 126 52, 154 90 C126 128, 64 128, 36 90 Z" fill="${miniSclera}" stroke="${ringColor}" stroke-width="4.2"/>
               <g class="gaze-track-target" style="transform: translate(${tx}px, ${ty}px); transition: transform 0.09s ease-out;">
-                <ellipse cx="90" cy="90" rx="22" ry="34" fill="url(#alienIris-${uid})"/>
-                <ellipse cx="90" cy="90" rx="4.2" ry="18" fill="#090b0e"/>
-                <ellipse cx="82" cy="75" rx="4.2" ry="7" fill="#ffffff" opacity="0.88"/>
+                <circle cx="95" cy="90" r="22" fill="var(--accent)" opacity="0.25"/>
+                <circle cx="95" cy="90" r="16" fill="var(--accent)"/>
+                <circle cx="95" cy="90" r="7" fill="${miniPupil}"/>
+                <circle cx="88" cy="82" r="4" fill="#ffffff" opacity="0.9"/>
               </g>
             </svg>
           </div>
@@ -2287,7 +2395,8 @@
       const irisStroke = isDark ? "#ffffff" : "#141820";
 
       return `
-        <div class="${cls}">
+        <div class="${wrapClasses}">
+          ${auraHtml}
           <svg class="${svgClass}" viewBox="0 0 240 175">
             <defs>
               <linearGradient id="demonGrad-${uid}" x1="0" y1="0" x2="0" y2="1">
@@ -2341,6 +2450,7 @@
         <div id="swipeMonsterBox" class="swipe-stage">
           <div id="swipeMonsterTrack" class="swipe-track">
             <div class="monster-slide">${renderSingleMonster("demon", "slideD", false)}</div>
+            <div class="monster-slide">${renderSingleMonster("orb", "slideO", false)}</div>
             <div class="monster-slide">${renderSingleMonster("eye", "slideE", false)}</div>
           </div>
         </div>
@@ -2486,14 +2596,14 @@
         .map(d => `<span>${d}</span>`).join("");
 
       return `
-        <div class="liquid-glass-panel" style="margin-bottom: 12px;">
+        <div class="liquid-glass-panel" style="border-radius: var(--radius); padding: 10px 14px; margin-bottom: 12px;">
           <div class="glass-row-item"><span>${tr.savedTime}</span><strong class="nowrap-price">${saved} ${tr.minShort}</strong></div>
           <div class="glass-row-item"><span>${tr.activeLocks}</span><strong class="nowrap-price">${state.apps.filter(a => a.active).length}</strong></div>
           <div class="glass-row-item"><span>${tr.freeBreaches}</span><strong class="nowrap-price">${state.breaches}</strong></div>
           <div class="glass-row-item"><span>${tr.paidExits}</span><strong class="nowrap-price">${state.paidExits}</strong></div>
         </div>
         <div class="liquid-glass-panel glass-peninsula">
-          <div class="glass-sub" style="font-weight:600;">${tr.chartSub} ${axisMax}</div>
+          <div class="glass-sub" style="font-weight:600;">${tr.chartTitle}</div>
           <div class="chart-wrap">
             <div class="y-axis">
               <span>${axisMax}</span>
@@ -2666,8 +2776,9 @@
       }
 
       return `
-        <div class="inline-actions" style="justify-content:center; gap:24px; margin-bottom:4px;">
+        <div class="inline-actions" style="justify-content:center; gap:18px; margin-bottom:4px;">
           <button class="plain-btn ${state.wardenType === 'demon' ? 'accent' : 'muted'}" onclick="setWardenType('demon')">${tr.demon}</button>
+          <button class="plain-btn ${state.wardenType === 'orb' ? 'accent' : 'muted'}" onclick="setWardenType('orb')">${tr.orb}</button>
           <button class="plain-btn ${state.wardenType === 'eye' ? 'accent' : 'muted'}" onclick="setWardenType('eye')">${tr.eye}</button>
         </div>
         ${renderMonsterSlider()}
