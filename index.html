@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Надзиратель</title>
+  <title>Nadziratel MVP</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -11,221 +11,246 @@
       --rail-bg: rgba(238, 240, 244, 0.45);
       --text: #14161a;
       --muted: #676e7d;
-      --line: rgba(20, 22, 26, 0.06);
       --accent: #1d6fe8;
-      --accent-soft: rgba(29, 111, 232, 0.22);
+      --accent-soft: rgba(29, 111, 232, 0.24);
       --rail-glow: rgba(29, 111, 232, 0.06);
+      --line: rgba(20, 22, 26, 0.06);
       --glass-bg: rgba(16, 20, 28, 0.85);
       --glass-text: #f5f7fa;
       --glass-muted: rgba(245, 247, 250, 0.65);
       --glass-row-line: rgba(255, 255, 255, 0.08);
-      --icon-chip-bg: rgba(255, 255, 255, 0.11);
-      --icon-chip-fg: #c8cfd9;
       --glass-glow-a: rgba(29, 111, 232, 0.32);
       --glass-glow-b: rgba(29, 111, 232, 0.16);
+      --icon-chip-bg: rgba(255, 255, 255, 0.11);
+      --icon-chip-fg: #c8cfd9;
+      --rail-w: 112px;
       --radius: 22px;
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      user-select: none;
     }
 
     html, body {
       margin: 0;
       padding: 0;
-      height: 100%;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      font-size: 14px;
-      line-height: 1.4;
-      overflow: hidden;
-      transition: background 0.25s ease, color 0.25s ease;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      transition: background 0.3s ease, color 0.3s ease;
     }
 
     .app-shell {
-      display: flex;
-      height: 100dvh;
-      width: 100%;
-      max-width: 560px;
-      margin: 0 auto;
-      background: var(--bg);
       position: relative;
+      display: flex;
+      width: 100%;
+      height: 100dvh;
       overflow: hidden;
     }
 
     .main-stage {
-      flex: 1;
+      flex: 1 1 auto;
       min-width: 0;
-      height: 100%;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
+      padding: 12px 10px 0 14px;
       overflow: hidden;
-      padding: 12px 14px 0 16px;
-      transition: padding 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      transition: padding-right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .app-shell.rail-hidden .main-stage {
-      padding: 12px 24px 0 24px;
-      align-items: center;
-    }
-
-    .app-shell.rail-hidden .main-stage > * {
-      width: 100%;
-      max-width: 440px;
-    }
-
-    .app-shell.rail-hidden .main-stage > .glass-top-pill,
-    .app-shell.rail-hidden .main-stage > .top-header {
-      padding-right: 46px;
+      padding-right: 14px;
     }
 
     .side-rail {
-      width: 56px;
+      width: var(--rail-w);
       flex-shrink: 0;
-      background: linear-gradient(180deg, var(--rail-glow), transparent 45%), var(--rail-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      height: 100dvh;
+      background:
+        radial-gradient(circle at 50% 24%, var(--rail-glow), transparent 68%),
+        var(--rail-bg);
+      backdrop-filter: blur(22px) saturate(135%);
+      -webkit-backdrop-filter: blur(22px) saturate(135%);
       border-left: 1px solid var(--line);
-      box-shadow: inset 6px 0 18px -10px var(--accent-soft);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 0;
+      padding: 14px 8px 16px 8px;
       overflow: hidden;
-      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.22s ease,
-                  background 0.25s ease,
-                  border-color 0.25s ease,
-                  box-shadow 0.25s ease;
-      z-index: 6;
+      z-index: 10;
+      transition:
+        width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease,
+        background 0.3s ease,
+        border-color 0.3s ease;
     }
 
     .app-shell.rail-hidden .side-rail {
       width: 0;
+      padding: 0;
       opacity: 0;
-      border-left-width: 0;
+      border-left-color: transparent;
       pointer-events: none;
-    }
-
-    .rail-toggle-btn {
-      background: none;
-      border: none;
-      padding: 4px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .floating-dots-btn {
       position: fixed;
       top: 14px;
-      right: 14px;
-      z-index: 15;
-      background: none;
+      right: 12px;
+      z-index: 20;
+      width: 34px;
+      height: 34px;
       border: none;
-      padding: 6px;
+      border-radius: 50%;
+      background: var(--rail-bg);
+      backdrop-filter: blur(18px) saturate(130%);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
       display: none;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      padding: 0;
     }
 
     .app-shell.rail-hidden .floating-dots-btn {
       display: inline-flex;
     }
 
+    .rail-toggle-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
     .rail-dots {
+      width: 18px;
+      height: 18px;
       display: grid;
-      grid-template-columns: repeat(2, 6px);
-      gap: 5px;
-      transform-origin: center;
+      grid-template-columns: repeat(2, 5px);
+      gap: 4px;
+      align-content: center;
+      justify-content: center;
+    }
+
+    @keyframes spinDotsRight {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.16); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    @keyframes spinDotsLeft {
+      0% { transform: rotate(360deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.16); }
+      100% { transform: rotate(0deg) scale(1); }
     }
 
     .rail-dots.spin-right {
-      animation: dots-spin-right 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: spinDotsRight 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .rail-dots.spin-left {
-      animation: dots-spin-left 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes dots-spin-right {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    @keyframes dots-spin-left {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(-360deg); }
+      animation: spinDotsLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .rail-dot {
-      width: 7px;
-      height: 7px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
-      background: #b6becb;
-      transition: background 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+      background: var(--muted);
+      opacity: 0.42;
+      transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
     }
 
     .rail-dot.active {
       background: var(--accent);
-      box-shadow: 0 0 8px var(--accent-soft);
-      transform: scale(1.22);
+      opacity: 1;
+      transform: scale(1.25);
     }
 
     .rail-nav {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      justify-content: center;
+      gap: 20px;
+      width: 100%;
+      flex: 1;
     }
 
     .rail-btn {
       background: none;
       border: none;
-      padding: 3px 2px;
-      color: var(--muted);
-      font-size: 9.5px;
+      padding: 4px 2px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.4px;
-      writing-mode: vertical-rl;
+      letter-spacing: 0.65px;
+      text-transform: uppercase;
+      color: var(--muted);
       cursor: pointer;
-      white-space: nowrap;
-      transition: color 0.22s ease, text-shadow 0.22s ease;
+      text-align: center;
+      line-height: 1.2;
+      max-width: 100%;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
 
     .rail-btn.active {
       color: var(--accent);
-      text-shadow: 0 0 12px var(--accent-soft);
+      transform: scale(1.04);
     }
 
     .rail-trial-tag {
-      font-size: 10px;
-      color: var(--accent);
-      text-shadow: 0 0 10px var(--accent-soft);
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      writing-mode: vertical-rl;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.72;
+      text-align: center;
+      flex-shrink: 0;
     }
 
     .top-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 10px;
-      font-size: 13px;
-      font-weight: 600;
+      min-height: 28px;
       flex-shrink: 0;
     }
 
-    .trial-label, .quota-label {
-      color: var(--glass-text);
+    .section-title {
+      font-size: 20px;
       font-weight: 700;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+    }
+
+    .trial-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--glass-text);
+    }
+
+    .quota-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
@@ -233,23 +258,22 @@
     .nowrap-price {
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
     }
 
     .plan-price-col {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
+      align-items: flex-end;
       gap: 2px;
       flex-shrink: 0;
     }
 
     .plan-diff-sub {
-      font-size: 10.5px;
-      font-weight: 700;
+      font-size: 10px;
+      font-weight: 600;
       color: var(--accent);
       font-variant-numeric: tabular-nums;
+      line-height: 1.1;
     }
 
     .plan-strike-sub {
@@ -257,93 +281,43 @@
       color: var(--glass-muted);
       text-decoration: line-through;
       font-variant-numeric: tabular-nums;
-    }
-
-    .liquid-glass-panel {
-      position: relative;
-      overflow: hidden;
-      background: var(--glass-bg);
-      backdrop-filter: blur(36px) saturate(145%);
-      -webkit-backdrop-filter: blur(36px) saturate(145%);
-      border: none;
-      border-radius: var(--radius);
-      padding: 13px 15px;
-      color: var(--glass-text);
-      box-shadow: 0 -6px 24px rgba(10, 13, 18, 0.12);
-      isolation: isolate;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    .liquid-glass-panel::before {
-      content: "";
-      position: absolute;
-      inset: -44px;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 85% 65% at 25% 15%, var(--glass-glow-a), transparent 72%),
-        radial-gradient(ellipse 90% 70% at 78% 85%, var(--glass-glow-b), transparent 75%);
-      filter: blur(34px);
-      animation: glass-drift 12s ease-in-out infinite alternate;
-    }
-
-    @keyframes glass-drift {
-      0% { transform: translate3d(-5px, -4px, 0) scale(1.04); }
-      100% { transform: translate3d(5px, 4px, 0) scale(1.07); }
-    }
-
-    .glass-top-pill {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-radius: 16px;
-      padding: 8px 14px;
-      margin-bottom: 2px;
-      font-size: 13px;
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-
-    .glass-island {
-      border-radius: 18px;
-      padding: 10px 13px;
-      margin-bottom: 10px;
-      flex-shrink: 0;
+      line-height: 1.1;
     }
 
     .lang-buttons-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
+      width: 100%;
     }
 
     .lang-choice-btn {
-      flex: 1;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.05);
       border: none;
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 6px 4px;
-      color: var(--glass-muted);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
+      color: var(--glass-muted);
       cursor: pointer;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
     .lang-choice-btn.active {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.15);
       color: var(--accent);
     }
 
     .swipe-stage {
-      position: relative;
-      width: 250px;
-      height: 182px;
-      margin: 2px auto 2px;
+      width: 100%;
+      max-width: 250px;
+      height: 122px;
+      margin: 2px auto 6px auto;
       overflow: hidden;
-      flex-shrink: 0;
+      position: relative;
       touch-action: pan-y;
+      user-select: none;
+      flex-shrink: 0;
     }
 
     .swipe-track {
@@ -357,95 +331,132 @@
       width: 50%;
       height: 100%;
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
 
     .monster-wrap {
       display: flex;
-      justify-content: center;
       align-items: center;
-      transition: transform 0.2s ease;
+      justify-content: center;
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    @keyframes angerShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1.06); }
+      20% { transform: translate(-4px, -2px) rotate(-3deg) scale(1.08); }
+      40% { transform: translate(4px, 1px) rotate(3deg) scale(1.08); }
+      60% { transform: translate(-3px, 2px) rotate(-2deg) scale(1.07); }
+      80% { transform: translate(3px, -1px) rotate(2deg) scale(1.07); }
     }
 
     .monster-wrap.enraged {
-      animation: warden-agitated 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97);
-    }
-
-    @keyframes warden-agitated {
-      0% { transform: scale(1) translateX(0) rotate(0deg); }
-      18% { transform: scale(1.08) translateX(-7px) rotate(-2.5deg); }
-      38% { transform: scale(1.1) translateX(7px) rotate(2.5deg); }
-      60% { transform: scale(1.06) translateX(-5px) rotate(-1.5deg); }
-      80% { transform: scale(1.04) translateX(4px) rotate(1deg); }
-      100% { transform: scale(1) translateX(0) rotate(0deg); }
-    }
-
-    .home-monster-svg {
-      width: 288px;
-      height: 214px;
-      overflow: visible;
-      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.18));
+      animation: angerShake 0.42s ease-in-out infinite;
     }
 
     .monster-svg {
-      width: 214px;
-      height: 158px;
+      width: 124px;
+      height: 104px;
       overflow: visible;
-      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.14));
+      display: block;
+    }
+
+    .home-monster-svg {
+      width: 138px;
+      height: 106px;
+      overflow: visible;
+      display: block;
+      margin: 2px auto 0 auto;
+      flex-shrink: 0;
     }
 
     .center-lock-block {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 24px 0 10px;
+      justify-content: center;
+      margin: 2px 0 8px 0;
+      gap: 4px;
       flex-shrink: 0;
     }
 
     .main-timer {
-      font-size: 42px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      line-height: 1.05;
+      font-size: 38px;
+      font-weight: 200;
+      letter-spacing: 1.5px;
       font-variant-numeric: tabular-nums;
+      line-height: 1.05;
       color: var(--text);
+      text-align: center;
     }
 
     .minimal-lock-btn {
-      margin-top: 6px;
       background: none;
       border: none;
-      padding: 6px;
+      padding: 4px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.18s ease;
+      color: var(--text);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
     }
 
     .minimal-lock-btn:active {
-      transform: scale(0.92);
+      transform: scale(0.9);
+    }
+
+    @keyframes lockSnap {
+      0% { transform: scale(1) rotate(0deg); }
+      45% { transform: scale(1.18) rotate(-8deg); }
+      100% { transform: scale(1) rotate(0deg); }
     }
 
     .minimal-lock-btn.lock-pulse {
-      animation: lock-jiggle 0.36s ease;
-    }
-
-    @keyframes lock-jiggle {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      25% { transform: scale(1.14) rotate(-8deg); }
-      55% { transform: scale(0.94) rotate(7deg); }
-      80% { transform: scale(1.06) rotate(-3deg); }
+      animation: lockSnap 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .minimal-lock-stroke {
-      stroke: var(--text);
+      stroke: currentColor;
+      stroke-width: 2.1;
       fill: none;
-      stroke-width: 2.2;
       stroke-linecap: round;
       stroke-linejoin: round;
+    }
+
+    .liquid-glass-panel {
+      position: relative;
+      background:
+        radial-gradient(120% 90% at 15% 0%, var(--glass-glow-a), transparent 58%),
+        radial-gradient(100% 80% at 88% 100%, var(--glass-glow-b), transparent 62%),
+        var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(145%);
+      -webkit-backdrop-filter: blur(28px) saturate(145%);
+      color: var(--glass-text);
+      border: none;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .glass-top-pill {
+      border-radius: var(--radius);
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+
+    .glass-island {
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
     }
 
     .glass-peninsula {
@@ -666,11 +677,11 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(14, 17, 23, 0.24);
+      background: rgba(14, 17, 23, 0.28);
       display: none;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 20px;
       z-index: 30;
     }
 
@@ -680,7 +691,10 @@
 
     .modal-glass {
       width: 100%;
-      max-width: 400px;
+      max-width: 390px;
+      max-height: 76dvh;
+      overflow-y: auto;
+      scrollbar-width: none;
       background: var(--glass-bg);
       backdrop-filter: blur(34px) saturate(145%);
       -webkit-backdrop-filter: blur(34px) saturate(145%);
@@ -688,7 +702,12 @@
       border: none;
       border-radius: var(--radius);
       padding: 16px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+      transform: translateY(14px);
+    }
+
+    .modal-glass::-webkit-scrollbar {
+      display: none;
     }
 
     .modal-actions {
@@ -710,6 +729,28 @@
     }
 
     .glass-row-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-item-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--glass-row-line);
+      padding: 8px 2px;
+      color: var(--glass-text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .faq-item-btn:last-child {
       border-bottom: none;
     }
 
@@ -974,7 +1015,7 @@
       } catch (e) {}
     }
 
-    const STORAGE_KEY = "nadziratel_mvp_state_v16";
+    const STORAGE_KEY = "nadziratel_mvp_state_v17";
 
     const I18N = {
       ru: {
@@ -1016,8 +1057,6 @@
         singleExitDesc: "Снять активный таймер досрочно",
         singleExitPrice: "50 Stars",
         payCtaLabel: "Оплатить тариф",
-        contactsTitle: "Контакты",
-        contactsSub: "Связь",
         supportLabel: "Поддержка",
         channelLabel: "Канал / Mini App",
         bugReport: "Баг-репорт",
@@ -1027,7 +1066,6 @@
         addAppToProfileBtn: "Добавить",
         deleteConfirmBtn: "Точно удалить?",
         cancelBtn: "Отмена",
-        closeBtn: "Закрыть",
         savedLocal: "Сохранено локально",
         modalTitle: "Попытка снять таймер",
         modalDesc: "Досрочный выход фиксирует срыв и стоит Stars.",
@@ -1043,7 +1081,7 @@
           { target: "lock-btn", screen: "home", text: "Нажми на замок, чтобы запустить обратный отсчёт выбранного времени." },
           { target: "nav-protocols", screen: "home", text: "Открой ПРОТОКОЛЫ, чтобы настроить вид, профили и статистику." },
           { target: "nav-plan", screen: "protocols", text: "Перейди в ТАРИФЫ, чтобы посмотреть недельный, месячный и годовой планы." },
-          { target: "nav-contacts", screen: "plan", text: "В КОНТАКТАХ можно скопировать почту и отправить баг-репорт." }
+          { target: "nav-contacts", screen: "plan", text: "В КОНТАКТАХ можно скопировать почту, отправить баг-репорт и открыть FAQ." }
         ],
         initialProfiles: [
           {
@@ -1077,7 +1115,57 @@
             ]
           }
         ],
-        weekDays: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
+        weekDays: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"],
+        faqItems: [
+          {
+            q: "Почему приложение работает именно внутри Telegram?",
+            a: "Экосистема Telegram даёт защищённую среду запуска Mini App без установки сторонних программ, с защитой транспортного канала и быстрым доступом с любого устройства."
+          },
+          {
+            q: "Сохраняются ли мои данные на внешних серверах?",
+            a: "Нет. Настройки, профили, счётчики срывов и заметки хранятся локально в вашем браузере/клиенте и не передаются на сторонние базы данных."
+          },
+          {
+            q: "Как устроено приложение внутри?",
+            a: "Это лёгкий интерфейс контроля лимитов: главный таймер берёт наименьший активный лимит из списка приложений, а профили группируют правила по дням и минутам."
+          },
+          {
+            q: "Насколько это безопасно с точки зрения приватности?",
+            a: "Мы не запрашиваем доступ к личной переписке, контактам, паролям или содержимому других приложений — вся логика работает вокруг ваших заданных лимитов."
+          },
+          {
+            q: "Как рассчитывается главный таймер на главной?",
+            a: "Когда включено одно или несколько приложений (ON), главный отсчёт ориентируется на минимальный лимит среди активных позиций."
+          },
+          {
+            q: "Что происходит при нажатии на замок?",
+            a: "Открытый замок запускает отсчёт выбранного лимита. Нажатие по закрытому замку во время активного сеанса фиксирует попытку раннего выхода."
+          },
+          {
+            q: "Зачем нужны профили и отдельные дни у приложений?",
+            a: "Можно задать разные дни недели и минуты под каждое приложение в одном профиле — например, один режим для будней и другой для выходных."
+          },
+          {
+            q: "Зачем скрывать боковую панель с точками?",
+            a: "Чтобы сфокусироваться на таймере или экране без лишних элементов. Вернуть панель можно тапом по четырём точкам."
+          },
+          {
+            q: "Как работает выбор темы и Надзирателя?",
+            a: "Во вкладке ВИД переключается образ (Демон или Глаз), язык интерфейса и готовые цветовые пары, которые меняют фон, текст, шторку и акцент."
+          },
+          {
+            q: "Откуда берутся цифры в статистике?",
+            a: "Статистика отражает активные лимиты, число срывов, платные выходы и 10-дневную шкалу срывов на основе ваших действий в приложении."
+          },
+          {
+            q: "Как формируется цена в тарифах и зачёркнутая сумма?",
+            a: "Зачёркнутая сумма показывает условную стоимость при ежедневной оплате, а разница под ценой — экономию относительно предыдущего периода."
+          },
+          {
+            q: "Что делать, если я нашёл ошибку или сбой?",
+            a: "Опишите проблему в поле баг-репорта выше или напишите в поддержку — при необходимости локальное состояние можно сбросить без потери аккаунта Telegram."
+          }
+        ]
       },
       en: {
         navHome: "HOME",
@@ -1118,8 +1206,6 @@
         singleExitDesc: "End current timer early",
         singleExitPrice: "50 Stars",
         payCtaLabel: "Pay plan",
-        contactsTitle: "Contacts",
-        contactsSub: "Contact",
         supportLabel: "Support",
         channelLabel: "Channel / Mini App",
         bugReport: "Bug report",
@@ -1129,7 +1215,6 @@
         addAppToProfileBtn: "Add",
         deleteConfirmBtn: "Confirm?",
         cancelBtn: "Cancel",
-        closeBtn: "Close",
         savedLocal: "Saved locally",
         modalTitle: "Early unlock attempt",
         modalDesc: "Early exit logs a breach and costs Stars.",
@@ -1145,7 +1230,7 @@
           { target: "lock-btn", screen: "home", text: "Tap the lock icon to start counting down the shortest active limit." },
           { target: "nav-protocols", screen: "home", text: "Open PROTOCOLS for custom look, profiles, and statistics." },
           { target: "nav-plan", screen: "protocols", text: "Open PLAN to compare weekly, monthly, and yearly options." },
-          { target: "nav-contacts", screen: "plan", text: "Use CONTACTS to copy support email or send a bug report." }
+          { target: "nav-contacts", screen: "plan", text: "Use CONTACTS to copy email, send a bug report, and read FAQ." }
         ],
         initialProfiles: [
           {
@@ -1179,7 +1264,21 @@
             ]
           }
         ],
-        weekDays: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
+        weekDays: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
+        faqItems: [
+          { q: "Why does the app run inside Telegram?", a: "Telegram provides a secure Mini App environment with encrypted transport and instant access across devices without extra installers." },
+          { q: "Are my data and settings stored on external servers?", a: "No. Profiles, timers, breach counters, and notes stay local in your client storage and are not sent to external databases." },
+          { q: "How is the app structured under the hood?", a: "It is a lightweight limit tracker: the main timer follows the shortest active limit, while profiles organize per-app days and minutes." },
+          { q: "How safe is it regarding privacy?", a: "We do not access your messages, contacts, passwords, or other apps' content—everything runs around your chosen limits." },
+          { q: "How is the main timer calculated on Home?", a: "When one or more apps are set to ON, the main countdown uses the smallest minute limit among active apps." },
+          { q: "What happens when I tap the lock button?", a: "An unlocked lock starts the countdown; tapping a locked lock during a session records an early exit attempt." },
+          { q: "Why do profiles support different days per app?", a: "Each app inside a profile can have its own days and minute cap—for instance weekdays vs. weekends." },
+          { q: "Why hide the side rail with four dots?", a: "To keep the screen clean during focus sessions. Tap the four dots anytime to bring the rail back." },
+          { q: "How do Warden styles and color pairs work?", a: "Under CUSTOM you can switch Demon or Eye, choose language, and pick color pairs that update background, text, rail, and accent." },
+          { q: "Where do statistics numbers come from?", a: "They reflect active limits, breach counts, paid exits, and a 10-day breach chart based on your activity." },
+          { q: "What do the savings and strikethrough prices mean?", a: "The strikethrough shows a hypothetical daily-pay total, and the label below price shows savings over the previous tier." },
+          { q: "What if I spot a bug or glitch?", a: "Leave a note in the bug report field above or message support." }
+        ]
       },
       fr: {
         navHome: "ACCUEIL",
@@ -1220,8 +1319,6 @@
         singleExitDesc: "Arrêter le minuteur avant la fin",
         singleExitPrice: "50 Stars",
         payCtaLabel: "Payer l'offre",
-        contactsTitle: "Contacts",
-        contactsSub: "Contact",
         supportLabel: "Assistance",
         channelLabel: "Chaîne / Mini App",
         bugReport: "Signalement de bug",
@@ -1231,7 +1328,6 @@
         addAppToProfileBtn: "Ajouter",
         deleteConfirmBtn: "Confirmer ?",
         cancelBtn: "Annuler",
-        closeBtn: "Fermer",
         savedLocal: "Enregistré localement",
         modalTitle: "Sortie anticipée",
         modalDesc: "La sortie anticipée enregistre un écart en Stars.",
@@ -1247,7 +1343,7 @@
           { target: "lock-btn", screen: "home", text: "Appuie sur le cadenas pour lancer le décompte le plus court." },
           { target: "nav-protocols", screen: "home", text: "Ouvre PROTOCOLES pour le style, les profils et les statistiques." },
           { target: "nav-plan", screen: "protocols", text: "Va sur OFFRES pour comparer semaine, mois et année." },
-          { target: "nav-contacts", screen: "plan", text: "Dans CONTACTS, copie l'adresse ou signale un bug." }
+          { target: "nav-contacts", screen: "plan", text: "Dans CONTACTS, copie l'adresse, signale un bug ou lis la FAQ." }
         ],
         initialProfiles: [
           {
@@ -1281,7 +1377,21 @@
             ]
           }
         ],
-        weekDays: ["Lu", "Ma", "Me", "Je", "Ve", "Sa", "Di"]
+        weekDays: ["Lu", "Ma", "Me", "Je", "Ve", "Sa", "Di"],
+        faqItems: [
+          { q: "Pourquoi l'application tourne dans Telegram ?", a: "Telegram offre un cadre Mini App sécurisé et accessible immédiatement sans installation externe." },
+          { q: "Mes données sont-elles envoyées sur un serveur externe ?", a: "Non. Les réglages, profils et compteurs restent stockés localement." },
+          { q: "Comment fonctionne l'application ?", a: "Le minuteur suit la plus courte limite active, et les profils associent jours et minutes par app." },
+          { q: "Est-ce sûr pour la vie privée ?", a: "Aucune lecture de messages, contacts ou mots de passe : seules vos limites sont gérées." },
+          { q: "Comment est calculé le minuteur principal ?", a: "Il prend la plus petite durée parmi les applications actives (ON)." },
+          { q: "Que fait le bouton cadenas ?", a: "Il lance le compte à rebours ou signale une sortie anticipée si déjà verrouillé." },
+          { q: "Pourquoi des jours différents par application ?", a: "Pour adapter les limites selon les jours de la semaine dans un même profil." },
+          { q: "À quoi sert de masquer la barre latérale ?", a: "Pour réduire les distractions ; touchez les 4 points pour la rouvrir." },
+          { q: "Comment changer l'apparence ?", a: "Dans STYLE, choisissez Démon ou Œil, la langue et une palette de couleurs." },
+          { q: "D'où viennent les statistiques ?", a: "Elles reflètent vos limites actives, écarts et sorties payantes sur 10 jours." },
+          { q: "Que représentent les prix barrés et l'écart ?", a: "Le prix barré est une comparaison journalière et l'écart indique l'économie vs l'offre précédente." },
+          { q: "Comment signaler un bug ?", a: "Utilisez le champ de signalement ci-dessus ou contactez le support." }
+        ]
       },
       es: {
         navHome: "INICIO",
@@ -1322,8 +1432,6 @@
         singleExitDesc: "Detener el timer antes de tiempo",
         singleExitPrice: "50 Stars",
         payCtaLabel: "Pagar plan",
-        contactsTitle: "Contactos",
-        contactsSub: "Contacto",
         supportLabel: "Soporte",
         channelLabel: "Canal / Mini App",
         bugReport: "Reporte de error",
@@ -1333,7 +1441,6 @@
         addAppToProfileBtn: "Añadir",
         deleteConfirmBtn: "¿Eliminar?",
         cancelBtn: "Cancelar",
-        closeBtn: "Cerrar",
         savedLocal: "Guardado localmente",
         modalTitle: "Salida anticipada",
         modalDesc: "Salir antes registra una fuga y cuesta Stars.",
@@ -1349,7 +1456,7 @@
           { target: "lock-btn", screen: "home", text: "Toca el candado para iniciar la cuenta atrás más corta." },
           { target: "nav-protocols", screen: "home", text: "Abre PROTOCOLOS para estilo, perfiles y estadísticas." },
           { target: "nav-plan", screen: "protocols", text: "Ve a PLANES para comparar semanal, mensual y anual." },
-          { target: "nav-contacts", screen: "plan", text: "En CONTACTOS puedes copiar el correo o enviar un error." }
+          { target: "nav-contacts", screen: "plan", text: "En CONTACTOS copia el correo, envía un error y mira el FAQ." }
         ],
         initialProfiles: [
           {
@@ -1383,7 +1490,21 @@
             ]
           }
         ],
-        weekDays: ["L", "M", "X", "J", "V", "S", "D"]
+        weekDays: ["L", "M", "X", "J", "V", "S", "D"],
+        faqItems: [
+          { q: "¿Por qué funciona dentro de Telegram?", a: "Telegram brinda un entorno Mini App seguro y rápido sin instalaciones externas." },
+          { q: "¿Se guardan datos en servidores externos?", a: "No. Los perfiles, ajustes y fugas se guardan localmente." },
+          { q: "¿Cómo está diseñada la app por dentro?", a: "El timer toma el límite activo más corto y los perfiles asignan días y minutos por app." },
+          { q: "¿Es segura para la privacidad?", a: "No leemos chats, contactos ni contraseñas; solo gestionamos tus límites." },
+          { q: "¿Cómo se calcula el timer principal?", a: "Usa el menor límite de minutos entre las apps activas (ON)." },
+          { q: "¿Qué ocurre al pulsar el candado?", a: "Inicia la cuenta atrás o registra una salida anticipada si ya está bloqueado." },
+          { q: "¿Para qué sirven los días por app?", a: "Permiten distintos días y minutos para cada app dentro de un mismo perfil." },
+          { q: "¿Por qué ocultar la barra lateral?", a: "Para tener más foco; toca los cuatro puntos para mostrarla de nuevo." },
+          { q: "¿Cómo cambian el Guardián y los colores?", a: "En ESTILO eliges Demonio u Ojo, idioma y pares de color." },
+          { q: "¿De dónde salen las estadísticas?", a: "Reflejan tus límites activos, fugas, salidas pagas y el gráfico de 10 días." },
+          { q: "¿Qué significan el ahorro y el precio tachado?", a: "El tachado es un cálculo diario de referencia y el ahorro muestra la diferencia frente al plan previo." },
+          { q: "¿Cómo reportar un fallo?", a: "Escribe el detalle en el reporte de error arriba o contacta con soporte." }
+        ]
       }
     };
 
@@ -1445,6 +1566,7 @@
       profileCreatedFlash: false,
       confirmDeleteId: null,
       inspectedProfileId: null,
+      inspectedFaqIndex: null,
       profiles: [],
       profileActiveMap: {},
       apps: [
@@ -1705,6 +1827,15 @@
       if (!card) return;
       const tr = t();
 
+      if (typeof state.inspectedFaqIndex === "number" && tr.faqItems && tr.faqItems[state.inspectedFaqIndex]) {
+        const faq = tr.faqItems[state.inspectedFaqIndex];
+        card.innerHTML = `
+          <div style="font-size:15px; font-weight:700; line-height:1.35;">${faq.q}</div>
+          <div class="glass-sub" style="margin-top:8px; font-size:13px; line-height:1.45;">${faq.a}</div>
+        `;
+        return;
+      }
+
       if (state.inspectedProfileId) {
         const prof = state.profiles.find(p => p.id === state.inspectedProfileId);
         if (prof) {
@@ -1725,9 +1856,6 @@
           card.innerHTML = `
             <div style="font-size:16px; font-weight:700;">${prof.name}</div>
             <div style="margin-top:8px;">${rowsHtml}</div>
-            <div class="modal-actions">
-              <button class="plain-btn accent" onclick="closeModal()">${tr.closeBtn}</button>
-            </div>
           `;
           return;
         }
@@ -1744,7 +1872,16 @@
     }
 
     function openProfileInspect(profileId) {
+      state.inspectedFaqIndex = null;
       state.inspectedProfileId = profileId;
+      renderBreachModalContent();
+      const modal = document.getElementById("breachModal");
+      if (modal) modal.classList.add("open");
+    }
+
+    function openFaqInspect(index) {
+      state.inspectedProfileId = null;
+      state.inspectedFaqIndex = index;
       renderBreachModalContent();
       const modal = document.getElementById("breachModal");
       if (modal) modal.classList.add("open");
@@ -1787,6 +1924,7 @@
       setTimeout(() => { state.lockAnim = false; }, 380);
       triggerAgitation();
       state.inspectedProfileId = null;
+      state.inspectedFaqIndex = null;
       renderBreachModalContent();
       const modal = document.getElementById("breachModal");
       if (modal) modal.classList.add("open");
@@ -1795,6 +1933,7 @@
     function closeModal() {
       state.enraged = false;
       state.inspectedProfileId = null;
+      state.inspectedFaqIndex = null;
       const modal = document.getElementById("breachModal");
       if (modal) modal.classList.remove("open");
       render();
@@ -2417,11 +2556,11 @@
       }).join("");
 
       return `
-        <div class="liquid-glass-panel glass-island" style="max-height: 176px; overflow-y: auto; scrollbar-width: none;">
+        <div class="liquid-glass-panel glass-island" style="flex: 1 1 auto; min-height: 196px; max-height: 248px; overflow-y: auto; scrollbar-width: none;">
           ${profileRowsHtml}
         </div>
 
-        <div class="liquid-glass-panel glass-peninsula" style="gap:7px; overflow-y: auto; scrollbar-width: none;">
+        <div class="liquid-glass-panel glass-peninsula" style="flex: 0 0 auto; gap:6px; overflow-y: auto; scrollbar-width: none;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
             ${state.editingProfileName
               ? `<input id="draftProfileNameInput" class="glass-input" style="padding:2px 4px; font-weight:700;" value="${state.draftProfileName}" onblur="commitProfileName()" />`
@@ -2587,7 +2726,7 @@
             `;
           }).join("")}
 
-          <div class="glass-row-item">
+          <div class="glass-row-item" style="border-bottom: none;">
             <div>
               <div style="font-weight:600;">${tr.singleExit}</div>
               <div class="glass-sub">${tr.singleExitDesc}</div>
@@ -2617,12 +2756,15 @@
 
     function renderContacts() {
       const tr = t();
+      const faqRows = (tr.faqItems || []).map((item, idx) => `
+        <button class="faq-item-btn" onclick="openFaqInspect(${idx})">
+          <span>${item.q}</span>
+          <span class="plain-btn accent">›</span>
+        </button>
+      `).join("");
+
       return `
-        <div class="top-header">
-          <span class="section-title">${tr.contactsTitle}</span>
-          <span class="quota-label">${tr.contactsSub}</span>
-        </div>
-        <div class="liquid-glass-panel glass-peninsula" style="justify-content:flex-start; gap:8px;">
+        <div class="liquid-glass-panel glass-island" style="gap:6px; display:flex; flex-direction:column;">
           <div class="glass-row-item">
             <div>
               <div style="font-weight:600;">${tr.supportLabel}</div>
@@ -2636,14 +2778,19 @@
             <span>${tr.channelLabel}</span>
             <span class="glass-sub">@nadziratel_app</span>
           </div>
-          <div style="margin-top:8px;">
-            <div class="glass-sub" style="margin-bottom:6px;">${tr.bugReport}</div>
+          <div style="margin-top:4px;">
+            <div class="glass-sub" style="margin-bottom:4px;">${tr.bugReport}</div>
             <textarea id="contactNoteField" class="glass-input" rows="2" placeholder="${tr.bugPlaceholder}">${state.contactNote || ""}</textarea>
-            <div class="inline-actions" style="margin-top:12px;">
+            <div class="inline-actions" style="margin-top:8px;">
               <button class="plain-btn accent" onclick="sendContactMessage()">${tr.sendBtn}</button>
               ${state.contactSent ? `<span id="savedToast" class="fade-toast">${tr.savedLocal}</span>` : ""}
             </div>
           </div>
+        </div>
+
+        <div class="liquid-glass-panel glass-peninsula">
+          <div style="font-weight:700; font-size:13px; letter-spacing:0.5px; color:var(--accent); margin-bottom:4px; flex-shrink:0;">FAQ</div>
+          <div class="scroll-app-list">${faqRows}</div>
         </div>
       `;
     }
