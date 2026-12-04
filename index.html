@@ -23,7 +23,7 @@
       --glass-glow-b: rgba(29, 111, 232, 0.16);
       --icon-chip-bg: rgba(255, 255, 255, 0.11);
       --icon-chip-fg: #c8cfd9;
-      --rail-w: 112px;
+      --rail-w: 44px;
       --radius: 22px;
     }
 
@@ -85,7 +85,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 8px 16px 8px;
+      padding: 14px 4px 16px 4px;
       overflow: hidden;
       z-index: 10;
       transition:
@@ -132,8 +132,8 @@
     }
 
     .rail-toggle-btn {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border: none;
       background: transparent;
       display: inline-flex;
@@ -194,7 +194,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 20px;
+      gap: 22px;
       width: 100%;
       flex: 1;
     }
@@ -202,29 +202,31 @@
     .rail-btn {
       background: none;
       border: none;
-      padding: 4px 2px;
-      font-size: 11px;
+      padding: 2px 0;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.65px;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
+      writing-mode: vertical-rl;
       color: var(--muted);
       cursor: pointer;
       text-align: center;
-      line-height: 1.2;
-      max-width: 100%;
+      line-height: 1;
+      max-height: 110px;
       transition: color 0.2s ease, transform 0.2s ease;
     }
 
     .rail-btn.active {
       color: var(--accent);
-      transform: scale(1.04);
+      transform: scale(1.05);
     }
 
     .rail-trial-tag {
       font-size: 9px;
       font-weight: 700;
-      letter-spacing: 0.8px;
+      letter-spacing: 1px;
       text-transform: uppercase;
+      writing-mode: vertical-rl;
       color: var(--muted);
       opacity: 0.72;
       text-align: center;
@@ -317,8 +319,8 @@
 
     .swipe-stage {
       width: 100%;
-      max-width: 250px;
-      height: 122px;
+      max-width: 260px;
+      height: 134px;
       margin: 2px auto 6px auto;
       overflow: hidden;
       position: relative;
@@ -364,18 +366,18 @@
     }
 
     .monster-svg {
-      width: 124px;
-      height: 104px;
+      width: 136px;
+      height: 116px;
       overflow: visible;
       display: block;
     }
 
     .home-monster-svg {
-      width: 138px;
-      height: 106px;
+      width: 196px;
+      height: 158px;
       overflow: visible;
       display: block;
-      margin: 2px auto 0 auto;
+      margin: 4px auto 2px auto;
       flex-shrink: 0;
     }
 
@@ -384,7 +386,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin: 2px 0 8px 0;
+      margin: 4px 0 10px 0;
       gap: 4px;
       flex-shrink: 0;
     }
@@ -455,7 +457,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       flex-shrink: 0;
     }
 
@@ -477,10 +479,12 @@
     }
 
     .home-peninsula {
-      flex: 1 1 auto;
-      min-height: 148px;
+      flex: 0 0 212px;
+      height: 212px;
+      max-height: 212px;
+      margin-top: auto;
       border-radius: var(--radius) var(--radius) 0 0;
-      padding: 10px 14px 12px 14px;
+      padding: 8px 14px 10px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -505,15 +509,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding-top: 6px;
+      padding-top: 5px;
       border-top: 1px solid var(--glass-row-line);
-      margin-top: 4px;
+      margin-top: 3px;
       flex-shrink: 0;
     }
 
     .plus-circle-btn {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       border: none;
       background: rgba(255, 255, 255, 0.09);
@@ -533,7 +537,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 2px;
+      padding: 6px 2px;
       border-bottom: 1px solid var(--glass-row-line);
       gap: 8px;
     }
@@ -569,7 +573,7 @@
     }
 
     .glass-app-name {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       color: var(--glass-text);
       white-space: nowrap;
@@ -586,10 +590,10 @@
     }
 
     .glass-timer-val {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--glass-muted);
-      min-width: 42px;
+      min-width: 40px;
       text-align: right;
     }
 
@@ -897,7 +901,7 @@
 
     .profiles-island-top {
       flex: 1 1 auto;
-      min-height: 220px;
+      min-height: 170px;
       overflow-y: auto;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
@@ -909,9 +913,11 @@
     }
 
     .profiles-peninsula-bottom {
-      flex: 0 0 auto;
-      gap: 5px;
-      padding: 10px 14px 12px 14px;
+      flex: 0 0 218px;
+      height: 218px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      gap: 7px;
+      padding: 13px 14px 15px 14px;
     }
 
     .profile-builder-controls {
@@ -981,7 +987,7 @@
     .tour-callout {
       position: fixed;
       left: 16px;
-      right: 126px;
+      right: 56px;
       bottom: 22px;
       z-index: 25;
       background: var(--glass-bg);
@@ -1052,7 +1058,7 @@
       } catch (e) {}
     }
 
-    const STORAGE_KEY = "nadziratel_mvp_state_v17";
+    const STORAGE_KEY = "nadziratel_mvp_state_v18";
 
     const I18N = {
       ru: {
@@ -1154,54 +1160,18 @@
         ],
         weekDays: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"],
         faqItems: [
-          {
-            q: "Почему приложение работает именно внутри Telegram?",
-            a: "Экосистема Telegram даёт защищённую среду запуска Mini App без установки сторонних программ, с защитой транспортного канала и быстрым доступом с любого устройства."
-          },
-          {
-            q: "Сохраняются ли мои данные на внешних серверах?",
-            a: "Нет. Настройки, профили, счётчики срывов и заметки хранятся локально в вашем браузере/клиенте и не передаются на сторонние базы данных."
-          },
-          {
-            q: "Как устроено приложение внутри?",
-            a: "Это лёгкий интерфейс контроля лимитов: главный таймер берёт наименьший активный лимит из списка приложений, а профили группируют правила по дням и минутам."
-          },
-          {
-            q: "Насколько это безопасно с точки зрения приватности?",
-            a: "Мы не запрашиваем доступ к личной переписке, контактам, паролям или содержимому других приложений — вся логика работает вокруг ваших заданных лимитов."
-          },
-          {
-            q: "Как рассчитывается главный таймер на главной?",
-            a: "Когда включено одно или несколько приложений (ON), главный отсчёт ориентируется на минимальный лимит среди активных позиций."
-          },
-          {
-            q: "Что происходит при нажатии на замок?",
-            a: "Открытый замок запускает отсчёт выбранного лимита. Нажатие по закрытому замку во время активного сеанса фиксирует попытку раннего выхода."
-          },
-          {
-            q: "Зачем нужны профили и отдельные дни у приложений?",
-            a: "Можно задать разные дни недели и минуты под каждое приложение в одном профиле — например, один режим для будней и другой для выходных."
-          },
-          {
-            q: "Зачем скрывать боковую панель с точками?",
-            a: "Чтобы сфокусироваться на таймере или экране без лишних элементов. Вернуть панель можно тапом по четырём точкам."
-          },
-          {
-            q: "Как работает выбор темы и Надзирателя?",
-            a: "Во вкладке ВИД переключается образ (Демон или Глаз), язык интерфейса и готовые цветовые пары, которые меняют фон, текст, шторку и акцент."
-          },
-          {
-            q: "Откуда берутся цифры в статистике?",
-            a: "Статистика отражает активные лимиты, число срывов, платные выходы и 10-дневную шкалу срывов на основе ваших действий в приложении."
-          },
-          {
-            q: "Как формируется цена в тарифах и зачёркнутая сумма?",
-            a: "Зачёркнутая сумма показывает условную стоимость при ежедневной оплате, а разница под ценой — экономию относительно предыдущего периода."
-          },
-          {
-            q: "Что делать, если я нашёл ошибку или сбой?",
-            a: "Опишите проблему в поле баг-репорта выше или напишите в поддержку — при необходимости локальное состояние можно сбросить без потери аккаунта Telegram."
-          }
+          { q: "Почему приложение работает именно внутри Telegram?", a: "Экосистема Telegram даёт защищённую среду запуска Mini App без установки сторонних программ, с защитой транспортного канала и быстрым доступом с любого устройства." },
+          { q: "Сохраняются ли мои данные на внешних серверах?", a: "Нет. Настройки, профили, счётчики срывов и заметки хранятся локально в вашем браузере/клиенте и не передаются на сторонние базы данных." },
+          { q: "Как устроено приложение внутри?", a: "Это лёгкий интерфейс контроля лимитов: главный таймер берёт наименьший активный лимит из списка приложений, а профили группируют правила по дням и минутам." },
+          { q: "Насколько это безопасно с точки зрения приватности?", a: "Мы не запрашиваем доступ к личной переписке, контактам, паролям или содержимому других приложений — вся логика работает вокруг ваших заданных лимитов." },
+          { q: "Как рассчитывается главный таймер на главной?", a: "Когда включено одно или несколько приложений (ON), главный отсчёт ориентируется на минимальный лимит среди активных позиций." },
+          { q: "Что происходит при нажатии на замок?", a: "Открытый замок запускает отсчёт выбранного лимита. Нажатие по закрытому замку во время активного сеанса фиксирует попытку раннего выхода." },
+          { q: "Зачем нужны профили и отдельные дни у приложений?", a: "Можно задать разные дни недели и минуты под каждое приложение в одном профиле — например, один режим для будней и другой для выходных." },
+          { q: "Зачем скрывать боковую панель с точками?", a: "Чтобы сфокусироваться на таймере или экране без лишних элементов. Вернуть панель можно тапом по четырём точкам." },
+          { q: "Как работает выбор темы и Надзирателя?", a: "Во вкладке ВИД переключается образ (Демон или Глаз), язык интерфейса и готовые цветовые пары, которые меняют фон, текст, шторку и акцент." },
+          { q: "Откуда берутся цифры в статистике?", a: "Статистика отражает активные лимиты, число срывов, платные выходы и 10-дневную шкалу срывов на основе ваших действий в приложении." },
+          { q: "Как формируется цена в тарифах и зачёркнутая сумма?", a: "Зачёркнутая сумма показывает условную стоимость при ежедневной оплате, а разница под ценой — экономию относительно предыдущего периода." },
+          { q: "Что делать, если я нашёл ошибку или сбой?", a: "Опишите проблему в поле баг-репорта выше или напишите в поддержку — при необходимости локальное состояние можно сбросить без потери аккаунта Telegram." }
         ]
       },
       en: {
@@ -1554,7 +1524,6 @@
       { id: "dark-green", text: "#f2f8f4", bg: "#0c130f", rail: "rgba(19, 30, 24, 0.42)", accent: "#22c55e", dark: true },
       { id: "dark-brown", text: "#faf5f0", bg: "#140f0c", rail: "rgba(30, 22, 18, 0.42)", accent: "#b8733f", dark: true },
       { id: "dark-black", text: "#f5f5f7", bg: "#090a0c", rail: "rgba(18, 20, 23, 0.42)", accent: "#a1a8b3", dark: true },
-
       { id: "soft-light-blue", text: "#25303d", bg: "#f4f6f8", rail: "rgba(234, 237, 242, 0.45)", accent: "#5a7ea6", dark: false },
       { id: "soft-light-green", text: "#243029", bg: "#f3f6f4", rail: "rgba(232, 237, 234, 0.45)", accent: "#5d876f", dark: false },
       { id: "soft-light-brown", text: "#332924", bg: "#f8f5f2", rail: "rgba(238, 233, 228, 0.45)", accent: "#8f6d54", dark: false },
@@ -1746,7 +1715,6 @@
       root.style.setProperty("--glass-glow-a", `rgba(${r}, ${g}, ${b}, 0.32)`);
       root.style.setProperty("--glass-glow-b", `rgba(${r}, ${g}, ${b}, 0.16)`);
     }
-
     function advanceTourIfTarget(targetKey) {
       if (state.tourSkipped) return;
       const steps = t().tourSteps || [];
@@ -2597,7 +2565,7 @@
           ${profileRowsHtml}
         </div>
 
-        <div class="liquid-glass-panel glass-peninsula profiles-peninsula-bottom">
+        <div class="liquid-glass-panel profiles-peninsula-bottom">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
             ${state.editingProfileName
               ? `<input id="draftProfileNameInput" class="glass-input" style="padding:2px 4px; font-weight:700;" value="${state.draftProfileName}" onblur="commitProfileName()" />`
